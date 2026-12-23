@@ -34,7 +34,7 @@ This repository archives the full progression of browser builds, overlay patches
 | **V7.2** | [`vieneu-turbo-v7.2/`](vieneu-turbo-v7.2/) | V7.1 | Stateful WebGPU streaming decoder (2/4/8-frame chunks) and experimental batch prompt prefill for parallel sentences. |
 | **V7.3** | [`vieneu-turbo-v7.3/`](vieneu-turbo-v7.3/) | V7.2 | GPU-resident streaming KV option, shared RoPE/mask decoder graphs, optional decoder warmup, leading-silence trimming, and binary asset experiments (`mixed-*.bin`, `voices-*.bin`). |
 | **V7.4** | [`vieneu-turbo-v7.4/`](vieneu-turbo-v7.4/) | Diagnostics / scripts | Fixed-capacity persistent KV ring buffer contract & append kernel probes, binary loading/CRC/warmup tests, and detailed startup timeline measurements. |
-| **V7.5** | [`vieneu-turbo-v7.5/`](vieneu-turbo-v7.5/) | Diagnostics / scripts | Direct-loader baseline harness (`direct-baseline.cjs`), session isolation (`isolate-init.cjs`), engine-order/warmup A/B tests, and phase traces on GTX 1050 Ti & RX 580. |
+| **V7.5** | [`vieneu-turbo-v7.5/`](vieneu-turbo-v7.5/) | V7.3 | **Shipped default (Arm B).** GPU-first initialization + shared `SessionCoordinator` + lazy serialized CPU fallback (**−38.9%** init on GTX 1050 Ti, **−35.8%** on RX 580, 0 timeouts). |
 
 ---
 
@@ -101,10 +101,16 @@ Standalone experimental scripts and JSON traces investigating:
 - Binary asset loading, CRC checks, and warmup (`binaryAssets74.js`, `binaryCRC74.js`, `binaryLoad74.cjs`)
 - Startup timeline and cross-loader/queue-isolation measurements (`startupTimeline74.cjs`, `combination74.cjs`)
 
-### V7.5 — Baseline loader, session isolation & warmup diagnostics
-[`vieneu-turbo-v7.5/`](vieneu-turbo-v7.5/) · [`V7.5-Baseline-Report.md`](vieneu-turbo-v7.5/V7.5-Baseline-Report.md) · [`V7.5-Session-Isolation.md`](vieneu-turbo-v7.5/V7.5-Session-Isolation.md) · [`V7.5-Warmup-AB.md`](vieneu-turbo-v7.5/V7.5-Warmup-AB.md) · [`V7.5-Phase-Trace.md`](vieneu-turbo-v7.5/V7.5-Phase-Trace.md)
+### V7.5 — GPU-first initialization (Arm B, shipped)
+[`vieneu-turbo-v7.5/`](vieneu-turbo-v7.5/) · [`V7.5-GPU-First-Prototype.md`](vieneu-turbo-v7.5/V7.5-GPU-First-Prototype.md) · [`V7.5-GPU-First-Benchmark-Report.md`](vieneu-turbo-v7.5/V7.5-GPU-First-Benchmark-Report.md) · [`V7.5-Session-Isolation.md`](vieneu-turbo-v7.5/V7.5-Session-Isolation.md)
 
-Standalone Playwright/Node diagnostic harnesses (`direct-baseline.cjs`, `isolate-init.cjs`) and matched GTX 1050 Ti / RX 580 JSON measurements analyzing multi-second model readiness, Nano-vs-Turbo load ordering, session initialization isolation, warmup A/B comparisons, and phase traces.
+Ships **Arm B** (GPU-first initialization with lazy serialized CPU fallback) as an overlay on top of V7.3:
+- **`sessionCoordinator75.js`**: serializes all `InferenceSession.create` calls through one FIFO queue (`peakSessionCreations === 1`), deduplicates concurrent calls, handles cancellation/timeout/worker-recovery, and performs idempotent disposal including late completions.
+- **`engine.js`, `audioGPU.js`, `streamDecoder72.js`, `decoderOptions73.js`, `index.html`**: routes every runtime session creation through `sessionCoordinator75`, defers standalone CPU acoustic/decoder sessions on GPU startup, keeps V7.3 production selectable as **Arm A**, and adds `device.lost` cleanup.
+- **Measured hardware results** (`bench-gpu-first75.cjs`, N = 2 trials/arm, **0 timeouts**):
+  - **GTX 1050 Ti:** `ready` **7,462 → 4,560 ms (−38.9%)**, cold first PCM **8,550 → 6,252 ms (−26.9%)**, warm synth **457 → 342 ms**
+  - **RX 580:** `ready` **7,776 → 4,992 ms (−35.8%)**, cold first PCM **8,531 → 6,453 ms (−24.4%)**, warm synth **333 → 327 ms**
+- Also includes the standalone isolation/baseline harnesses (`direct-baseline.cjs`, `isolate-init.cjs`) and `test-v75-coordinator.cjs` (`6/6` passing).
 
 ---
 

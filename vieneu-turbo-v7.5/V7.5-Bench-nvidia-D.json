@@ -1,0 +1,87 @@
+{
+  "format": "v75-gpu-first-bench-v1",
+  "card": "nvidia",
+  "luid": "0,59893",
+  "sentence": "Xin chào, hôm nay trời đẹp quá.",
+  "voice": "Adam",
+  "trials": 2,
+  "timestamp": "2026-12-23T09:00:17.731Z",
+  "summary": [
+    {
+      "arm": "D",
+      "card": "nvidia",
+      "trials": 2,
+      "successes": 2,
+      "failures": 0,
+      "readyMedianMS": 4853.399999991059,
+      "coldSynthMedianMS": 1564.5000000074506,
+      "coldFirstCompleteMedianMS": 6417.89999999851,
+      "warmSynthMedianMS": 400.94999999552965
+    }
+  ],
+  "arms": [
+    {
+      "arm": "D",
+      "card": "nvidia",
+      "trials": 2,
+      "successes": 2,
+      "failures": 0,
+      "readyMedianMS": 4853.399999991059,
+      "coldSynthMedianMS": 1564.5000000074506,
+      "coldFirstCompleteMedianMS": 6417.89999999851,
+      "warmSynthMedianMS": 400.94999999552965,
+      "runs": [
+        {
+          "trial": 1,
+          "arm": "D",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 5155.5999999940395,
+          "coldSynthMS": 1653.7000000029802,
+          "warmSynthMS": 478.29999999701977,
+          "coldFirstCompleteMS": 6809.29999999702,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "cpu"
+          },
+          "meta": {
+            "arm": "D",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 2849.2999999970198,
+            "backboneReadyMS": 2904.8999999910593,
+            "gpuAcousticReadyMS": 3473.199999988079
+          },
+          "errors": []
+        },
+        {
+          "trial": 2,
+          "arm": "D",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 4551.199999988079,
+          "coldSynthMS": 1475.300000011921,
+          "warmSynthMS": 323.59999999403954,
+          "coldFirstCompleteMS": 6026.5,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "cpu"
+          },
+          "meta": {
+            "arm": "D",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 2724.3999999910593,
+            "backboneReadyMS": 2775.5999999940395,
+            "gpuAcousticReadyMS": 3324.7999999970198
+          },
+          "errors": []
+        }
+      ]
+    }
+  ]
+}
