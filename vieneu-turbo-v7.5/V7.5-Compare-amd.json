@@ -1,0 +1,276 @@
+{
+  "format": "v75-gpu-first-bench-v1",
+  "card": "amd",
+  "luid": "0,62775",
+  "sentence": "Xin chào, hôm nay trời đẹp quá.",
+  "voice": "Adam",
+  "trials": 5,
+  "timestamp": "2026-12-23T09:17:54.734Z",
+  "summary": [
+    {
+      "arm": "A",
+      "card": "amd",
+      "trials": 5,
+      "successes": 5,
+      "failures": 0,
+      "readyMedianMS": 6218.4000000059605,
+      "coldSynthMedianMS": 879.1000000089407,
+      "coldFirstCompleteMedianMS": 7012.4000000059605,
+      "warmSynthMedianMS": 515.2000000029802
+    },
+    {
+      "arm": "B",
+      "card": "amd",
+      "trials": 5,
+      "successes": 5,
+      "failures": 0,
+      "readyMedianMS": 3295.7999999970198,
+      "coldSynthMedianMS": 1258.3999999910593,
+      "coldFirstCompleteMedianMS": 4467,
+      "warmSynthMedianMS": 341.6000000089407
+    }
+  ],
+  "arms": [
+    {
+      "arm": "A",
+      "card": "amd",
+      "trials": 5,
+      "successes": 5,
+      "failures": 0,
+      "readyMedianMS": 6218.4000000059605,
+      "coldSynthMedianMS": 879.1000000089407,
+      "coldFirstCompleteMedianMS": 7012.4000000059605,
+      "warmSynthMedianMS": 515.2000000029802,
+      "runs": [
+        {
+          "trial": 1,
+          "arm": "A",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 5161,
+          "coldSynthMS": 830.5,
+          "warmSynthMS": 515.2000000029802,
+          "coldFirstCompleteMS": 5991.5,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        },
+        {
+          "trial": 2,
+          "arm": "A",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 6218.4000000059605,
+          "coldSynthMS": 665.5999999940395,
+          "warmSynthMS": 303.6000000089407,
+          "coldFirstCompleteMS": 6884,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        },
+        {
+          "trial": 3,
+          "arm": "A",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 6128.5,
+          "coldSynthMS": 883.9000000059605,
+          "warmSynthMS": 524.7000000029802,
+          "coldFirstCompleteMS": 7012.4000000059605,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        },
+        {
+          "trial": 4,
+          "arm": "A",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 6308,
+          "coldSynthMS": 923.6999999880791,
+          "warmSynthMS": 532.1000000089407,
+          "coldFirstCompleteMS": 7231.699999988079,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        },
+        {
+          "trial": 5,
+          "arm": "A",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 6655.0999999940395,
+          "coldSynthMS": 879.1000000089407,
+          "warmSynthMS": 489.09999999403954,
+          "coldFirstCompleteMS": 7534.20000000298,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "card": "amd",
+      "trials": 5,
+      "successes": 5,
+      "failures": 0,
+      "readyMedianMS": 3295.7999999970198,
+      "coldSynthMedianMS": 1258.3999999910593,
+      "coldFirstCompleteMedianMS": 4467,
+      "warmSynthMedianMS": 341.6000000089407,
+      "runs": [
+        {
+          "trial": 1,
+          "arm": "B",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 3408.2000000029802,
+          "coldSynthMS": 1410.3999999910593,
+          "warmSynthMS": 491.1000000089407,
+          "coldFirstCompleteMS": 4818.5999999940395,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 1990.7999999970198,
+            "backboneReadyMS": 2030.6000000089407,
+            "gpuAcousticReadyMS": 2488.5
+          },
+          "errors": []
+        },
+        {
+          "trial": 2,
+          "arm": "B",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 3295.7999999970198,
+          "coldSynthMS": 1081.5,
+          "warmSynthMS": 288.29999999701977,
+          "coldFirstCompleteMS": 4377.29999999702,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 1878.5,
+            "backboneReadyMS": 1917,
+            "gpuAcousticReadyMS": 2355.7000000029802
+          },
+          "errors": []
+        },
+        {
+          "trial": 3,
+          "arm": "B",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 3253.7999999970198,
+          "coldSynthMS": 1127,
+          "warmSynthMS": 313.59999999403954,
+          "coldFirstCompleteMS": 4380.79999999702,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 1856.4000000059605,
+            "backboneReadyMS": 1897.6000000089407,
+            "gpuAcousticReadyMS": 2341.300000011921
+          },
+          "errors": []
+        },
+        {
+          "trial": 4,
+          "arm": "B",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 3208.6000000089407,
+          "coldSynthMS": 1258.3999999910593,
+          "warmSynthMS": 341.6000000089407,
+          "coldFirstCompleteMS": 4467,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 1878.0999999940395,
+            "backboneReadyMS": 1920.7000000029802,
+            "gpuAcousticReadyMS": 2308.5
+          },
+          "errors": []
+        },
+        {
+          "trial": 5,
+          "arm": "B",
+          "card": "amd",
+          "ok": true,
+          "readyMS": 4579.399999991059,
+          "coldSynthMS": 1522.5999999940395,
+          "warmSynthMS": 569.5,
+          "coldFirstCompleteMS": 6101.999999985099,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 2777.300000011921,
+            "backboneReadyMS": 2827,
+            "gpuAcousticReadyMS": 3380.6000000089407
+          },
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

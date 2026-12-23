@@ -1,0 +1,276 @@
+{
+  "format": "v75-gpu-first-bench-v1",
+  "card": "nvidia",
+  "luid": "0,59893",
+  "sentence": "Xin chào, hôm nay trời đẹp quá.",
+  "voice": "Adam",
+  "trials": 5,
+  "timestamp": "2026-12-23T09:16:05.794Z",
+  "summary": [
+    {
+      "arm": "A",
+      "card": "nvidia",
+      "trials": 5,
+      "successes": 5,
+      "failures": 0,
+      "readyMedianMS": 5167.600000008941,
+      "coldSynthMedianMS": 654.2000000029802,
+      "coldFirstCompleteMedianMS": 5837.100000008941,
+      "warmSynthMedianMS": 293.79999999701977
+    },
+    {
+      "arm": "B",
+      "card": "nvidia",
+      "trials": 5,
+      "successes": 5,
+      "failures": 0,
+      "readyMedianMS": 3388.7999999970198,
+      "coldSynthMedianMS": 1149.9000000059605,
+      "coldFirstCompleteMedianMS": 4527.29999999702,
+      "warmSynthMedianMS": 301.79999999701977
+    }
+  ],
+  "arms": [
+    {
+      "arm": "A",
+      "card": "nvidia",
+      "trials": 5,
+      "successes": 5,
+      "failures": 0,
+      "readyMedianMS": 5167.600000008941,
+      "coldSynthMedianMS": 654.2000000029802,
+      "coldFirstCompleteMedianMS": 5837.100000008941,
+      "warmSynthMedianMS": 293.79999999701977,
+      "runs": [
+        {
+          "trial": 1,
+          "arm": "A",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 5245.70000000298,
+          "coldSynthMS": 651.7999999970198,
+          "warmSynthMS": 293.79999999701977,
+          "coldFirstCompleteMS": 5897.5,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        },
+        {
+          "trial": 2,
+          "arm": "A",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 5620.800000011921,
+          "coldSynthMS": 728,
+          "warmSynthMS": 315.69999998807907,
+          "coldFirstCompleteMS": 6348.800000011921,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        },
+        {
+          "trial": 3,
+          "arm": "A",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 4964.9000000059605,
+          "coldSynthMS": 632,
+          "warmSynthMS": 290.19999998807907,
+          "coldFirstCompleteMS": 5596.9000000059605,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        },
+        {
+          "trial": 4,
+          "arm": "A",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 4950.9000000059605,
+          "coldSynthMS": 654.2000000029802,
+          "warmSynthMS": 293.29999999701977,
+          "coldFirstCompleteMS": 5605.100000008941,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        },
+        {
+          "trial": 5,
+          "arm": "A",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 5167.600000008941,
+          "coldSynthMS": 669.5,
+          "warmSynthMS": 295.29999999701977,
+          "coldFirstCompleteMS": 5837.100000008941,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": null,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "card": "nvidia",
+      "trials": 5,
+      "successes": 5,
+      "failures": 0,
+      "readyMedianMS": 3388.7999999970198,
+      "coldSynthMedianMS": 1149.9000000059605,
+      "coldFirstCompleteMedianMS": 4527.29999999702,
+      "warmSynthMedianMS": 301.79999999701977,
+      "runs": [
+        {
+          "trial": 1,
+          "arm": "B",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 3904.7999999970198,
+          "coldSynthMS": 1170.300000011921,
+          "warmSynthMS": 301.79999999701977,
+          "coldFirstCompleteMS": 5075.100000008941,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 2456.7000000029802,
+            "backboneReadyMS": 2497.2999999970198,
+            "gpuAcousticReadyMS": 2891.7000000029802
+          },
+          "errors": []
+        },
+        {
+          "trial": 2,
+          "arm": "B",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 3268.7000000029802,
+          "coldSynthMS": 1149.9000000059605,
+          "warmSynthMS": 302.70000000298023,
+          "coldFirstCompleteMS": 4418.600000008941,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 1881.5,
+            "backboneReadyMS": 1922.2999999970198,
+            "gpuAcousticReadyMS": 2349.7000000029802
+          },
+          "errors": []
+        },
+        {
+          "trial": 3,
+          "arm": "B",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 3363,
+          "coldSynthMS": 1164.2999999970198,
+          "warmSynthMS": 301.5,
+          "coldFirstCompleteMS": 4527.29999999702,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 1992,
+            "backboneReadyMS": 2030.3999999910593,
+            "gpuAcousticReadyMS": 2424.2999999970198
+          },
+          "errors": []
+        },
+        {
+          "trial": 4,
+          "arm": "B",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 3388.7999999970198,
+          "coldSynthMS": 1123.9000000059605,
+          "warmSynthMS": 307,
+          "coldFirstCompleteMS": 4512.70000000298,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 1906.7000000029802,
+            "backboneReadyMS": 1949.7999999970198,
+            "gpuAcousticReadyMS": 2390.7999999970198
+          },
+          "errors": []
+        },
+        {
+          "trial": 5,
+          "arm": "B",
+          "card": "nvidia",
+          "ok": true,
+          "readyMS": 3485.2000000029802,
+          "coldSynthMS": 1149.2999999970198,
+          "warmSynthMS": 294.80000001192093,
+          "coldFirstCompleteMS": 4634.5,
+          "samples1": 92160,
+          "samples2": 92160,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "meta": {
+            "arm": "B",
+            "cpuSessionsCreatedAtInit": false,
+            "peakSessionCreations": 1,
+            "gpuDecoderReadyMS": 2082.0999999940395,
+            "backboneReadyMS": 2121.5,
+            "gpuAcousticReadyMS": 2511.5
+          },
+          "errors": []
+        }
+      ]
+    }
+  ]
+}
