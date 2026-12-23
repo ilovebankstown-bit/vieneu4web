@@ -27,7 +27,7 @@ const MIME = {
 
 function patchEngineForAdreno(source) {
   const oldVal = "const validated=(info?.vendor==='amd'&&info?.architecture==='gcn-4')||(info?.vendor==='nvidia'&&info?.architecture==='pascal');";
-  const newVal = "const validated=(info?.vendor==='amd'&&info?.architecture==='gcn-4')||(info?.vendor==='nvidia'&&info?.architecture==='pascal')||(info?.vendor==='qualcomm');";
+  const newVal = "const validated=Boolean(adapter&&!info?.isFallbackAdapter&&(adapter.limits?.maxComputeInvocationsPerWorkgroup??0)>=256);";
   if (!source.includes(oldVal)) throw new Error('validated check not found');
   let patched = source.replace(oldVal, newVal);
 
@@ -73,9 +73,8 @@ function patchEngineForAdreno(source) {
     if(device==='gpu'&&backbone instanceof TurboGPU){
      try{
       const nvidia=backbone.info.vendor==='nvidia'&&backbone.info.architecture==='pascal';
-      const amd=backbone.info.vendor==='amd'&&backbone.info.architecture==='gcn-4';
-      const qcom=backbone.info.vendor==='qualcomm';
-      if(amd||nvidia||qcom){
+      const capable=!backbone.info.isFallbackAdapter;
+      if(capable){
        const selected=backbone;
        const settings={sampling:nvidia?'bitonic':'fused',prefix:true};
        const acoustic=new AcousticGPU();gpuAcoustic=acoustic;

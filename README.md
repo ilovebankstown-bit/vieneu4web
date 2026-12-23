@@ -107,10 +107,15 @@ Standalone experimental scripts and JSON traces investigating:
 Ships **Arm B** (GPU-first initialization with lazy serialized CPU fallback) as an overlay on top of V7.3:
 - **`sessionCoordinator75.js`**: serializes all `InferenceSession.create` calls through one FIFO queue (`peakSessionCreations === 1`), deduplicates concurrent calls, handles cancellation/timeout/worker-recovery, and performs idempotent disposal including late completions.
 - **`engine.js`, `audioGPU.js`, `streamDecoder72.js`, `decoderOptions73.js`, `index.html`**: routes every runtime session creation through `sessionCoordinator75`, defers standalone CPU acoustic/decoder sessions on GPU startup, keeps V7.3 production selectable as **Arm A**, and adds `device.lost` cleanup.
-- **Measured hardware results** (`bench-gpu-first75.cjs`, N = 2 trials/arm, **0 timeouts**):
-  - **GTX 1050 Ti:** `ready` **7,462 → 4,560 ms (−38.9%)**, cold first PCM **8,550 → 6,252 ms (−26.9%)**, warm synth **457 → 342 ms**
-  - **RX 580:** `ready` **7,776 → 4,992 ms (−35.8%)**, cold first PCM **8,531 → 6,453 ms (−24.4%)**, warm synth **333 → 327 ms**
-- Also includes the standalone isolation/baseline harnesses (`direct-baseline.cjs`, `isolate-init.cjs`) and `test-v75-coordinator.cjs` (`6/6` passing).
+- **Measured hardware results (N = 5 head-to-head, 0 timeouts):**
+  - **GTX 1050 Ti:** `ready` **5,168 → 3,389 ms (−34.4%)**, cold first PCM **5,837 → 4,527 ms (−22.4%)**, warm synth **294 → 302 ms (+2.7%)**
+  - **RX 580:** `ready` **6,218 → 3,296 ms (−47.0%)**, cold first PCM **7,012 → 4,467 ms (−36.3%)**, warm synth **515 → 342 ms (−33.7%)**
+- **Same 2-sentence profile — Motorola phone (`qualcomm/adreno-8xx`) vs PC (Arm B, long 6.48 s audio):**
+  - **Phone `adreno-8xx`:** **1,926 ms** (**0.30× RTF**, 7.2× faster than phone CPU `13,881 ms`)
+  - **PC RX 580 (`gcn-4`):** **2,070 ms** (**0.32× RTF**)
+  - **PC GTX 1050 Ti (`pascal`):** **2,418 ms** (**0.37× RTF**)
+  - Uses a capability-based hardware GPU check (`!isFallbackAdapter && maxComputeInvocationsPerWorkgroup >= 256`) with safe non-NVIDIA defaults and automatic fallback.
+- Also includes `direct-baseline.cjs`, `isolate-init.cjs`, `bench-phone-auto.cjs`, `bench-pc-same-profile.cjs`, and `test-v75-coordinator.cjs` (`6/6` passing).
 
 ---
 

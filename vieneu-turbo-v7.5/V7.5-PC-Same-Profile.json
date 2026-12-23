@@ -1,0 +1,217 @@
+{
+  "format": "v75-pc-same-profile-v1",
+  "texts": [
+    {
+      "name": "short",
+      "text": "Xin chào, hôm nay trời đẹp quá."
+    },
+    {
+      "name": "long",
+      "text": "Xin chào, hôm nay trời đẹp quá. Tôi đang kiểm tra tốc độ tạo giọng nói tiếng Việt trực tiếp trên điện thoại bằng WebGPU."
+    }
+  ],
+  "voice": "Adam",
+  "timestamp": "2026-12-23T10:53:18.485Z",
+  "cards": [
+    {
+      "card": "nvidia",
+      "luid": "0,59893",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal"
+      },
+      "results": [
+        {
+          "mode": "GPU Opt (V7.5 B)",
+          "readyMS": 4108,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "runs": [
+            {
+              "name": "short",
+              "synthMS": 1641,
+              "rtf": 0.85,
+              "samples": 92160,
+              "durationSec": 1.92,
+              "finite": true,
+              "peak": 0.8139,
+              "rms": 0.1096
+            },
+            {
+              "name": "long",
+              "synthMS": 2418,
+              "rtf": 0.37,
+              "samples": 311040,
+              "durationSec": 6.48,
+              "finite": true,
+              "peak": 0.8898,
+              "rms": 0.1056
+            }
+          ]
+        },
+        {
+          "mode": "GPU Standard",
+          "readyMS": 3846,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "runs": [
+            {
+              "name": "short",
+              "synthMS": 607,
+              "rtf": 0.32,
+              "samples": 92160,
+              "durationSec": 1.92,
+              "finite": true,
+              "peak": 0.8139,
+              "rms": 0.1096
+            },
+            {
+              "name": "long",
+              "synthMS": 1480,
+              "rtf": 0.23,
+              "samples": 311040,
+              "durationSec": 6.48,
+              "finite": true,
+              "peak": 0.8898,
+              "rms": 0.1056
+            }
+          ]
+        },
+        {
+          "mode": "CPU (WASM)",
+          "readyMS": 2076,
+          "details": {
+            "synthesis": "cpu",
+            "decoder": "cpu"
+          },
+          "runs": [
+            {
+              "name": "short",
+              "synthMS": 3315,
+              "rtf": 1.73,
+              "samples": 92160,
+              "durationSec": 1.92,
+              "finite": true,
+              "peak": 0.8139,
+              "rms": 0.1096
+            },
+            {
+              "name": "long",
+              "synthMS": 11831,
+              "rtf": 1.83,
+              "samples": 311040,
+              "durationSec": 6.48,
+              "finite": true,
+              "peak": 0.6964,
+              "rms": 0.114
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "card": "amd",
+      "luid": "0,62775",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "gcn-4"
+      },
+      "results": [
+        {
+          "mode": "GPU Opt (V7.5 B)",
+          "readyMS": 3340,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "runs": [
+            {
+              "name": "short",
+              "synthMS": 1278,
+              "rtf": 0.67,
+              "samples": 92160,
+              "durationSec": 1.92,
+              "finite": true,
+              "peak": 0.8139,
+              "rms": 0.1096
+            },
+            {
+              "name": "long",
+              "synthMS": 2070,
+              "rtf": 0.32,
+              "samples": 311040,
+              "durationSec": 6.48,
+              "finite": true,
+              "peak": 0.8898,
+              "rms": 0.1056
+            }
+          ]
+        },
+        {
+          "mode": "GPU Standard",
+          "readyMS": 5367,
+          "details": {
+            "synthesis": "optimized-gpu",
+            "decoder": "webgpu-wasm"
+          },
+          "runs": [
+            {
+              "name": "short",
+              "synthMS": 668,
+              "rtf": 0.35,
+              "samples": 92160,
+              "durationSec": 1.92,
+              "finite": true,
+              "peak": 0.8139,
+              "rms": 0.1096
+            },
+            {
+              "name": "long",
+              "synthMS": 2236,
+              "rtf": 0.35,
+              "samples": 311040,
+              "durationSec": 6.48,
+              "finite": true,
+              "peak": 0.8898,
+              "rms": 0.1056
+            }
+          ]
+        },
+        {
+          "mode": "CPU (WASM)",
+          "readyMS": 2811,
+          "details": {
+            "synthesis": "cpu",
+            "decoder": "cpu"
+          },
+          "runs": [
+            {
+              "name": "short",
+              "synthMS": 4028,
+              "rtf": 2.1,
+              "samples": 92160,
+              "durationSec": 1.92,
+              "finite": true,
+              "peak": 0.8139,
+              "rms": 0.1096
+            },
+            {
+              "name": "long",
+              "synthMS": 11936,
+              "rtf": 1.84,
+              "samples": 311040,
+              "durationSec": 6.48,
+              "finite": true,
+              "peak": 0.6964,
+              "rms": 0.114
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
