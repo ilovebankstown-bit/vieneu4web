@@ -1,0 +1,274 @@
+{
+  "format": "v75-init-isolation-v1",
+  "card": "nvidia",
+  "arm": "E",
+  "luid": "0,59893",
+  "warmup": false,
+  "events": [
+    {
+      "type": "start",
+      "name": "runtime",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 19.200000002980232,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935719
+    },
+    {
+      "type": "start",
+      "name": "acoustic-graph",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 19.5,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935722
+    },
+    {
+      "type": "start",
+      "name": "decoder-graph",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 20.100000008940697,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935722
+    },
+    {
+      "type": "start",
+      "name": "backbone-assets",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 20.299999997019768,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935723
+    },
+    {
+      "type": "start",
+      "name": "wasm",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 20.600000008940697,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935723
+    },
+    {
+      "type": "start",
+      "name": "heads",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 20.700000002980232,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935724
+    },
+    {
+      "type": "end",
+      "name": "wasm",
+      "worker": "isolation-worker",
+      "time": 83.6000000089407,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935782
+    },
+    {
+      "type": "end",
+      "name": "heads",
+      "worker": "isolation-worker",
+      "time": 109.20000000298023,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935808
+    },
+    {
+      "type": "end",
+      "name": "acoustic-graph",
+      "worker": "isolation-worker",
+      "time": 188.79999999701977,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012935887
+    },
+    {
+      "type": "end",
+      "name": "runtime",
+      "worker": "isolation-worker",
+      "time": 346.70000000298023,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936045
+    },
+    {
+      "type": "end",
+      "name": "decoder-graph",
+      "worker": "isolation-worker",
+      "time": 484.79999999701977,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936183
+    },
+    {
+      "type": "end",
+      "name": "backbone-assets",
+      "worker": "isolation-worker",
+      "time": 635.9000000059605,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936334
+    },
+    {
+      "type": "start",
+      "name": "embeddings",
+      "deps": [
+        "wasm",
+        "heads"
+      ],
+      "worker": "isolation-worker",
+      "time": 635.9000000059605,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936336
+    },
+    {
+      "type": "end",
+      "name": "embeddings",
+      "worker": "isolation-worker",
+      "time": 645.6000000089407,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936343
+    },
+    {
+      "type": "start",
+      "name": "adapter",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 645.6000000089407,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936344
+    },
+    {
+      "type": "end",
+      "name": "adapter",
+      "worker": "isolation-worker",
+      "time": 716.7000000029802,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936415
+    },
+    {
+      "type": "adapter",
+      "vendor": "nvidia",
+      "architecture": "pascal",
+      "fallback": false,
+      "deviceIdentifier": "not exposed by WebGPU",
+      "worker": "isolation-worker",
+      "time": 716.9000000059605,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936416
+    },
+    {
+      "type": "start",
+      "name": "backbone",
+      "deps": [
+        "backbone-assets",
+        "embeddings",
+        "adapter"
+      ],
+      "worker": "isolation-worker",
+      "time": 716.9000000059605,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936417
+    },
+    {
+      "type": "start",
+      "name": "gpu-decoder",
+      "deps": [
+        "runtime",
+        "decoder-graph"
+      ],
+      "worker": "isolation-worker",
+      "time": 717.9000000059605,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936419
+    },
+    {
+      "type": "start",
+      "name": "cpu-sessions",
+      "deps": [
+        "runtime",
+        "acoustic-graph",
+        "decoder-graph"
+      ],
+      "worker": "isolation-worker",
+      "time": 718.9000000059605,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936420
+    },
+    {
+      "type": "start",
+      "name": "cpu-acoustic",
+      "deps": [
+        "runtime"
+      ],
+      "worker": "isolation-worker",
+      "time": 718.9000000059605,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936421
+    },
+    {
+      "type": "start",
+      "name": "cpu-decoder",
+      "deps": [
+        "runtime"
+      ],
+      "worker": "isolation-worker",
+      "time": 719,
+      "timeOrigin": 1798012935697.9,
+      "hostTime": 1798012936421
+    }
+  ],
+  "started": 1798012935344,
+  "limitations": [
+    "experimental isolated operations, not production engine",
+    "worker-local event-loop heartbeat; external host watchdog",
+    "no audio or fallback parity"
+  ],
+  "status": "timeout",
+  "sourceHash": "a789a03a1f128a3ea7fb9b5c4f9a0f12f7241e8326e168c32197617df36f4821",
+  "browser": "154.0.8037.92",
+  "result": {
+    "type": "timeout"
+  },
+  "pending": [
+    {
+      "name": "backbone",
+      "deps": [
+        "backbone-assets",
+        "embeddings",
+        "adapter"
+      ],
+      "start": 1798012936417
+    },
+    {
+      "name": "gpu-decoder",
+      "deps": [
+        "runtime",
+        "decoder-graph"
+      ],
+      "start": 1798012936419
+    },
+    {
+      "name": "cpu-sessions",
+      "deps": [
+        "runtime",
+        "acoustic-graph",
+        "decoder-graph"
+      ],
+      "start": 1798012936420
+    },
+    {
+      "name": "cpu-acoustic",
+      "deps": [
+        "runtime"
+      ],
+      "start": 1798012936421
+    },
+    {
+      "name": "cpu-decoder",
+      "deps": [
+        "runtime"
+      ],
+      "start": 1798012936421
+    }
+  ],
+  "elapsedMS": 60477
+}

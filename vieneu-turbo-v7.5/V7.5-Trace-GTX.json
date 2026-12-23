@@ -1,0 +1,1387 @@
+{
+  "format": "v75-direct-baseline-v1",
+  "commit": "3fb9ed56",
+  "card": "nvidia",
+  "luid": "0,59893",
+  "source": "direct loadVieneuModel; no reader worker or playback",
+  "mode": "blank-trace",
+  "order": [
+    "turbo",
+    "nano"
+  ],
+  "freshContextPerLaunch": true,
+  "cacheCaveat": "fresh browser context; OS and driver caches not cleared",
+  "sentences": [
+    "Kéo dây qua vòng.",
+    "Xin chào, hôm nay trời đẹp quá.",
+    "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút."
+  ],
+  "runs": [
+    {
+      "launch": 0,
+      "version": "154.0.8037.92",
+      "order": [
+        "turbo",
+        "nano"
+      ],
+      "timeOrigin": 1798010341262.7,
+      "trace": [
+        {
+          "name": "voice-bank-fetch-parse",
+          "start": 67.6000000089407,
+          "end": 115.1000000089407,
+          "ok": true
+        },
+        {
+          "name": "wasm-module-fetch",
+          "start": 67.80000001192093,
+          "end": 129.20000000298023,
+          "ok": true
+        },
+        {
+          "name": "heads-fetch-decompress",
+          "start": 67.90000000596046,
+          "end": 216.20000000298023,
+          "ok": true
+        },
+        {
+          "name": "acoustic-graph-fetch-decompress",
+          "start": 68.30000001192093,
+          "end": 623.8000000119209,
+          "ok": true
+        },
+        {
+          "name": "pronunciation",
+          "start": 66,
+          "end": 670.8000000119209,
+          "ok": true
+        },
+        {
+          "name": "decoder-graph-fetch-decompress",
+          "start": 68.5,
+          "end": 777.7000000029802,
+          "ok": true
+        },
+        {
+          "name": "ort-runtime",
+          "start": 68.1000000089407,
+          "end": 881.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "backbone-assets",
+          "start": 68.6000000089407,
+          "end": 1042.2000000029802,
+          "ok": true
+        },
+        {
+          "name": "cpu-acoustic-session",
+          "start": 1048.1000000089407,
+          "end": 3332.9000000059605,
+          "ok": true
+        },
+        {
+          "name": "cpu-decoder-session",
+          "start": 1049.2000000029802,
+          "end": 3332.9000000059605,
+          "ok": true
+        },
+        {
+          "name": "cpu-audio-init",
+          "start": 1048.1000000089407,
+          "end": 3333,
+          "ok": true
+        },
+        {
+          "name": "backbone-init",
+          "start": 1045.7000000029802,
+          "end": 3526.5,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-init",
+          "start": 3528.1000000089407,
+          "end": 3837.800000011921,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-session",
+          "start": 3529.300000011921,
+          "end": 5288,
+          "ok": true
+        },
+        {
+          "name": "projection-candidate",
+          "start": 3526.5,
+          "end": 5307.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "projection-prefill",
+          "start": 3526.800000011921,
+          "end": 5307.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "projection-setup",
+          "start": 3526.5,
+          "end": 5307.5,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-prepare",
+          "start": 3837.800000011921,
+          "end": 5386.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-setup",
+          "start": 3528.1000000089407,
+          "end": 5386.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-warmup",
+          "start": 5288.300000011921,
+          "end": 5833.9000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-setup",
+          "start": 3529.2000000029802,
+          "end": 5833.9000000059605,
+          "ok": true
+        }
+      ],
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 30.900000005960464,
+          "modelReadyMS": 5768.29999999702,
+          "importToReadyMS": 5799.20000000298,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 550.0999999940395,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 447.20000000298023,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 640.2000000029802,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 31.299999997019768,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 181.1000000089407,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 888.2999999970198,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 944.5,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 1007.5,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 1011,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 5799.20000000298,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        },
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 14.099999994039536,
+          "modelReadyMS": 1133.2999999970198,
+          "importToReadyMS": 1147.3999999910593,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 781.7000000029802,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 664.6000000089407,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 765.5,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 14.200000002980232,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 539.2000000029802,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 813,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 859.8999999910593,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 867.5999999940395,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 1058.3999999910593,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 1147.2999999970198,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "launch": 1,
+      "version": "154.0.8037.92",
+      "order": [
+        "turbo",
+        "nano"
+      ],
+      "timeOrigin": 1798010352565.2,
+      "trace": [
+        {
+          "name": "voice-bank-fetch-parse",
+          "start": 56.30000001192093,
+          "end": 129.1000000089407,
+          "ok": true
+        },
+        {
+          "name": "wasm-module-fetch",
+          "start": 56.400000005960464,
+          "end": 129.1000000089407,
+          "ok": true
+        },
+        {
+          "name": "heads-fetch-decompress",
+          "start": 56.6000000089407,
+          "end": 151.80000001192093,
+          "ok": true
+        },
+        {
+          "name": "acoustic-graph-fetch-decompress",
+          "start": 57,
+          "end": 528.1000000089407,
+          "ok": true
+        },
+        {
+          "name": "pronunciation",
+          "start": 55.400000005960464,
+          "end": 573.7000000029802,
+          "ok": true
+        },
+        {
+          "name": "decoder-graph-fetch-decompress",
+          "start": 57.1000000089407,
+          "end": 676.8000000119209,
+          "ok": true
+        },
+        {
+          "name": "ort-runtime",
+          "start": 56.80000001192093,
+          "end": 777.5,
+          "ok": true
+        },
+        {
+          "name": "backbone-assets",
+          "start": 57.30000001192093,
+          "end": 934.6000000089407,
+          "ok": true
+        },
+        {
+          "name": "cpu-acoustic-session",
+          "start": 938.3000000119209,
+          "end": 3569.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "cpu-decoder-session",
+          "start": 939.6000000089407,
+          "end": 3569.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "cpu-audio-init",
+          "start": 938.2000000029802,
+          "end": 3569.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "backbone-init",
+          "start": 936.4000000059605,
+          "end": 3802.2000000029802,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-init",
+          "start": 3804.1000000089407,
+          "end": 4127.300000011921,
+          "ok": true
+        },
+        {
+          "name": "projection-candidate",
+          "start": 3802.4000000059605,
+          "end": 4152.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-session",
+          "start": 3805.1000000089407,
+          "end": 5801.70000000298,
+          "ok": true
+        },
+        {
+          "name": "projection-prefill",
+          "start": 3802.9000000059605,
+          "end": 5839.9000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-prepare",
+          "start": 4127.300000011921,
+          "end": 5839.9000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-setup",
+          "start": 3804.1000000089407,
+          "end": 5840,
+          "ok": true
+        },
+        {
+          "name": "projection-setup",
+          "start": 3802.300000011921,
+          "end": 5840,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-warmup",
+          "start": 5802.100000008941,
+          "end": 6549.9000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-setup",
+          "start": 3805,
+          "end": 6549.9000000059605,
+          "ok": true
+        }
+      ],
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 35,
+          "modelReadyMS": 6494.79999999702,
+          "importToReadyMS": 6529.79999999702,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 571.7999999970198,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 443,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 638,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 35.29999999701977,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 525.5999999940395,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 818.0999999940395,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 870.0999999940395,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 914.5999999940395,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 916.2999999970198,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 6529.79999999702,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        },
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 14.200000002980232,
+          "modelReadyMS": 734.7000000029802,
+          "importToReadyMS": 748.9000000059605,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 819.0999999940395,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 690.2999999970198,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 818.4000000059605,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 14.200000002980232,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 287.90000000596046,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 463.70000000298023,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 500.90000000596046,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 506.40000000596046,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 664,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 748.9000000059605,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "launch": 2,
+      "version": "154.0.8037.92",
+      "order": [
+        "turbo",
+        "nano"
+      ],
+      "timeOrigin": 1798010364667.3,
+      "trace": [
+        {
+          "name": "wasm-module-fetch",
+          "start": 66.20000000298023,
+          "end": 155.90000000596046,
+          "ok": true
+        },
+        {
+          "name": "voice-bank-fetch-parse",
+          "start": 66,
+          "end": 159.80000001192093,
+          "ok": true
+        },
+        {
+          "name": "heads-fetch-decompress",
+          "start": 66.30000001192093,
+          "end": 243.6000000089407,
+          "ok": true
+        },
+        {
+          "name": "acoustic-graph-fetch-decompress",
+          "start": 66.70000000298023,
+          "end": 732.8000000119209,
+          "ok": true
+        },
+        {
+          "name": "pronunciation",
+          "start": 64.5,
+          "end": 772.8000000119209,
+          "ok": true
+        },
+        {
+          "name": "ort-runtime",
+          "start": 66.5,
+          "end": 923.8000000119209,
+          "ok": true
+        },
+        {
+          "name": "decoder-graph-fetch-decompress",
+          "start": 66.80000001192093,
+          "end": 1042.6000000089407,
+          "ok": true
+        },
+        {
+          "name": "backbone-assets",
+          "start": 67,
+          "end": 1231,
+          "ok": true
+        },
+        {
+          "name": "cpu-acoustic-session",
+          "start": 1238.300000011921,
+          "end": 3162.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "cpu-decoder-session",
+          "start": 1239.300000011921,
+          "end": 3162.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "cpu-audio-init",
+          "start": 1238.2000000029802,
+          "end": 3162.5,
+          "ok": true
+        },
+        {
+          "name": "backbone-init",
+          "start": 1235.5,
+          "end": 3348.300000011921,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-init",
+          "start": 3349.800000011921,
+          "end": 3605.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "projection-candidate",
+          "start": 3348.5,
+          "end": 3612.1000000089407,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-session",
+          "start": 3350.5,
+          "end": 4845.600000008941,
+          "ok": true
+        },
+        {
+          "name": "projection-prefill",
+          "start": 3348.800000011921,
+          "end": 4864.20000000298,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-prepare",
+          "start": 3605.4000000059605,
+          "end": 4864.20000000298,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-setup",
+          "start": 3349.800000011921,
+          "end": 4864.20000000298,
+          "ok": true
+        },
+        {
+          "name": "projection-setup",
+          "start": 3348.300000011921,
+          "end": 4864.20000000298,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-warmup",
+          "start": 4845.9000000059605,
+          "end": 5365.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-setup",
+          "start": 3350.5,
+          "end": 5365.5,
+          "ok": true
+        }
+      ],
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 35,
+          "modelReadyMS": 5301.5,
+          "importToReadyMS": 5336.5,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 607,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 446.79999999701977,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 710.5,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 35.3999999910593,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 218.29999999701977,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 1071.5,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 1135.0999999940395,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 1202.0999999940395,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 1206.3999999910593,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 5336.5,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        },
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 30.69999998807907,
+          "modelReadyMS": 1030.5,
+          "importToReadyMS": 1061.199999988079,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 835,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 669,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 764.8000000119209,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 30.899999991059303,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 480.59999999403954,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 726.0999999940395,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 776.7999999970198,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 782.8999999910593,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 967.1999999880791,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 1061.199999988079,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "launch": 3,
+      "version": "154.0.8037.92",
+      "order": [
+        "turbo",
+        "nano"
+      ],
+      "timeOrigin": 1798010375653.6,
+      "trace": [
+        {
+          "name": "voice-bank-fetch-parse",
+          "start": 39.599999994039536,
+          "end": 127,
+          "ok": true
+        },
+        {
+          "name": "wasm-module-fetch",
+          "start": 39.79999999701977,
+          "end": 127,
+          "ok": true
+        },
+        {
+          "name": "heads-fetch-decompress",
+          "start": 39.8999999910593,
+          "end": 159.59999999403954,
+          "ok": true
+        },
+        {
+          "name": "acoustic-graph-fetch-decompress",
+          "start": 40.3999999910593,
+          "end": 565.7999999970198,
+          "ok": true
+        },
+        {
+          "name": "pronunciation",
+          "start": 38,
+          "end": 619.5999999940395,
+          "ok": true
+        },
+        {
+          "name": "decoder-graph-fetch-decompress",
+          "start": 40.599999994039536,
+          "end": 749.0999999940395,
+          "ok": true
+        },
+        {
+          "name": "ort-runtime",
+          "start": 40.099999994039536,
+          "end": 891.8999999910593,
+          "ok": true
+        },
+        {
+          "name": "backbone-assets",
+          "start": 40.599999994039536,
+          "end": 1011.7999999970198,
+          "ok": true
+        },
+        {
+          "name": "cpu-acoustic-session",
+          "start": 1018.1999999880791,
+          "end": 2886.2999999970198,
+          "ok": true
+        },
+        {
+          "name": "cpu-decoder-session",
+          "start": 1019,
+          "end": 2886.2999999970198,
+          "ok": true
+        },
+        {
+          "name": "cpu-audio-init",
+          "start": 1018.0999999940395,
+          "end": 2886.2999999970198,
+          "ok": true
+        },
+        {
+          "name": "backbone-init",
+          "start": 1016.0999999940395,
+          "end": 3066.2999999970198,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-init",
+          "start": 3067.7999999970198,
+          "end": 3316.699999988079,
+          "ok": true
+        },
+        {
+          "name": "projection-candidate",
+          "start": 3066.5,
+          "end": 3322.7999999970198,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-session",
+          "start": 3068.5999999940395,
+          "end": 5043.5999999940395,
+          "ok": true
+        },
+        {
+          "name": "projection-prefill",
+          "start": 3066.7999999970198,
+          "end": 5067.79999999702,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-prepare",
+          "start": 3316.699999988079,
+          "end": 5067.79999999702,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-setup",
+          "start": 3067.7999999970198,
+          "end": 5067.79999999702,
+          "ok": true
+        },
+        {
+          "name": "projection-setup",
+          "start": 3066.3999999910593,
+          "end": 5067.79999999702,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-warmup",
+          "start": 5043.899999991059,
+          "end": 5593.899999991059,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-setup",
+          "start": 3068.5999999940395,
+          "end": 5593.899999991059,
+          "ok": true
+        }
+      ],
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 18.099999994039536,
+          "modelReadyMS": 5556.29999999702,
+          "importToReadyMS": 5574.399999991059,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 548.4000000059605,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 438.29999999701977,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 627.9000000059605,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 18.5,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 167.79999999701977,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 876.2999999970198,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 932.5999999940395,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 992.5,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 996.5999999940395,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 5574.399999991059,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        },
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 9.700000002980232,
+          "modelReadyMS": 725.0999999940395,
+          "importToReadyMS": 734.7999999970198,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 801.1000000089407,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 655.2000000029802,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 784.0999999940395,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 9.799999997019768,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 283.70000000298023,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 465.70000000298023,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 501.1000000089407,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 506.29999999701977,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 657.6000000089407,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 734.7999999970198,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "launch": 4,
+      "version": "154.0.8037.92",
+      "order": [
+        "turbo",
+        "nano"
+      ],
+      "timeOrigin": 1798010386283.7,
+      "trace": [
+        {
+          "name": "wasm-module-fetch",
+          "start": 43.79999999701977,
+          "end": 120.29999999701977,
+          "ok": true
+        },
+        {
+          "name": "voice-bank-fetch-parse",
+          "start": 43.599999994039536,
+          "end": 120.90000000596046,
+          "ok": true
+        },
+        {
+          "name": "heads-fetch-decompress",
+          "start": 44,
+          "end": 199.20000000298023,
+          "ok": true
+        },
+        {
+          "name": "acoustic-graph-fetch-decompress",
+          "start": 44.400000005960464,
+          "end": 597.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "pronunciation",
+          "start": 42.29999999701977,
+          "end": 654.2999999970198,
+          "ok": true
+        },
+        {
+          "name": "decoder-graph-fetch-decompress",
+          "start": 44.5,
+          "end": 778,
+          "ok": true
+        },
+        {
+          "name": "ort-runtime",
+          "start": 44.099999994039536,
+          "end": 913.7000000029802,
+          "ok": true
+        },
+        {
+          "name": "backbone-assets",
+          "start": 44.599999994039536,
+          "end": 1024.2000000029802,
+          "ok": true
+        },
+        {
+          "name": "cpu-acoustic-session",
+          "start": 1028.4000000059605,
+          "end": 3519.7999999970198,
+          "ok": true
+        },
+        {
+          "name": "cpu-decoder-session",
+          "start": 1029.2999999970198,
+          "end": 3519.7999999970198,
+          "ok": true
+        },
+        {
+          "name": "cpu-audio-init",
+          "start": 1028.2999999970198,
+          "end": 3519.7999999970198,
+          "ok": true
+        },
+        {
+          "name": "backbone-init",
+          "start": 1026.2000000029802,
+          "end": 3714.4000000059605,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-init",
+          "start": 3716.5999999940395,
+          "end": 4133.29999999702,
+          "ok": true
+        },
+        {
+          "name": "projection-candidate",
+          "start": 3714.5999999940395,
+          "end": 4141.0999999940395,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-session",
+          "start": 3717.4000000059605,
+          "end": 5714.20000000298,
+          "ok": true
+        },
+        {
+          "name": "projection-prefill",
+          "start": 3715.0999999940395,
+          "end": 5737.20000000298,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-prepare",
+          "start": 4133.29999999702,
+          "end": 5737.20000000298,
+          "ok": true
+        },
+        {
+          "name": "gpu-acoustic-setup",
+          "start": 3716.5999999940395,
+          "end": 5737.20000000298,
+          "ok": true
+        },
+        {
+          "name": "projection-setup",
+          "start": 3714.4000000059605,
+          "end": 5737.20000000298,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-warmup",
+          "start": 5714.70000000298,
+          "end": 6273,
+          "ok": true
+        },
+        {
+          "name": "gpu-decoder-setup",
+          "start": 3717.2999999970198,
+          "end": 6273,
+          "ok": true
+        }
+      ],
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 20.200000002980232,
+          "modelReadyMS": 6231.0999999940395,
+          "importToReadyMS": 6251.29999999702,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 559.7999999970198,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 462.20000000298023,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 639.7000000029802,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 20.599999994039536,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 181.70000000298023,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 894.5,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 952.8999999910593,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 1002.7000000029802,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 1004.5,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 6251.29999999702,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        },
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 11.5,
+          "modelReadyMS": 742.4000000059605,
+          "importToReadyMS": 753.9000000059605,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 803.6999999880791,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 674.3000000119209,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 768.7999999970198,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 11.599999994039536,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 293.29999999701977,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 475.59999999403954,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 514,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 519.2999999970198,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 669.2000000029802,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 753.9000000059605,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true
+}

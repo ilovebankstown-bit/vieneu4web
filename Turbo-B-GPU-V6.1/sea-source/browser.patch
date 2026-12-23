@@ -1,0 +1,83 @@
+--- a/src/core/dict.rs
++++ b/src/core/dict.rs
+@@ -16,8 +16,6 @@
+ //!
+ //! The mmap is never modified; `scripts/seap.py` is the writer.
+ 
+-use memmap2::Mmap;
+-use std::fs::File;
+ use std::io;
+ 
+ /// Section kinds for version-2 language tables.
+@@ -32,7 +30,7 @@
+ pub const SECTION_ID: u32 = 5;
+ 
+ pub struct PhonemeDict {
+-    mmap: Mmap,
++    mmap: &'static [u8],
+     string_count: u32,
+     merged_count: u32,
+     common_count: u32,
+@@ -46,9 +44,8 @@
+ }
+ 
+ impl PhonemeDict {
+-    pub fn new(path: &str) -> io::Result<Self> {
+-        let file = File::open(path)?;
+-        let mmap = unsafe { Mmap::map(&file)? };
++    pub fn new(_path: &str) -> io::Result<Self> {
++        let mmap: &'static [u8] = crate::DICT.get().unwrap();
+ 
+         if mmap.len() < 32 || &mmap[0..4] != b"SEAP" {
+             return Err(io::Error::new(io::ErrorKind::InvalidData, "Invalid dictionary format"));
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -213,3 +213,29 @@
+     m.add_function(wrap_pyfunction!(punc_norm, m)?)?;
+     Ok(())
+ }
++
++// Single-threaded browser ABI. The result is valid through the next call.
++thread_local! {
++ static ENGINE: g2p::G2PEngine = g2p::G2PEngine::new("").unwrap();
++ static NORM: lang::vi::Normalizer = lang::vi::Normalizer::new("vi",Some(""));
++ static OUT: std::cell::RefCell<String> = std::cell::RefCell::new(String::new());
++}
++#[no_mangle] pub extern "C" fn alloc(n:usize)->*mut u8 {
++ Box::into_raw(vec![0u8;n].into_boxed_slice()) as *mut u8
++}
++#[no_mangle] pub unsafe extern "C" fn process(p:*mut u8,n:usize,mode:u32)->usize{
++ let bytes=Vec::from_raw_parts(p,n,n);
++ let s=std::str::from_utf8(&bytes).unwrap();
++ let result=match mode{
++  0=>NORM.with(|v|v.normalize(s,false)),
++  1=>ENGINE.with(|v|v.phonemize(s)),
++  2=>crate::punc::apply_punc_norm(s),
++  _=>NORM.with(|v|v.normalize(s,true)),
++ };
++ OUT.with(|v|{v.replace(result);v.borrow().as_ptr() as usize})
++}
++#[no_mangle] pub extern "C" fn size()->usize{OUT.with(|v|v.borrow().len())}
++static DICT:std::sync::OnceLock<&'static [u8]>=std::sync::OnceLock::new();
++#[no_mangle] pub unsafe extern "C" fn setdict(p:*mut u8,n:usize){
++ assert!(DICT.set(std::slice::from_raw_parts(p,n)).is_ok());
++}
+--- a/src/lang/vi/mod.rs
++++ b/src/lang/vi/mod.rs
+@@ -1191,14 +1191,12 @@
+         if self.lang != "vi" {
+             return Err(math::MathTextError("math_mode is supported only for Vietnamese".into()));
+         }
+-        use rayon::prelude::*;
+-        texts.par_iter().map(|t| self.normalize_with_math(t, punc_norm)).collect()
++        texts.iter().map(|t| self.normalize_with_math(t, punc_norm)).collect()
+     }
+ 
+     /// Many texts at once, in parallel.
+     pub fn normalize_all(&self, texts: Vec<String>, punc_norm: bool) -> Vec<String> {
+-        use rayon::prelude::*;
+-        texts.into_par_iter().map(|t| self.normalize(&t, punc_norm)).collect()
++        texts.into_iter().map(|t| self.normalize(&t, punc_norm)).collect()
+     }
+ }
+ 

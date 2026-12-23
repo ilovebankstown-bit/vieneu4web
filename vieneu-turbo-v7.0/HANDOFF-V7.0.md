@@ -1,0 +1,9 @@
+# VieNeu Turbo B Compact WebGPU V7.0
+
+Extract the full ZIP and open `index.html` in Chrome. To use the patch ZIP, overlay its contents on an extracted **V6.9** directory, then open that directory's `index.html`. No server or network connection is required. Playback, WAV export, and the JSON report are available locally.
+
+On the RX 580 or GTX 1050 Ti, select **Load V6.9 GPU settings** to enable the matched packed backbone, four-frame joint readback, exact 8-column INT8 acoustic kernel, WebGPU + WASM decoder, and 4 or 8 sentence slots respectively. **Play as sentences are ready** starts the first sentence on its own, then batches the rest. **Stop** cancels generation and playback; **Stop playback** leaves generation and WAV export running. The existing audio player can replay or save the entire result. If automatic playback is blocked, use that player. The optimized CPU and WASM decoder also run without WebGPU.
+
+The first request builds only the chosen inference paths. A reusable worker unpacks weights and prepares the packed GPU layout, and IndexedDB stores the processed assets where the browser allows it. Browser storage may be cleared without affecting the offline package. **Retest GPU** still runs the kernel comparison when requested.
+
+In **Save JSON report**, `modelInitMS` is engine setup before synthesis; acoustic GPU and decoder preparation may extend beyond that interval. `firstPCMMS` runs from Generate to the first decoded sentence. `firstOutputEstimateMS` uses the browser's audio clock; it is not a microphone or hardware-loopback measurement. `requestWallMS` includes initialization and synthesis. Decoder and GPU generation durations can overlap; use total wall time to compare throughput. The full WAV retains V6.9's fixed 150 ms gaps, even if live playback had to wait for the next sentence. See `V7.0-Optimization-Report.md` and `V7.0-Benchmark.json` for the measured results and raw runs.

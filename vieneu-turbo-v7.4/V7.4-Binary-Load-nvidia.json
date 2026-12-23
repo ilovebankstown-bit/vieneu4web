@@ -1,0 +1,79 @@
+{
+  "format": "v7.4-binary-load-profile",
+  "card": "nvidia",
+  "adapterLuid": "0,59893",
+  "entry": "F:/temp/user/opencode/vieneu-v73/check-release/Turbo-B-GPU-V7.3/index.html",
+  "generatedAt": "2026-12-23T03:42:07.037Z",
+  "rows": [
+    {
+      "block": 0,
+      "arm": "JavaScript/Base64",
+      "kind": "script",
+      "storedBytes": 47416584,
+      "decodedBytes": 49648640,
+      "phases": {
+        "script payload load + evaluation": 774.2000000029802,
+        "base64 decode": 23.099999994039536,
+        "gzip decompression": 146.60000000149012,
+        "GPU writeBuffer": 20.299999997019768,
+        "queue completion": 39.30000000447035
+      }
+    },
+    {
+      "block": 0,
+      "arm": "compressed",
+      "kind": "compressed",
+      "storedBytes": 47416584,
+      "decodedBytes": 49648640,
+      "phases": {
+        "file read": 36.80000000447035,
+        "directory parse": 0.09999999403953552,
+        "section decompression": 153.70000000298023,
+        "CRC validation (V7.3 byte-at-a-time)": 768.5,
+        "CRC validation (V7.4 slicing-by-8)": 97.70000000298023,
+        "V7.4 loader section validation": 534.6999999955297,
+        "typed-array construction": 0,
+        "GPU layout tiling": 14.700000002980232,
+        "GPU writeBuffer": 18.100000001490116,
+        "queue completion": 33.29999999701977
+      }
+    },
+    {
+      "block": 0,
+      "arm": "raw",
+      "kind": "raw",
+      "storedBytes": 49648640,
+      "decodedBytes": 49648640,
+      "phases": {
+        "file read": 38.29999999701977,
+        "directory parse": 0.10000000149011612,
+        "section read": 7.899999998509884,
+        "CRC validation (V7.3 byte-at-a-time)": 733.8000000044703,
+        "CRC validation (V7.4 slicing-by-8)": 97.19999999552965,
+        "V7.4 loader section validation": 471.8999999985099,
+        "typed-array construction": 0.20000000298023224,
+        "GPU layout tiling": 15.200000002980232,
+        "GPU writeBuffer": 19.200000002980232,
+        "queue completion": 32.19999999552965
+      }
+    },
+    {
+      "block": 0,
+      "arm": "gpu-ready",
+      "kind": "gpu-ready",
+      "storedBytes": 49648640,
+      "decodedBytes": 49648640,
+      "phases": {
+        "file read": 49.899999998509884,
+        "directory parse": 0.19999999552965164,
+        "section read": 9.800000004470348,
+        "CRC validation (V7.3 byte-at-a-time)": 762.1999999955297,
+        "CRC validation (V7.4 slicing-by-8)": 99.20000000298023,
+        "V7.4 loader section validation": 460.5,
+        "typed-array construction": 0.10000000149011612,
+        "GPU writeBuffer": 20.600000001490116,
+        "queue completion": 33.70000000298023
+      }
+    }
+  ]
+}

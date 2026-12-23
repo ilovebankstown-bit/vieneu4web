@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>V7.4 persistent KV probe</title>
+<script src="persistentKV74.js"></script>
+<script src="ringAttention74.js"></script>
+<script>
+async function runPersistentKV74Probe(){
+  if(!navigator.gpu)throw Error('WebGPU unavailable');
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter)throw Error('WebGPU adapter unavailable');
+  const device=await adapter.requestDevice();
+  const rows=[];
+  for(const spec of persistentKV74Layers()){
+    const kv=new PersistentKV74(device),cpuKV=new PersistentKV74(),layer=kv.layer(spec.stage,spec.layer),cpuLayer=cpuKV.layer(spec.stage,spec.layer),count=8;
+    const key=new Float32Array(4*64*count),value=new Float32Array(4*count*64);
+    for(let i=0;i<key.length;i++)key[i]=i+1;
+    for(let i=0;i<value.length;i++)value[i]=i+10001;
+    const sourceK=device.createBuffer({size:key.byteLength,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST});
+    const sourceV=device.createBuffer({size:value.byteLength,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST});
+    device.queue.writeBuffer(sourceK,0,key);device.queue.writeBuffer(sourceV,0,value);
+    const started=performance.now();
+    for(let offset=0;offset<layer.capacity+count;offset+=count){
+      await layer.appendGPU({keyBuffer:sourceK,valueBuffer:sourceV,count,absoluteOffset:offset});
+      cpuLayer.appendCPU({key:key,value:value,count,absoluteOffset:offset});
+    }
+    const gpu=await layer.readGPU(),cpu=cpuLayer.cpuViews();
+    const equal=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+    if(!equal(gpu.key,cpu.key)||!equal(gpu.value,cpu.value))throw Error(`GPU/CPU mismatch ${spec.stage}/${spec.layer}`);
+    rows.push({stage:spec.stage,layer:spec.layer,capacity:layer.capacity,offset:layer.offset,
+      length:layer.length,segments:layer.segments().length,appendMS:performance.now()-started});
+    sourceK.destroy();sourceV.destroy();kv.destroy();cpuKV.destroy();
+  }
+  const queryCount=4,capacity=32,length=32,historyStart=64,absoluteQueryOffset=92,window=32;
+  const query=new Float32Array(4*queryCount*64),key=new Float32Array(4*64*capacity),value=new Float32Array(4*capacity*64);
+  for(let i=0;i<query.length;i++)query[i]=Math.sin(i*0.13)*0.2;
+  for(let i=0;i<key.length;i++)key[i]=Math.cos(i*0.07)*0.2;
+  for(let i=0;i<value.length;i++)value[i]=Math.sin(i*0.11)*0.3;
+  const attentionStart=performance.now();
+  const cpu=ringAttention74CPU({query,key,value,absoluteQueryOffset,historyStart,length,capacity,window});
+  const gpu=await ringAttention74GPU(device,{query,key,value,absoluteQueryOffset,historyStart,length,capacity,window});
+  let maxError=0;for(let i=0;i<cpu.length;i++)maxError=Math.max(maxError,Math.abs(cpu[i]-gpu[i]));
+  if(maxError>2e-5)throw Error(`V7.4 ring attention mismatch: ${maxError}`);
+  return {adapter:adapter.info,rows,ringAttention:{queryCount,capacity,length,historyStart,absoluteQueryOffset,window,maxError,ms:performance.now()-attentionStart}};
+}
+</script>

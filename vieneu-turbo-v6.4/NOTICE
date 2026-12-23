@@ -1,0 +1,35 @@
+VieNeu-TTS
+Copyright 2025-2026 Pham Nguyen Ngoc Bao
+
+This product includes software and models developed by
+Pham Nguyen Ngoc Bao (https://github.com/pnnbao97/VieNeu-TTS).
+
+Independent experimental modifications to VieNeu-TTS v3 Turbo include quantized
+backbones, repackaged inference weights, preset conditioning and a local browser
+runtime. No endorsement by the original authors is implied.
+https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo
+MOSS Audio Tokenizer Nano decoder by OpenMOSS-Team (Apache 2.0)
+https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX
+The ONNX Runtime and modified SEA frontend have separate license and notice
+files included alongside this file.
+SuperLite B modifies backbone precision, embeddings and output projections. Decoder storage uses INT8 and FP16.
+Local Brotli decompression uses brotli-dec-wasm 2.3.2 by Yulong Ming (MIT). See Brotli-license.txt.
+GPU update adds specialized packed projections, tiled weight layout, dispatch fusion and a local comparison test.
+Updated CPU SIMD projection kernels, lookup caches, last-layer work, token selection and CPU comparison.
+GPU V2 adds workgroup and subgroup reductions and automatic local benchmarking.
+V3 adds GPU timing, adapter-specific kernel choices, tuning cache and local profile export.
+V4 adds optional WebGPU audio decoding, waveform comparison, profiling and WASM fallback.
+V5 adds WebGPU acoustic inference, sampling, benchmarking and fallback.
+V5.2 adds fused acoustic kernels, tiled integer dot products, and acoustic variant tuning.
+V5.3 adds precise INT8 activation scale calculations, 4-column tiling and persistent benchmark reports.
+V5.4 adds shared-device and combined backbone/acoustic execution, scheduling benchmarks and separate GPU timestamp measurements.
+V5.5 adds merged acoustic projections, transposed packed heads, parallel projection and sampling, and joint kernel benchmarking.
+V5.6 adds acoustic caching, upload reuse and timing diagnostics.
+V5.7 adds expanded backbone codebooks and a two-pass joint benchmark.
+V5.8 adds concurrent decoder setup, packed tuning persistence and a warm GPU benchmark.
+V5.9 adds GPU frame feedback, shared attention weights and batched readback.
+V6.0 adds cumulative decoder profiling and JSON results.
+V6.1 adds batched GPU submissions and pass timestamps.
+V6.2 consolidates batch draw uploads and adds interleaved submission and packed projection-width comparisons with full generated-code checks.
+V6.3 adds independently selectable packed projection shaders, staged tuning with exact-code checks, and optional acoustic pass profiling.
+V6.4 adds parallel acoustic top-k, multi-row packed prefill, acoustic INT8 tiling experiments, and causal prompt reuse.

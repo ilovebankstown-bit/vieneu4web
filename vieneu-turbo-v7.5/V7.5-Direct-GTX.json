@@ -1,0 +1,720 @@
+{
+  "format": "v75-direct-baseline-v1",
+  "commit": "3fb9ed56",
+  "card": "nvidia",
+  "luid": "0,59893",
+  "source": "direct loadVieneuModel; no reader worker or playback",
+  "order": [
+    "nano",
+    "turbo"
+  ],
+  "freshContextPerLaunch": true,
+  "sentences": [
+    "Kéo dây qua vòng.",
+    "Xin chào, hôm nay trời đẹp quá.",
+    "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút."
+  ],
+  "runs": [
+    {
+      "launch": 0,
+      "version": "154.0.8037.92",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 49.695000007748604,
+          "modelReadyMS": 1204.2000000029802,
+          "importToReadyMS": 1253.8950000107288,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 2383.9249999970198,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 728.9650000035763,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 855.1150000095367,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 49.78499999642372,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 505.04999999701977,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 946.875,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 993.2950000017881,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 997.7400000095367,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 1177.7450000047684,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 1253.8800000101328,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        },
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 9.709999993443489,
+          "modelReadyMS": 4750.739999994636,
+          "importToReadyMS": 4760.449999988079,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 539.9150000065565,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 498.6350000053644,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 700.7849999964237,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 9.929999992251396,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 224.60999999940395,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 722.7799999862909,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 791.5899999886751,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 850.6499999910593,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 855.4449999928474,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 4760.434999987483,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "launch": 1,
+      "version": "154.0.8037.92",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 54.45000000298023,
+          "modelReadyMS": 1208.219999998808,
+          "importToReadyMS": 1262.6700000017881,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 2420.1500000059605,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 720.9000000059605,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 858.0499999970198,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 54.55500000715256,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 470.8649999946356,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 928,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 983.2699999958277,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 988.9800000041723,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 1184.5,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 1262.655000001192,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        },
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 10.589999988675117,
+          "modelReadyMS": 4715.814999997616,
+          "importToReadyMS": 4726.404999986291,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 538.6650000065565,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 503.73499999940395,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 693.484999999404,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 10.809999987483025,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 128.8699999898672,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 747.9549999982119,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 801.4049999862909,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 854.109999999404,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 862.3049999922514,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 4726.399999991059,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "launch": 2,
+      "version": "154.0.8037.92",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 48.70000000298023,
+          "modelReadyMS": 1165.8049999922514,
+          "importToReadyMS": 1214.5049999952316,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 2422.255000010133,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 718.8949999958277,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 845.2399999946356,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 48.84000000357628,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 467.98499999940395,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 892.1850000023842,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 952.4300000071526,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 956.8700000047684,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 1138.2000000029802,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 1214.484999999404,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        },
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 7.695000007748604,
+          "modelReadyMS": 4491.629999995232,
+          "importToReadyMS": 4499.32500000298,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 532.4099999964237,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 495.4899999946356,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 701.390000000596,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 7.9000000059604645,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 325.64000000059605,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 705.2800000011921,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 761.5349999964237,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 803.0949999988079,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 805.7600000053644,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 4499.320000007749,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "launch": 3,
+      "version": "154.0.8037.92",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 47.94499999284744,
+          "modelReadyMS": 1076.9950000047684,
+          "importToReadyMS": 1124.9399999976158,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 2234.050000011921,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 709.7600000053644,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 851.1749999970198,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 48.03499999642372,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 441.2849999964237,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 826.4449999928474,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 873.640000000596,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 877.9800000041723,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 1036.9599999934435,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 1124.9249999970198,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        },
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 8.229999989271164,
+          "modelReadyMS": 4720.175000011921,
+          "importToReadyMS": 4728.405000001192,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 567.7900000065565,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 493.22999998927116,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 699.2000000029802,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 8.5,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 145.17499999701977,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 713.234999999404,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 770.2749999910593,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 813.9799999892712,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 817.0849999934435,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 4728.394999995828,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "launch": 4,
+      "version": "154.0.8037.92",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "rows": [
+        {
+          "name": "nano",
+          "voice": "Minh Quân",
+          "importMS": 48.76000000536442,
+          "modelReadyMS": 1682.984999999404,
+          "importToReadyMS": 1731.7450000047684,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 1791.5649999976158,
+              "samples": 38400
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 729.8299999982119,
+              "samples": 46080
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 861.4800000041723,
+              "samples": 62976
+            }
+          ],
+          "progress": [
+            {
+              "at": 48.849999994039536,
+              "message": "Loading Vietnamese pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 444.3550000041723,
+              "message": "Starting Packed Vector3 WebGPU",
+              "percent": 10
+            },
+            {
+              "at": 1267.280000001192,
+              "message": "Packing text encoder",
+              "percent": 20
+            },
+            {
+              "at": 1315.2699999958277,
+              "message": "Packing duration predictor",
+              "percent": 40
+            },
+            {
+              "at": 1321.5499999970198,
+              "message": "Packing vector estimator",
+              "percent": 60
+            },
+            {
+              "at": 1553.7150000035763,
+              "message": "Packing codec decoder",
+              "percent": 80
+            },
+            {
+              "at": 1731.7300000041723,
+              "message": "Packed Vector3 WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu"
+            }
+          ]
+        },
+        {
+          "name": "turbo",
+          "voice": "Quốc Tuấn",
+          "importMS": 8.224999994039536,
+          "modelReadyMS": 4674.2900000065565,
+          "importToReadyMS": 4682.515000000596,
+          "clips": [
+            {
+              "text": "Kéo dây qua vòng.",
+              "ms": 536.6950000077486,
+              "samples": 53760
+            },
+            {
+              "text": "Xin chào, hôm nay trời đẹp quá.",
+              "ms": 484.9450000077486,
+              "samples": 88320
+            },
+            {
+              "text": "Hãy giữ chắc hai đầu dây rồi kéo đều để thắt nút.",
+              "ms": 691.5699999928474,
+              "samples": 134400
+            }
+          ],
+          "progress": [
+            {
+              "at": 8.534999996423721,
+              "message": "Downloading Turbo model and pronunciation data",
+              "percent": 5
+            },
+            {
+              "at": 136.1550000011921,
+              "message": "Loading Turbo backbone (1/3)",
+              "percent": 56
+            },
+            {
+              "at": 707.2000000029802,
+              "message": "Loading Turbo backbone (2/3)",
+              "percent": 68
+            },
+            {
+              "at": 766.859999999404,
+              "message": "Loading Turbo backbone (3/3)",
+              "percent": 80
+            },
+            {
+              "at": 825.1499999910593,
+              "message": "Preparing Turbo voice embeddings",
+              "percent": 92
+            },
+            {
+              "at": 830.5750000029802,
+              "message": "Starting Turbo backbone and audio runtime",
+              "percent": 95
+            },
+            {
+              "at": 4682.509999990463,
+              "message": "VieNeu Turbo WebGPU ready",
+              "percent": 100,
+              "backend": "webgpu",
+              "details": {
+                "synthesis": "optimized-gpu",
+                "decoder": "webgpu-wasm"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true
+}

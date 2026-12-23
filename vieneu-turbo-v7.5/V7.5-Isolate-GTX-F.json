@@ -1,0 +1,248 @@
+{
+  "format": "v75-init-isolation-v1",
+  "card": "nvidia",
+  "arm": "F",
+  "luid": "0,59893",
+  "warmup": false,
+  "events": [
+    {
+      "type": "start",
+      "name": "runtime",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 39.599999994039536,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996488
+    },
+    {
+      "type": "start",
+      "name": "acoustic-graph",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 40,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996491
+    },
+    {
+      "type": "start",
+      "name": "decoder-graph",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 40.400000005960464,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996492
+    },
+    {
+      "type": "start",
+      "name": "backbone-assets",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 40.599999994039536,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996492
+    },
+    {
+      "type": "start",
+      "name": "wasm",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 40.79999999701977,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996493
+    },
+    {
+      "type": "start",
+      "name": "heads",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 40.79999999701977,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996493
+    },
+    {
+      "type": "end",
+      "name": "wasm",
+      "worker": "isolation-worker",
+      "time": 60.599999994039536,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996508
+    },
+    {
+      "type": "end",
+      "name": "heads",
+      "worker": "isolation-worker",
+      "time": 145.59999999403954,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996593
+    },
+    {
+      "type": "end",
+      "name": "acoustic-graph",
+      "worker": "isolation-worker",
+      "time": 249.29999999701977,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996697
+    },
+    {
+      "type": "end",
+      "name": "decoder-graph",
+      "worker": "isolation-worker",
+      "time": 374.70000000298023,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996822
+    },
+    {
+      "type": "end",
+      "name": "runtime",
+      "worker": "isolation-worker",
+      "time": 516.2999999970198,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012996964
+    },
+    {
+      "type": "end",
+      "name": "backbone-assets",
+      "worker": "isolation-worker",
+      "time": 687.9000000059605,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997135
+    },
+    {
+      "type": "start",
+      "name": "embeddings",
+      "deps": [
+        "wasm",
+        "heads"
+      ],
+      "worker": "isolation-worker",
+      "time": 687.9000000059605,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997137
+    },
+    {
+      "type": "end",
+      "name": "embeddings",
+      "worker": "isolation-worker",
+      "time": 690.2000000029802,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997138
+    },
+    {
+      "type": "start",
+      "name": "adapter",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 690.2000000029802,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997139
+    },
+    {
+      "type": "end",
+      "name": "adapter",
+      "worker": "isolation-worker",
+      "time": 759.0999999940395,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997207
+    },
+    {
+      "type": "adapter",
+      "vendor": "nvidia",
+      "architecture": "pascal",
+      "fallback": false,
+      "deviceIdentifier": "not exposed by WebGPU",
+      "worker": "isolation-worker",
+      "time": 759.0999999940395,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997207
+    },
+    {
+      "type": "start",
+      "name": "backbone",
+      "deps": [
+        "backbone-assets",
+        "embeddings",
+        "adapter"
+      ],
+      "worker": "isolation-worker",
+      "time": 759.2999999970198,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997208
+    },
+    {
+      "type": "end",
+      "name": "backbone",
+      "worker": "isolation-worker",
+      "time": 929,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997376
+    },
+    {
+      "type": "start",
+      "name": "gpu-decoder",
+      "deps": [
+        "runtime",
+        "decoder-graph"
+      ],
+      "worker": "isolation-worker",
+      "time": 929,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997377
+    },
+    {
+      "type": "heartbeat",
+      "worker": "isolation-worker",
+      "time": 1194.2000000029802,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012997642
+    },
+    {
+      "type": "end",
+      "name": "gpu-decoder",
+      "worker": "isolation-worker",
+      "time": 3000.2000000029802,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012999448
+    },
+    {
+      "type": "start",
+      "name": "release",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 3000.2000000029802,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012999450
+    },
+    {
+      "type": "end",
+      "name": "release",
+      "worker": "isolation-worker",
+      "time": 3014.2000000029802,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012999462
+    },
+    {
+      "type": "done",
+      "worker": "isolation-worker",
+      "time": 3014.2000000029802,
+      "timeOrigin": 1798012996447.1,
+      "hostTime": 1798012999463
+    }
+  ],
+  "started": 1798012996122,
+  "limitations": [
+    "experimental isolated operations, not production engine",
+    "worker-local event-loop heartbeat; external host watchdog",
+    "no audio or fallback parity"
+  ],
+  "status": "done",
+  "sourceHash": "a789a03a1f128a3ea7fb9b5c4f9a0f12f7241e8326e168c32197617df36f4821",
+  "browser": "154.0.8037.92",
+  "result": {
+    "type": "done",
+    "worker": "isolation-worker",
+    "time": 3014.2000000029802,
+    "timeOrigin": 1798012996447.1
+  },
+  "pending": [],
+  "elapsedMS": 3507
+}

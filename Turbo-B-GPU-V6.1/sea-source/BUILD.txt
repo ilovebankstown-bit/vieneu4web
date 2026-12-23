@@ -1,0 +1,18 @@
+Optional frontend rebuild on Linux
+
+Start with the sea-g2p 0.13.0 source archive from PyPI.
+https://pypi.org/project/sea-g2p/0.13.0/#files
+Extract the archive, copy the files in this directory into the crate root
+and run the following commands there. This build used Rust 1.90.0 and
+Python 3.12 with NumPy.
+
+patch -p1 < browser.patch
+rustup target add wasm32-unknown-unknown
+cargo build --release --locked --target wasm32-unknown-unknown
+PYTHONPATH=scripts python3 vidict.py
+python3 package.py
+
+Copy the resulting seacore.js and seadict.js alongside index.html.
+The extracted source archive already includes the dictionary. The build
+retains the merged and common tables, omits separate language sections,
+and encodes successive index differences before compression.

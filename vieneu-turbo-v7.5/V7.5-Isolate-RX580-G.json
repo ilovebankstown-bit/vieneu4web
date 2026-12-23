@@ -1,0 +1,255 @@
+{
+  "format": "v75-init-isolation-v1",
+  "card": "amd",
+  "arm": "G",
+  "luid": "0,62775",
+  "warmup": false,
+  "events": [
+    {
+      "type": "start",
+      "name": "runtime",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 27.599999994039536,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013176825
+    },
+    {
+      "type": "start",
+      "name": "acoustic-graph",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 28.200000002980232,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013176826
+    },
+    {
+      "type": "start",
+      "name": "decoder-graph",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 28.700000002980232,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013176830
+    },
+    {
+      "type": "start",
+      "name": "backbone-assets",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 28.899999991059303,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013176831
+    },
+    {
+      "type": "start",
+      "name": "wasm",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 29.200000002980232,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013176831
+    },
+    {
+      "type": "start",
+      "name": "heads",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 29.399999991059303,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013176832
+    },
+    {
+      "type": "end",
+      "name": "wasm",
+      "worker": "isolation-worker",
+      "time": 69.70000000298023,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013176865
+    },
+    {
+      "type": "end",
+      "name": "heads",
+      "worker": "isolation-worker",
+      "time": 168.8999999910593,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013176963
+    },
+    {
+      "type": "end",
+      "name": "acoustic-graph",
+      "worker": "isolation-worker",
+      "time": 383.5,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177179
+    },
+    {
+      "type": "end",
+      "name": "decoder-graph",
+      "worker": "isolation-worker",
+      "time": 383.70000000298023,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177180
+    },
+    {
+      "type": "end",
+      "name": "runtime",
+      "worker": "isolation-worker",
+      "time": 563.7000000029802,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177358
+    },
+    {
+      "type": "end",
+      "name": "backbone-assets",
+      "worker": "isolation-worker",
+      "time": 690.5,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177485
+    },
+    {
+      "type": "start",
+      "name": "embeddings",
+      "deps": [
+        "wasm",
+        "heads"
+      ],
+      "worker": "isolation-worker",
+      "time": 690.5,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177487
+    },
+    {
+      "type": "end",
+      "name": "embeddings",
+      "worker": "isolation-worker",
+      "time": 692.8999999910593,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177488
+    },
+    {
+      "type": "start",
+      "name": "adapter",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 692.8999999910593,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177489
+    },
+    {
+      "type": "end",
+      "name": "adapter",
+      "worker": "isolation-worker",
+      "time": 793.5,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177589
+    },
+    {
+      "type": "adapter",
+      "vendor": "amd",
+      "architecture": "gcn-4",
+      "fallback": false,
+      "deviceIdentifier": "not exposed by WebGPU",
+      "worker": "isolation-worker",
+      "time": 793.5999999940395,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177591
+    },
+    {
+      "type": "start",
+      "name": "gpu-decoder",
+      "deps": [
+        "runtime",
+        "decoder-graph"
+      ],
+      "worker": "isolation-worker",
+      "time": 793.7000000029802,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177591
+    },
+    {
+      "type": "heartbeat",
+      "worker": "isolation-worker",
+      "time": 1064.0999999940395,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013177859
+    },
+    {
+      "type": "end",
+      "name": "gpu-decoder",
+      "worker": "isolation-worker",
+      "time": 2749.2999999970198,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013179544
+    },
+    {
+      "type": "start",
+      "name": "backbone",
+      "deps": [
+        "backbone-assets",
+        "embeddings",
+        "adapter"
+      ],
+      "worker": "isolation-worker",
+      "time": 2749.2999999970198,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013179546
+    },
+    {
+      "type": "heartbeat",
+      "worker": "isolation-worker",
+      "time": 2750.8999999910593,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013179547
+    },
+    {
+      "type": "end",
+      "name": "backbone",
+      "worker": "isolation-worker",
+      "time": 2923.0999999940395,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013179718
+    },
+    {
+      "type": "start",
+      "name": "release",
+      "deps": [],
+      "worker": "isolation-worker",
+      "time": 2923.2000000029802,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013179719
+    },
+    {
+      "type": "end",
+      "name": "release",
+      "worker": "isolation-worker",
+      "time": 2937.5,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013179732
+    },
+    {
+      "type": "done",
+      "worker": "isolation-worker",
+      "time": 2937.5,
+      "timeOrigin": 1798013176794.7,
+      "hostTime": 1798013179733
+    }
+  ],
+  "started": 1798013176424,
+  "limitations": [
+    "experimental isolated operations, not production engine",
+    "worker-local event-loop heartbeat; external host watchdog",
+    "no audio or fallback parity"
+  ],
+  "status": "done",
+  "sourceHash": "a5b89f104e5c74a61415bea286908a5ecd33db543ae8e6df3ce62bbca579c98c",
+  "browser": "154.0.8037.92",
+  "result": {
+    "type": "done",
+    "worker": "isolation-worker",
+    "time": 2937.5,
+    "timeOrigin": 1798013176794.7
+  },
+  "pending": [],
+  "elapsedMS": 3498
+}

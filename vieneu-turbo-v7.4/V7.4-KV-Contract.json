@@ -1,0 +1,512 @@
+{
+  "format": "v7.4-persistent-kv-contract",
+  "layers": [
+    {
+      "stage": 1,
+      "layer": 0,
+      "scale": 4,
+      "window": 500,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_1_0_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_1_0_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_1_0_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_1_0_total",
+        64
+      ]
+    },
+    {
+      "stage": 1,
+      "layer": 1,
+      "scale": 4,
+      "window": 500,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_1_1_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_1_1_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_1_1_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_1_1_total",
+        64
+      ]
+    },
+    {
+      "stage": 1,
+      "layer": 2,
+      "scale": 4,
+      "window": 500,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_1_2_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_1_2_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_1_2_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_1_2_total",
+        64
+      ]
+    },
+    {
+      "stage": 1,
+      "layer": 3,
+      "scale": 4,
+      "window": 500,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_1_3_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_1_3_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_1_3_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_1_3_total",
+        64
+      ]
+    },
+    {
+      "stage": 3,
+      "layer": 0,
+      "scale": 8,
+      "window": 800,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_3_0_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_3_0_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_3_0_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_3_0_total",
+        64
+      ]
+    },
+    {
+      "stage": 3,
+      "layer": 1,
+      "scale": 8,
+      "window": 800,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_3_1_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_3_1_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_3_1_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_3_1_total",
+        64
+      ]
+    },
+    {
+      "stage": 5,
+      "layer": 0,
+      "scale": 16,
+      "window": 1200,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_5_0_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_5_0_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_5_0_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_5_0_total",
+        64
+      ]
+    },
+    {
+      "stage": 5,
+      "layer": 1,
+      "scale": 16,
+      "window": 1200,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_5_1_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_5_1_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_5_1_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_5_1_total",
+        64
+      ]
+    },
+    {
+      "stage": 7,
+      "layer": 0,
+      "scale": 32,
+      "window": 1600,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_7_0_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_7_0_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_7_0_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_7_0_total",
+        64
+      ]
+    },
+    {
+      "stage": 7,
+      "layer": 1,
+      "scale": 32,
+      "window": 1600,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_7_1_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_7_1_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_7_1_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_7_1_total",
+        64
+      ]
+    },
+    {
+      "stage": 7,
+      "layer": 2,
+      "scale": 32,
+      "window": 1600,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_7_2_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_7_2_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_7_2_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_7_2_total",
+        64
+      ]
+    },
+    {
+      "stage": 7,
+      "layer": 3,
+      "scale": 32,
+      "window": 1600,
+      "pastK": [
+        1,
+        4,
+        64,
+        "chunk_7_3_past"
+      ],
+      "pastV": [
+        1,
+        4,
+        "chunk_7_3_past",
+        64
+      ],
+      "nextK": [
+        1,
+        4,
+        64,
+        "chunk_7_3_total"
+      ],
+      "nextV": [
+        1,
+        4,
+        "chunk_7_3_total",
+        64
+      ]
+    }
+  ],
+  "concatNodes": [
+    {
+      "name": "chunk_1_0_next_k",
+      "outputs": [
+        "chunk_1_0_next_k"
+      ]
+    },
+    {
+      "name": "chunk_1_0_next_v",
+      "outputs": [
+        "chunk_1_0_next_v"
+      ]
+    },
+    {
+      "name": "chunk_1_1_next_k",
+      "outputs": [
+        "chunk_1_1_next_k"
+      ]
+    },
+    {
+      "name": "chunk_1_1_next_v",
+      "outputs": [
+        "chunk_1_1_next_v"
+      ]
+    },
+    {
+      "name": "chunk_1_2_next_k",
+      "outputs": [
+        "chunk_1_2_next_k"
+      ]
+    },
+    {
+      "name": "chunk_1_2_next_v",
+      "outputs": [
+        "chunk_1_2_next_v"
+      ]
+    },
+    {
+      "name": "chunk_1_3_next_k",
+      "outputs": [
+        "chunk_1_3_next_k"
+      ]
+    },
+    {
+      "name": "chunk_1_3_next_v",
+      "outputs": [
+        "chunk_1_3_next_v"
+      ]
+    },
+    {
+      "name": "chunk_3_0_next_k",
+      "outputs": [
+        "chunk_3_0_next_k"
+      ]
+    },
+    {
+      "name": "chunk_3_0_next_v",
+      "outputs": [
+        "chunk_3_0_next_v"
+      ]
+    },
+    {
+      "name": "chunk_3_1_next_k",
+      "outputs": [
+        "chunk_3_1_next_k"
+      ]
+    },
+    {
+      "name": "chunk_3_1_next_v",
+      "outputs": [
+        "chunk_3_1_next_v"
+      ]
+    },
+    {
+      "name": "chunk_5_0_next_k",
+      "outputs": [
+        "chunk_5_0_next_k"
+      ]
+    },
+    {
+      "name": "chunk_5_0_next_v",
+      "outputs": [
+        "chunk_5_0_next_v"
+      ]
+    },
+    {
+      "name": "chunk_5_1_next_k",
+      "outputs": [
+        "chunk_5_1_next_k"
+      ]
+    },
+    {
+      "name": "chunk_5_1_next_v",
+      "outputs": [
+        "chunk_5_1_next_v"
+      ]
+    },
+    {
+      "name": "chunk_7_0_next_k",
+      "outputs": [
+        "chunk_7_0_next_k"
+      ]
+    },
+    {
+      "name": "chunk_7_0_next_v",
+      "outputs": [
+        "chunk_7_0_next_v"
+      ]
+    },
+    {
+      "name": "chunk_7_1_next_k",
+      "outputs": [
+        "chunk_7_1_next_k"
+      ]
+    },
+    {
+      "name": "chunk_7_1_next_v",
+      "outputs": [
+        "chunk_7_1_next_v"
+      ]
+    },
+    {
+      "name": "chunk_7_2_next_k",
+      "outputs": [
+        "chunk_7_2_next_k"
+      ]
+    },
+    {
+      "name": "chunk_7_2_next_v",
+      "outputs": [
+        "chunk_7_2_next_v"
+      ]
+    },
+    {
+      "name": "chunk_7_3_next_k",
+      "outputs": [
+        "chunk_7_3_next_k"
+      ]
+    },
+    {
+      "name": "chunk_7_3_next_v",
+      "outputs": [
+        "chunk_7_3_next_v"
+      ]
+    }
+  ],
+  "status": "ring storage requires a replacement attention consumer"
+}
