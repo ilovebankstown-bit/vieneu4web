@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VieNeu V7.5 · Streaming TTS Demo</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { max-width: 820px; margin: 4vh auto; padding: 0 18px; background: #0e1613; color: #e8f3ee; font: 15px/1.5 system-ui, sans-serif; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .badge { background: #c8f57b; color: #0e1613; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; padding: 6px 12px; border-radius: 99px; }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+  p.sub { margin: 0 0 20px; color: #9db7ab; }
+  .card { background: #14201c; border: 1px solid #233730; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #b7cdc2; margin-bottom: 6px; }
+  textarea, select { width: 100%; background: #0e1714; color: inherit; border: 1px solid #2b4239; border-radius: 10px; padding: 11px 12px; font: 15px/1.45 system-ui, sans-serif; }
+  textarea { resize: vertical; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  button { border: 0; border-radius: 10px; padding: 12px 20px; font: 700 15px system-ui, sans-serif; cursor: pointer; }
+  #streamBtn { background: #c8f57b; color: #0e1613; }
+  #stopBtn { background: #2d3f38; color: #e8f3ee; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  #status { font-size: 14px; color: #c8f57b; flex: 1; min-width: 180px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat { background: #0e1714; border: 1px solid #233730; border-radius: 10px; padding: 10px 12px; }
+  .stat .k { font-size: 12px; color: #8da89b; }
+  .stat .v { font-size: 20px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  #chunks { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #0e1714; border: 1px solid #233730; border-radius: 10px; padding: 12px; min-height: 110px; max-height: 260px; overflow: auto; white-space: pre-wrap; color: #b9d5c8; }
+  audio { width: 100%; margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>VieNeu V7.5 · Streaming Demo</h1>
+    <p class="sub">Real-time stateful WebGPU streaming speech — plays chunks as they are decoded.</p>
+  </div>
+  <span class="badge">LIVE STREAM</span>
+</header>
+
+<div class="card">
+  <label for="line">Vietnamese text (supports nested <code>{voice} … {/}</code> and initials like <code>{TL}</code>, <code>{MA}</code>)</label>
+  <textarea id="line" rows="4" lang="vi">Xin chào, đây là giọng mặc định. {TL} Còn tôi là Trúc Ly. {MA} Và đây là Mai Anh lồng bên trong. {/} Quay lại Trúc Ly. {/} Cuối cùng trở về giọng mặc định!</textarea>
+  <div id="voiceTags" style="margin-top:8px;font-size:12px;color:#8da89b;line-height:1.6;"></div>
+
+  <div class="grid">
+    <div>
+      <label for="voice">Voice</label>
+      <select id="voice"></select>
+    </div>
+    <div>
+      <label for="streamStep">Streaming chunk</label>
+      <select id="streamStep">
+        <option value="2">2 frames (160 ms)</option>
+        <option value="4" selected>4 frames (320 ms)</option>
+        <option value="8">8 frames (640 ms)</option>
+      </select>
+    </div>
+    <div>
+      <label for="initArm75">Startup mode</label>
+      <select id="initArm75">
+        <option value="B" selected>V7.5 Arm B (GPU-first)</option>
+        <option value="C">V7.5 Arm C (+ warmup)</option>
+        <option value="A">V7.3 Arm A (legacy)</option>
+      </select>
+    </div>
+    <div>
+      <label for="tempCtrl">Temperature <span id="tempVal">0.80</span></label>
+      <input id="tempCtrl" type="range" min="0.2" max="1.4" step="0.05" value="0.8" style="width:100%;margin-top:8px;">
+    </div>
+    <div>
+      <label for="pauseCtrl">Line / sentence pause</label>
+      <select id="pauseCtrl">
+        <option value="150">150 ms (fast)</option>
+        <option value="350" selected>350 ms (natural)</option>
+        <option value="550">550 ms (calm)</option>
+        <option value="800">800 ms (slow / poem)</option>
+        <option value="1200">1200 ms (dramatic)</option>
+      </select>
+    </div>
+    <div>
+      <label for="speedCtrl">Speed (live stream + replay) <strong id="speedVal">1.00×</strong></label>
+      <input id="speedCtrl" type="range" min="0.5" max="2.0" step="0.05" value="1.0" style="width:100%;margin-top:8px;">
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;">
+    <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;margin-right:6px;">
+      <input id="poemMode" type="checkbox" style="width:auto;margin:0;"> Poem mode (pause per line &amp; stanza)
+    </label>
+    <button id="loadPoemBtn" type="button" style="background:#263d34;color:#e8f4ee;padding:7px 12px;font-size:13px;">Load poem example</button>
+    <button type="button" class="cueBtn" data-cue="[cười]" style="background:#263d34;color:#e8f4ee;padding:7px 10px;font-size:13px;">+ [cười]</button>
+    <button type="button" class="cueBtn" data-cue="[thở dài]" style="background:#263d34;color:#e8f4ee;padding:7px 10px;font-size:13px;">+ [thở dài]</button>
+    <button type="button" class="cueBtn" data-cue="[hắng giọng]" style="background:#263d34;color:#e8f4ee;padding:7px 10px;font-size:13px;">+ [hắng giọng]</button>
+  </div>
+
+  <!-- Minimal hidden elements expected by shared engine.js / playback72.js -->
+  <div hidden>
+    <select id="audioMode"><option value="gpu" selected>gpu</option><option value="cpu">cpu</option></select>
+    <select id="power"><option value="">default</option></select>
+    <select id="workers73"><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option></select>
+    <select id="batch59"><option value="4" selected>4</option></select>
+    <input id="merge61" type="checkbox" checked>
+    <input id="clock61" type="checkbox">
+    <pre id="resultsV2"></pre>
+    <div id="audioStats"></div>
+  </div>
+
+  <div class="actions">
+    <button id="streamBtn" disabled>▶ Stream voice</button>
+    <button id="stopBtn" disabled>Stop</button>
+    <span id="status">Loading pronunciation dictionary…</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="stats">
+    <div class="stat"><div class="k">First audio chunk</div><div class="v" id="mFirst">—</div></div>
+    <div class="stat"><div class="k">Total audio</div><div class="v" id="mDur">—</div></div>
+    <div class="stat"><div class="k">Total wall time</div><div class="v" id="mWall">—</div></div>
+    <div class="stat"><div class="k">Chunks streamed</div><div class="v" id="mChunks">0</div></div>
+    <div class="stat"><div class="k">Underruns</div><div class="v" id="mUnderrun">0</div></div>
+    <div class="stat"><div class="k">Peak ONNX init</div><div class="v" id="mPeak">0</div></div>
+  </div>
+  <div id="chunks">Click "Stream voice" to start streaming chunks…</div>
+  <div id="replayWrap" hidden style="margin-top:12px;">
+    <audio id="replay" controls></audio>
+  </div>
+</div>
+
+<script src="br.js"></script>
+<script src="baseline.js"></script>
+<script src="simd.js"></script>
+<script src="voices.js"></script>
+<script src="sea.js"></script>
+<script src="binaryAssets73.js"></script>
+<script src="assets70.js"></script>
+<script src="sessionCoordinator75.js"></script>
+<script src="engine.js"></script>
+<script src="original.js"></script>
+<script src="gpu.js"></script>
+<script src="projection63.js"></script>
+<script src="audioGPU.js"></script>
+<script src="acoustic64.js"></script>
+<script src="acGPU.js"></script>
+<script src="sentences69.js"></script>
+<script src="prefill72.js"></script>
+<script src="profile60.js"></script>
+<script src="playback70.js"></script>
+<script src="playback72.js"></script>
+<script src="streamGraph72.js"></script>
+<script src="streamGraph73.js"></script>
+<script src="streamMaskedGraph73.js"></script>
+<script src="decoderMask73.js"></script>
+<script src="streamDecoder72.js"></script>
+<script src="decoderOptions73.js"></script>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const log = m => { $('status').textContent = String(m); };
+  const logChunk = line => {
+    const el = $('chunks');
+    el.textContent += (el.textContent ? '\n' : '') + line;
+    el.scrollTop = el.scrollHeight;
+  };
+
+  let stopped = false;
+  let playback = null;
+  let cachedReady = null;
+  let cachedAcEngine = null;
+
+  function makeWav(pcm) {
+    const buf = new ArrayBuffer(44 + pcm.length * 2);
+    const dv = new DataView(buf);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); dv.setUint32(4, buf.byteLength - 8, true); str(8, 'WAVEfmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, 48000, true); dv.setUint32(28, 96000, true);
+    dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    str(36, 'data'); dv.setUint32(40, pcm.length * 2, true);
+    for (let i = 0; i < pcm.length; i++) {
+      const v = Math.max(-1, Math.min(1, pcm[i]));
+      dv.setInt16(44 + i * 2, Math.round(v * 32767), true);
+    }
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+
+  function normVoice(s) {
+    return String(s || '')
+      .replace(/[đĐ]/g, 'd')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function voiceInitials(name) {
+    return normVoice(name)
+      .split(' ')
+      .filter(Boolean)
+      .map(w => w[0])
+      .join('')
+      .toUpperCase();
+  }
+
+  function resolveVoiceTag(tag, fallback) {
+    const names = Object.keys(voices);
+    const raw = String(tag || '').trim();
+    if (!raw) return fallback;
+    const norm = normVoice(raw);
+    const upper = norm.replace(/\s+/g, '').toUpperCase();
+    // 1. Exact name match (case-sensitive / insensitive / accent-insensitive)
+    return (
+      names.find(n => n === raw) ||
+      names.find(n => n.toLowerCase() === raw.toLowerCase()) ||
+      names.find(n => normVoice(n) === norm) ||
+      // 2. Initials match (e.g. {TL} -> Trúc Ly, {MA} -> Mai Anh, {TTD} -> Thiền Tâm Đức)
+      names.find(n => voiceInitials(n) === upper) ||
+      // 3. Initials prefix or name substring match
+      names.find(n => voiceInitials(n).startsWith(upper)) ||
+      names.find(n => normVoice(n).includes(norm)) ||
+      fallback
+    );
+  }
+
+  // Exact upstream VieNeu-TTS v3 Turbo mapping (src/vieneu_utils/phonemize_text.py):
+  //   [cười] / [cuoi] / [chuckle]            -> <|emotion_1|> (token ID 9)
+  //   [thở dài] / [tho dai] / [sigh]         -> <|emotion_2|> (token ID 10)
+  //   [hắng giọng] / [hang giong] / [clear throat] -> <|emotion_3|> (token ID 11)
+  const EMOTION_TAG_TO_ID = {
+    'chuckle': 9, 'cười': 9, 'cuoi': 9,
+    'sigh': 10, 'thở dài': 10, 'tho dai': 10,
+    'clear throat': 11, 'hắng giọng': 11, 'hang giong': 11,
+  };
+  const EMOTION_SPLIT_RE = /(\[[^\]]+\]|<\|emotion_\d+\|>)/giu;
+  const ATTACHING_PUNCT = new Set('.,!?;:…)]}"\'’”');
+
+  function emotionTagToToken(tag) {
+    const t = tag.trim();
+    const explicit = t.match(/^<\|emotion_(\d+)\|>$/);
+    if (explicit) {
+      const k = Number(explicit[1]);
+      return tokenizer.vocab[`<|emotion_${k}|>`] ?? null;
+    }
+    const inner = t.slice(1, -1).trim().toLowerCase();
+    return EMOTION_TAG_TO_ID[inner] ?? null;
+  }
+
+  // Matches upstream phonemize_text_with_emotions: leaves recognized cues as
+  // exact <|emotion_k|> tokens (with attaching punctuation kept directly after).
+  function phonemizeWithCues(cleaned) {
+    const pieces = cleaned.split(EMOTION_SPLIT_RE);
+    if (pieces.length === 1) {
+      return originalReading(cleaned, '').chunks.filter(c => c.trim());
+    }
+    const merged = [];
+    for (let i = 0; i < pieces.length; i++) {
+      const part = pieces[i];
+      if (!part) continue;
+      if (i % 2 === 1) {
+        const id = emotionTagToToken(part);
+        if (id != null) {
+          const k = id - 8;
+          merged.push(`<|emotion_${k}|>`);
+          continue;
+        }
+      }
+      // Strip leading attaching punctuation onto the previous emotion token so
+      // sea-g2p doesn't generate stray standalone periods around cues.
+      let t = part;
+      if (merged.length && /^<\|emotion_\d+\|>$/.test(merged[merged.length - 1])) {
+        let lead = '';
+        while (t.length && ATTACHING_PUNCT.has(t[0])) {
+          lead += t[0];
+          t = t.slice(1);
+        }
+        if (lead) merged[merged.length - 1] += lead;
+      }
+      t = t.trim();
+      if (!t) continue;
+      let ph = originalReading(t, '').chunks.join(' ').trim();
+      // Remove sea-g2p's forced trailing '.' when followed directly by an inline cue.
+      const nextIsCue = i + 1 < pieces.length && emotionTagToToken(pieces[i + 1]) != null;
+      if (nextIsCue && ph.endsWith('.') && !/[.!?…]$/.test(t)) {
+        ph = ph.slice(0, -1).trim();
+      }
+      if (ph) merged.push(ph);
+    }
+    const combined = merged.join(' ').trim();
+    return combined ? [combined] : [];
+  }
+
+  // Encodes phoneme string while mapping <|emotion_k|> directly to its single
+  // special token ID (8..15) instead of byte-splitting "<", "|", "e", ...
+  function tokenizeWithEmotions(ph) {
+    const ids = [];
+    const parts = ph.split(/(<\|emotion_\d+\|>)/g);
+    for (const part of parts) {
+      if (!part) continue;
+      const m = part.match(/^<\|emotion_(\d+)\|>$/);
+      if (m) {
+        const specialId = tokenizer.vocab[part];
+        if (specialId != null) { ids.push(specialId); continue; }
+      }
+      ids.push(...tokenize(part));
+    }
+    return ids;
+  }
+
+  // Parses nested "{voice name} ... {/}" blocks into flat { voice, ph, pauseAfterMS } segments.
+  function parseVoiceSegments(input, defaultVoice, poemMode = false, basePauseMS = 350) {
+    const stack = [defaultVoice];
+    const segments = [];
+    const re = /\{([^{}]+)\}/g;
+    let last = 0, match;
+
+    const pushChunk = (cleaned, pauseAfterMS) => {
+      if (!cleaned) return;
+      const activeVoice = stack[stack.length - 1];
+      const chunks = phonemizeWithCues(cleaned);
+      chunks.forEach((ph, idx) => {
+        segments.push({
+          voice: activeVoice,
+          ph,
+          pauseAfterMS: idx === chunks.length - 1 ? pauseAfterMS : Math.min(basePauseMS, 250),
+        });
+      });
+    };
+
+    const pushText = (chunk) => {
+      if (!poemMode) {
+        pushChunk(chunk.trim(), basePauseMS);
+        return;
+      }
+      // Split by line breaks; blank lines add a 2x stanza pause.
+      const lines = chunk.split(/\r?\n/);
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) {
+          if (segments.length) segments[segments.length - 1].pauseAfterMS = basePauseMS * 2;
+          continue;
+        }
+        const nextIsBlank = i + 1 < lines.length && !lines[i + 1].trim();
+        pushChunk(line, nextIsBlank ? basePauseMS * 2 : basePauseMS);
+      }
+    };
+
+    while ((match = re.exec(input)) !== null) {
+      if (match.index > last) pushText(input.slice(last, match.index));
+      const tag = match[1].trim();
+      if (tag === '/') {
+        if (stack.length > 1) stack.pop();
+      } else {
+        stack.push(resolveVoiceTag(tag, stack[stack.length - 1]));
+      }
+      last = re.lastIndex;
+    }
+    if (last < input.length) pushText(input.slice(last));
+    return segments;
+  }
+
+  async function boot() {
+    const names = Object.keys(voices);
+    for (const v of names) $('voice').add(new Option(v, v));
+    $('voice').value = 'Adam';
+    $('voiceTags').textContent = 'Shortcuts: ' + names.map(n => `${voiceInitials(n)} = ${n}`).join(' · ');
+    log('Loading pronunciation dictionary…');
+    await startSea();
+    log('Ready · click Stream voice to load WebGPU and stream.');
+    $('streamBtn').disabled = false;
+  }
+
+  for (const btn of document.querySelectorAll('.cueBtn')) {
+    btn.onclick = () => {
+      const ta = $('line');
+      const cue = ' ' + btn.dataset.cue + ' ';
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, start) + cue + ta.value.slice(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + cue.length;
+    };
+  }
+
+  // Lightweight pitch-preserving WSOLA time-stretcher for live streaming PCM (48 kHz mono).
+  // rate > 1.0 speeds up (shorter output), rate < 1.0 slows down (longer output).
+  function timeStretchPCM(input, rate) {
+    if (!input.length || Math.abs(rate - 1.0) < 0.01) return input;
+    const winSize = 1024;           // ~21 ms window at 48 kHz
+    const hopOut = winSize >> 1;    // 50% overlap-add
+    const hopIn = hopOut * rate;
+    const search = 256;             // ~5.3 ms phase-alignment search radius
+    if (input.length < winSize + search * 2) return input;
+
+    const outLen = Math.max(winSize, Math.round(input.length / rate));
+    const output = new Float32Array(outLen);
+    const norm = new Float32Array(outLen);
+    const win = new Float32Array(winSize);
+    for (let i = 0; i < winSize; i++) {
+      win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (winSize - 1)));
+    }
+
+    let outPos = 0;
+    let prevInPos = 0;
+    let frameIdx = 0;
+    while (outPos + winSize <= outLen) {
+      const targetIn = Math.round(frameIdx * hopIn);
+      if (targetIn + winSize >= input.length) break;
+
+      let bestIn = targetIn;
+      if (frameIdx > 0 && prevInPos + hopOut + winSize < input.length) {
+        const refStart = prevInPos + hopOut;
+        const lo = Math.max(0, targetIn - search);
+        const hi = Math.min(input.length - winSize, targetIn + search);
+        let bestScore = -Infinity;
+        for (let cand = lo; cand <= hi; cand += 4) {
+          let score = 0;
+          for (let j = 0; j < hopOut; j += 4) {
+            score += input[refStart + j] * input[cand + j];
+          }
+          if (score > bestScore) { bestScore = score; bestIn = cand; }
+        }
+      }
+
+      for (let i = 0; i < winSize; i++) {
+        const w = win[i];
+        output[outPos + i] += input[bestIn + i] * w;
+        norm[outPos + i] += w;
+      }
+      prevInPos = bestIn;
+      outPos += hopOut;
+      frameIdx++;
+    }
+
+    for (let i = 0; i < outLen; i++) {
+      if (norm[i] > 1e-4) output[i] /= norm[i];
+    }
+    return output;
+  }
+
+  const applySpeed = () => {
+    const rate = +$('speedCtrl').value;
+    $('speedVal').textContent = rate.toFixed(2) + '×';
+    const audio = $('replay');
+    audio.preservesPitch = true;
+    audio.playbackRate = rate;
+  };
+  $('speedCtrl').oninput = applySpeed;
+
+  $('tempCtrl').oninput = () => {
+    $('tempVal').textContent = (+$('tempCtrl').value).toFixed(2);
+  };
+
+  $('loadPoemBtn').onclick = () => {
+    $('poemMode').checked = true;
+    $('line').value =
+`{TL}
+Trăm năm trong cõi người ta,
+Chữ tài chữ mệnh khéo là ghét nhau.
+Trải qua một cuộc bể dâu,
+Những điều trông thấy mà đau đớn lòng.
+{/}
+
+{MA}
+Cỏ non xanh tận chân trời,
+Cành lê trắng điểm một vài bông hoa.
+{/}`;
+    log('Loaded poem example · click Stream voice to listen.');
+  };
+
+  $('stopBtn').onclick = () => {
+    stopped = true;
+    playback?.stop?.();
+    log('Stopped.');
+    $('stopBtn').disabled = true;
+  };
+
+  $('streamBtn').onclick = async () => {
+    stopped = false;
+    $('streamBtn').disabled = true;
+    $('stopBtn').disabled = false;
+    $('replayWrap').hidden = true;
+    $('chunks').textContent = '';
+    $('mFirst').textContent = '—';
+    $('mDur').textContent = '—';
+    $('mWall').textContent = '—';
+    $('mChunks').textContent = '0';
+    $('mUnderrun').textContent = '0';
+
+    const tStart = performance.now();
+    let chunkCount = 0;
+    let firstAudioMS = null;
+    const allPCM = [];
+
+    try {
+      const text = $('line').value.trim();
+      const defaultVoice = $('voice').value;
+      const step = +$('streamStep').value;
+      const poemMode = $('poemMode').checked;
+      const basePauseMS = +$('pauseCtrl').value;
+      const temp = +$('tempCtrl').value;
+      const parts = parseVoiceSegments(text, defaultVoice, poemMode, basePauseMS);
+      if (!parts.length) throw new Error('Enter Vietnamese text first.');
+
+      // Prime Web Audio Worklet on user gesture
+      playback?.stop?.();
+      playback = new WorkletPlayback72(true);
+      const playbackReady = playback.prime();
+
+      if (!cachedReady) {
+        log('Preparing GPU backbone & streaming decoder (V7.5 Arm ' + $('initArm75').value + ')…');
+        const streamPrep = openStreamDecoder72(true, log, true, false);
+        await init(4, navigator.gpu ? 'v2' : 'cpu', log);
+        cachedReady = await streamPrep;
+        if (typeof AcousticGPU !== 'undefined' && navigator.gpu && backbone instanceof TurboGPU) {
+          cachedAcEngine = new AcousticGPU();
+          await cachedAcEngine.init('tile8-merge-int', backbone, false);
+          await cachedAcEngine.prepareResident71({}, false);
+        }
+        logChunk(`[init] cold ready in ${Math.round(performance.now() - tStart)} ms · peakONNX=${sessionCoordinator75.peakCreations} · residentKV=${cachedReady.resident}`);
+      } else {
+        logChunk(`[init] reused warm engine (0 ms)`);
+      }
+      const ready = cachedReady;
+      const acEngine = cachedAcEngine;
+      const useAudio = await playbackReady;
+      logChunk(`[audio] worklet=${useAudio} · ctxState=${playback.context?.state || 'none'} · node=${!!playback.node}`);
+
+      for (let s = 0; s < parts.length; s++) {
+        if (stopped) break;
+        const { voice, ph } = parts[s];
+        const x = prompt(ph, voice, [16, 3, ...tokenizeWithEmotions(ph), 4]);
+        const cap = sentenceCap(ph);
+        let rng = sentenceRNG(198 + s);
+        let sentFrames = [];
+        let scheduled = 0;
+        let decodeChain = Promise.resolve();
+        const sentDecoder = new ChunkDecoder72(ready.session, ready.resident);
+
+        const pushChunk = (frames, isFinal) => {
+          decodeChain = decodeChain.then(async () => {
+            if (stopped || !frames.length) return;
+            const { pcm, ms } = await sentDecoder.decode(frames, isFinal);
+            if (stopped) return;
+            chunkCount++;
+            allPCM.push(pcm);
+            const nowMS = Math.round(performance.now() - tStart);
+            if (firstAudioMS === null) {
+              firstAudioMS = nowMS;
+              $('mFirst').textContent = firstAudioMS + ' ms';
+            }
+            $('mChunks').textContent = String(chunkCount);
+            $('mPeak').textContent = String(sessionCoordinator75.peakCreations);
+            logChunk(`[sent ${s + 1}/${parts.length} · ${voice}] chunk #${chunkCount}: ${frames.length}f (${Math.round(frames.length * 80)} ms audio) · decoded in ${ms.toFixed(0)} ms · t=${nowMS} ms`);
+            if (useAudio && playback.node) {
+              // Apply the live speed slider to each streaming chunk with pitch preservation.
+              const liveRate = +$('speedCtrl').value;
+              const livePCM = timeStretchPCM(pcm, liveRate);
+              playback.enqueue(livePCM, tStart);
+              // Start playing immediately on the very first decoded chunk!
+              if (!playback.started) playback.startAt(0, tStart);
+            }
+          });
+        };
+
+        log(`Streaming sentence ${s + 1}/${parts.length}…`);
+        if (acEngine) {
+          const readbackBatch = Math.min(step, 4);
+          const r = await acEngine.residentFrames(x, voices[voice][0], rng, temp, cap, readbackBatch, () => stopped, log, true, false, false, false, {}, (frames) => {
+            sentFrames = frames;
+            while (frames.length - scheduled >= step) {
+              pushChunk(frames.slice(scheduled, scheduled + step), false);
+              scheduled += step;
+            }
+          });
+          sentFrames = r.frames;
+        } else {
+          const hist = Array.from({ length: 16 }, () => []);
+          let cur = x, pos = 0;
+          for (let t = 0; t < cap; t++) {
+            if (stopped) break;
+            const [codes, end] = await frameStep(cur, pos, hist, rng, temp, log);
+            pos += cur.length / H;
+            sentFrames.push(codes);
+            if (sentFrames.length - scheduled >= step) {
+              pushChunk(sentFrames.slice(scheduled, scheduled + step), false);
+              scheduled += step;
+            }
+            if (end) break;
+            cur = embed(5, codes, voices[voice][0]);
+          }
+        }
+        if (scheduled < sentFrames.length) {
+          pushChunk(sentFrames.slice(scheduled), true);
+        }
+        await decodeChain;
+        sentDecoder.close();
+
+        if (s < parts.length - 1) {
+          const pauseSamples = Math.round(((parts[s].pauseAfterMS ?? 150) / 1000) * 48000);
+          const gap = new Float32Array(pauseSamples);
+          allPCM.push(gap);
+          if (useAudio && playback.node) playback.enqueue(gap, tStart);
+        }
+      }
+
+      if (!stopped) {
+        if (useAudio && playback.node) playback.finish();
+        const totalSamples = allPCM.reduce((a, b) => a + b.length, 0);
+        const full = new Float32Array(totalSamples);
+        let off = 0;
+        for (const p of allPCM) { full.set(p, off); off += p.length; }
+        const durSec = totalSamples / 48000;
+        const wallMS = Math.round(performance.now() - tStart);
+        $('mDur').textContent = durSec.toFixed(2) + ' s';
+        $('mWall').textContent = wallMS + ' ms';
+        $('mUnderrun').textContent = String(playback?.underruns ?? 0);
+        $('replay').src = makeWav(full);
+        applySpeed();
+        $('replayWrap').hidden = false;
+        log(`Done! Streamed ${chunkCount} chunks (${durSec.toFixed(2)} s audio) in ${wallMS} ms.`);
+      }
+    } catch (err) {
+      console.error(err);
+      log('Error: ' + (err?.message || err));
+      logChunk('[error] ' + (err?.stack || err));
+    } finally {
+      $('streamBtn').disabled = false;
+      $('stopBtn').disabled = true;
+    }
+  };
+
+  boot().catch(err => log('Init error: ' + (err?.message || err)));
+})();
+</script>
+</body>
+</html>

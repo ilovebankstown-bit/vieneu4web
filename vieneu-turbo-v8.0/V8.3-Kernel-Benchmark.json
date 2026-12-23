@@ -1,0 +1,85 @@
+{
+  "format": "v83-kernel-microbenchmark-v1",
+  "timestamp": "2026-12-23T16:42:57.113Z",
+  "node": "v24.18.1",
+  "platform": "win32",
+  "arch": "x64",
+  "note": "Standalone kernels only; ONNX acoustic path is unchanged until end-to-end parity is proven.",
+  "rows": [
+    {
+      "kernel": "dotInt8",
+      "n": 64,
+      "matched": true,
+      "expected": -61.125,
+      "actual": -61.125,
+      "jsMS": 0.00030636,
+      "wasmMS": 0.000061095,
+      "speedup": 5.014485637122514,
+      "accepted": true
+    },
+    {
+      "kernel": "dotInt8",
+      "n": 256,
+      "matched": true,
+      "expected": 385.0625,
+      "actual": 385.0625,
+      "jsMS": 0.000478,
+      "wasmMS": 0.0000757,
+      "speedup": 6.31439894319683,
+      "accepted": true
+    },
+    {
+      "kernel": "dotInt8",
+      "n": 1024,
+      "matched": true,
+      "expected": 412,
+      "actual": 412,
+      "jsMS": 0.001325,
+      "wasmMS": 0.00025655000000000003,
+      "speedup": 5.164685246540635,
+      "accepted": true
+    },
+    {
+      "kernel": "dotInt8",
+      "n": 4096,
+      "matched": true,
+      "expected": -796.5,
+      "actual": -796.5,
+      "jsMS": 0.0046743999999999996,
+      "wasmMS": 0.0009233416666666667,
+      "speedup": 5.062481385547061,
+      "accepted": true
+    },
+    {
+      "kernel": "rmsNorm",
+      "n": 64,
+      "matched": true,
+      "jsMS": 0.0021811875,
+      "wasmMS": 0.000247675,
+      "speedup": 8.80665186231957,
+      "accepted": true
+    },
+    {
+      "kernel": "rmsNorm",
+      "n": 768,
+      "matched": true,
+      "jsMS": 0.0156911625,
+      "wasmMS": 0.0007379375,
+      "speedup": 21.263538578809182,
+      "accepted": true
+    },
+    {
+      "kernel": "rmsNorm",
+      "n": 3072,
+      "matched": true,
+      "jsMS": 0.05926623333333333,
+      "wasmMS": 0.0029589,
+      "speedup": 20.029819640181596,
+      "accepted": true
+    }
+  ],
+  "matchedCount": 7,
+  "acceptedCount": 7,
+  "total": 7,
+  "sha256": "200d79884e91bb55e4285df8f7f8cd889a38dcc5e0f38dd78794100dba948219"
+}

@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context={globalThis:{navigator:{hardwareConcurrency:8},SharedArrayBuffer:function(){}}};context.globalThis.globalThis=context.globalThis;vm.runInNewContext(fs.readFileSync(__dirname+'/adaptive-cpu84.js','utf8'),context);
+const s=context.globalThis.V84CpuScheduler;
+assert.equal(s.chooseCpuConcurrency({requested:8,wasmThreads:8,crossOriginIsolated:false,sharedMemory:false}).lanes,1);
+const plan=s.sentencePlan(8,{requested:4,wasmThreads:4,crossOriginIsolated:true,sharedMemory:true});
+assert.equal(plan.lanes,4);assert.equal(JSON.stringify(plan.groups),JSON.stringify([{start:0,count:4},{start:4,count:4}]));assert.equal(plan.oversubscribed,false);
+const cpuPlan=s.executionPlan(8,{device:'cpu',requested:8,wasmThreads:8,crossOriginIsolated:true,sharedMemory:true});
+assert.equal(cpuPlan.lanes,1);assert.equal(cpuPlan.parallel,false);
+console.log('PASS: V8.4 adaptive sentence scheduler and oversubscription guard');

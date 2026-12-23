@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(__dirname+'/acoustic-kernel83.js','utf8');
+const context={globalThis:{}};context.globalThis.globalThis=context.globalThis;vm.runInNewContext(source,context);
+const k=context.globalThis.V83AcousticKernel;
+assert.equal(k.version,'reference-v1');
+assert.equal(JSON.stringify(Array.from(k.topK(Float32Array.from([.5,4,4,2]),3))),JSON.stringify([1,2,3]));
+assert.equal(k.dotInt8(Int8Array.from([1,2,3]),Int8Array.from([4,5,6])),32);
+const norm=k.rmsNorm(Float32Array.from([3,4]),Float32Array.from([1,1]));
+const rms=Math.sqrt(12.5);assert.ok(Math.abs(norm[0]-3/rms)<1e-5&&Math.abs(norm[1]-4/rms)<1e-5);
+console.log('PASS: V8.3 acoustic reference kernels');

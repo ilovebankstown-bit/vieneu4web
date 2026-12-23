@@ -1,0 +1,14 @@
+{
+  "format": "v81-build-probe-v1",
+  "timestamp": "2026-12-23T16:44:04.000Z",
+  "requested": "wasm32 SIMD O3",
+  "tool": "zig",
+  "available": true,
+  "toolVersion": "0.17.1",
+  "source": {
+    "bytes": 7667,
+    "simd": true,
+    "lto": "supported by build flags when toolchain is available",
+    "relaxedSIMD": "not enabled until numerical equivalence is measured"
+  }
+}

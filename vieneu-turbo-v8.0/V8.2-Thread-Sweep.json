@@ -1,0 +1,91 @@
+{
+  "format": "v82-thread-sweep-v1",
+  "timestamp": "2026-12-23T16:37:30.288Z",
+  "rows": [
+    {
+      "threads": 1,
+      "exitCode": 0,
+      "errors": 0,
+      "comparison": [
+        {
+          "case": "short",
+          "baselineMS": 6689.445000007749,
+          "v80MS": 6658.225000008941,
+          "speedup": 1.0046889373667556,
+          "sameOutput": true,
+          "accepted": true
+        }
+      ],
+      "stdout": "{\n  \"output\": \"F:\\\\Projects\\\\vieneu-turbo-webgpu\\\\vieneu-turbo-v8.0\\\\V8.2-Threads-1.json\",\n  \"comparison\": {\n    \"rows\": [\n      {\n        \"case\": \"short\",\n        \"baselineMS\": 6689.445000007749,\n        \"v80MS\": 6658.225000008941,\n        \"speedup\": 1.0046889373667556,\n        \"sameOutput\": true,\n        \"accepted\": true\n      }\n    ],\n    \"acceptedCount\": 1,\n    \"total\": 1\n  },\n  \"errors\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "threads": 2,
+      "exitCode": 0,
+      "errors": 0,
+      "comparison": [
+        {
+          "case": "short",
+          "baselineMS": 6993.394999995828,
+          "v80MS": 5924.434999987483,
+          "speedup": 1.1804323956648362,
+          "sameOutput": true,
+          "accepted": true
+        }
+      ],
+      "stdout": "{\n  \"output\": \"F:\\\\Projects\\\\vieneu-turbo-webgpu\\\\vieneu-turbo-v8.0\\\\V8.2-Threads-2.json\",\n  \"comparison\": {\n    \"rows\": [\n      {\n        \"case\": \"short\",\n        \"baselineMS\": 6993.394999995828,\n        \"v80MS\": 5924.434999987483,\n        \"speedup\": 1.1804323956648362,\n        \"sameOutput\": true,\n        \"accepted\": true\n      }\n    ],\n    \"acceptedCount\": 1,\n    \"total\": 1\n  },\n  \"errors\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "threads": 4,
+      "exitCode": 0,
+      "errors": 0,
+      "comparison": [
+        {
+          "case": "short",
+          "baselineMS": 6346.660000011325,
+          "v80MS": 6676.409999996424,
+          "speedup": 0.950609683949117,
+          "sameOutput": true,
+          "accepted": false
+        }
+      ],
+      "stdout": "{\n  \"output\": \"F:\\\\Projects\\\\vieneu-turbo-webgpu\\\\vieneu-turbo-v8.0\\\\V8.2-Threads-4.json\",\n  \"comparison\": {\n    \"rows\": [\n      {\n        \"case\": \"short\",\n        \"baselineMS\": 6346.660000011325,\n        \"v80MS\": 6676.409999996424,\n        \"speedup\": 0.950609683949117,\n        \"sameOutput\": true,\n        \"accepted\": false\n      }\n    ],\n    \"acceptedCount\": 0,\n    \"total\": 1\n  },\n  \"errors\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "threads": 6,
+      "exitCode": 0,
+      "errors": 0,
+      "comparison": [
+        {
+          "case": "short",
+          "baselineMS": 6402.530000001192,
+          "v80MS": 5835.42499999702,
+          "speedup": 1.097183152898797,
+          "sameOutput": true,
+          "accepted": true
+        }
+      ],
+      "stdout": "{\n  \"output\": \"F:\\\\Projects\\\\vieneu-turbo-webgpu\\\\vieneu-turbo-v8.0\\\\V8.2-Threads-6.json\",\n  \"comparison\": {\n    \"rows\": [\n      {\n        \"case\": \"short\",\n        \"baselineMS\": 6402.530000001192,\n        \"v80MS\": 5835.42499999702,\n        \"speedup\": 1.097183152898797,\n        \"sameOutput\": true,\n        \"accepted\": true\n      }\n    ],\n    \"acceptedCount\": 1,\n    \"total\": 1\n  },\n  \"errors\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "threads": 8,
+      "exitCode": 0,
+      "errors": 0,
+      "comparison": [
+        {
+          "case": "short",
+          "baselineMS": 6423.454999998212,
+          "v80MS": 5455.015000000596,
+          "speedup": 1.177532050782172,
+          "sameOutput": true,
+          "accepted": true
+        }
+      ],
+      "stdout": "{\n  \"output\": \"F:\\\\Projects\\\\vieneu-turbo-webgpu\\\\vieneu-turbo-v8.0\\\\V8.2-Threads-8.json\",\n  \"comparison\": {\n    \"rows\": [\n      {\n        \"case\": \"short\",\n        \"baselineMS\": 6423.454999998212,\n        \"v80MS\": 5455.015000000596,\n        \"speedup\": 1.177532050782172,\n        \"sameOutput\": true,\n        \"accepted\": true\n      }\n    ],\n    \"acceptedCount\": 1,\n    \"total\": 1\n  },\n  \"errors\": []\n}\n",
+      "stderr": ""
+    }
+  ]
+}

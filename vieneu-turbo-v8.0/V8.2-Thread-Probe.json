@@ -1,0 +1,14 @@
+{
+  "format": "v82-thread-capability-v1",
+  "timestamp": "2026-12-23T16:44:04.085Z",
+  "checks": {
+    "sharedArrayBuffer": true,
+    "wasm": true,
+    "crossOriginIsolation": "unknown-node",
+    "runtimeConfiguration": true,
+    "fallbackConfiguration": true,
+    "validatedTwoThreadCeiling": true
+  },
+  "available": true,
+  "mode": "browser-required-for-pthread-validation"
+}

@@ -1,0 +1,251 @@
+{
+  "format": "v84-cpu-scheduler-v1",
+  "timestamp": "2026-12-23T15:36:29.612Z",
+  "results": [
+    {
+      "threads": 1,
+      "sentences": 1,
+      "lanes": 1,
+      "groups": 1,
+      "covered": 1,
+      "oversubscribed": false,
+      "planningMS": 0.1595,
+      "accepted": true
+    },
+    {
+      "threads": 1,
+      "sentences": 2,
+      "lanes": 1,
+      "groups": 2,
+      "covered": 2,
+      "oversubscribed": false,
+      "planningMS": 0.014,
+      "accepted": true
+    },
+    {
+      "threads": 1,
+      "sentences": 4,
+      "lanes": 1,
+      "groups": 4,
+      "covered": 4,
+      "oversubscribed": false,
+      "planningMS": 0.0137,
+      "accepted": true
+    },
+    {
+      "threads": 1,
+      "sentences": 8,
+      "lanes": 1,
+      "groups": 8,
+      "covered": 8,
+      "oversubscribed": false,
+      "planningMS": 0.0266,
+      "accepted": true
+    },
+    {
+      "threads": 2,
+      "sentences": 1,
+      "lanes": 2,
+      "groups": 1,
+      "covered": 1,
+      "oversubscribed": false,
+      "planningMS": 0.0316,
+      "accepted": true
+    },
+    {
+      "threads": 2,
+      "sentences": 2,
+      "lanes": 2,
+      "groups": 1,
+      "covered": 2,
+      "oversubscribed": false,
+      "planningMS": 0.014,
+      "accepted": true
+    },
+    {
+      "threads": 2,
+      "sentences": 4,
+      "lanes": 2,
+      "groups": 2,
+      "covered": 4,
+      "oversubscribed": false,
+      "planningMS": 0.0088,
+      "accepted": true
+    },
+    {
+      "threads": 2,
+      "sentences": 8,
+      "lanes": 2,
+      "groups": 4,
+      "covered": 8,
+      "oversubscribed": false,
+      "planningMS": 0.0086,
+      "accepted": true
+    },
+    {
+      "threads": 4,
+      "sentences": 1,
+      "lanes": 4,
+      "groups": 1,
+      "covered": 1,
+      "oversubscribed": false,
+      "planningMS": 0.015,
+      "accepted": true
+    },
+    {
+      "threads": 4,
+      "sentences": 2,
+      "lanes": 4,
+      "groups": 1,
+      "covered": 2,
+      "oversubscribed": false,
+      "planningMS": 0.0121,
+      "accepted": true
+    },
+    {
+      "threads": 4,
+      "sentences": 4,
+      "lanes": 4,
+      "groups": 1,
+      "covered": 4,
+      "oversubscribed": false,
+      "planningMS": 0.0075,
+      "accepted": true
+    },
+    {
+      "threads": 4,
+      "sentences": 8,
+      "lanes": 4,
+      "groups": 2,
+      "covered": 8,
+      "oversubscribed": false,
+      "planningMS": 0.006,
+      "accepted": true
+    },
+    {
+      "threads": 6,
+      "sentences": 1,
+      "lanes": 6,
+      "groups": 1,
+      "covered": 1,
+      "oversubscribed": false,
+      "planningMS": 0.0053,
+      "accepted": true
+    },
+    {
+      "threads": 6,
+      "sentences": 2,
+      "lanes": 6,
+      "groups": 1,
+      "covered": 2,
+      "oversubscribed": false,
+      "planningMS": 0.0051,
+      "accepted": true
+    },
+    {
+      "threads": 6,
+      "sentences": 4,
+      "lanes": 6,
+      "groups": 1,
+      "covered": 4,
+      "oversubscribed": false,
+      "planningMS": 0.005,
+      "accepted": true
+    },
+    {
+      "threads": 6,
+      "sentences": 8,
+      "lanes": 6,
+      "groups": 2,
+      "covered": 8,
+      "oversubscribed": false,
+      "planningMS": 0.0053,
+      "accepted": true
+    },
+    {
+      "threads": 8,
+      "sentences": 1,
+      "lanes": 8,
+      "groups": 1,
+      "covered": 1,
+      "oversubscribed": false,
+      "planningMS": 0.0052,
+      "accepted": true
+    },
+    {
+      "threads": 8,
+      "sentences": 2,
+      "lanes": 8,
+      "groups": 1,
+      "covered": 2,
+      "oversubscribed": false,
+      "planningMS": 0.0051,
+      "accepted": true
+    },
+    {
+      "threads": 8,
+      "sentences": 4,
+      "lanes": 8,
+      "groups": 1,
+      "covered": 4,
+      "oversubscribed": false,
+      "planningMS": 0.005,
+      "accepted": true
+    },
+    {
+      "threads": 8,
+      "sentences": 8,
+      "lanes": 8,
+      "groups": 1,
+      "covered": 8,
+      "oversubscribed": false,
+      "planningMS": 0.0073,
+      "accepted": true
+    }
+  ],
+  "fallback": {
+    "hardwareConcurrency": 8,
+    "wasmThreads": 8,
+    "requested": 8,
+    "lanes": 1,
+    "parallel": false,
+    "reason": "single shared model safety fallback",
+    "sentenceCount": 8,
+    "groups": [
+      {
+        "start": 0,
+        "count": 1
+      },
+      {
+        "start": 1,
+        "count": 1
+      },
+      {
+        "start": 2,
+        "count": 1
+      },
+      {
+        "start": 3,
+        "count": 1
+      },
+      {
+        "start": 4,
+        "count": 1
+      },
+      {
+        "start": 5,
+        "count": 1
+      },
+      {
+        "start": 6,
+        "count": 1
+      },
+      {
+        "start": 7,
+        "count": 1
+      }
+    ],
+    "oversubscribed": false
+  },
+  "sha256": "6380e22bef8df2d935875ddb5019f4c3ce52479ae9986a9ae016e51e1c13920c"
+}

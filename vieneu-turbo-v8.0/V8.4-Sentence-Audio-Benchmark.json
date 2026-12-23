@@ -1,0 +1,107 @@
+{
+  "format": "v84-sentence-audio-v1",
+  "timestamp": "2026-12-23T16:42:32.488Z",
+  "sentenceCounts": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "threadConfigurations": [
+    1,
+    2
+  ],
+  "runs": 1,
+  "rows": [
+    {
+      "case": "sentences-1",
+      "baselineMS": 6822.034999996424,
+      "v80MS": 8183.375,
+      "speedup": 0.8336456535349319,
+      "sameOutput": true,
+      "accepted": false,
+      "threads": 1,
+      "errors": 0,
+      "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-1t.json"
+    },
+    {
+      "case": "sentences-2",
+      "baselineMS": 10265.280000001192,
+      "v80MS": 9944.54999999702,
+      "speedup": 1.0322518364334503,
+      "sameOutput": true,
+      "accepted": true,
+      "threads": 1,
+      "errors": 0,
+      "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-1t.json"
+    },
+    {
+      "case": "sentences-4",
+      "baselineMS": 15976.809999987483,
+      "v80MS": 16280.210000008345,
+      "speedup": 0.9813638767546177,
+      "sameOutput": true,
+      "accepted": false,
+      "threads": 1,
+      "errors": 0,
+      "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-1t.json"
+    },
+    {
+      "case": "sentences-8",
+      "baselineMS": 29269.22499999404,
+      "v80MS": 30153.344999998808,
+      "speedup": 0.9706792065687968,
+      "sameOutput": true,
+      "accepted": false,
+      "threads": 1,
+      "errors": 0,
+      "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-1t.json"
+    },
+    {
+      "case": "sentences-1",
+      "baselineMS": 6772.164999991655,
+      "v80MS": 6050.975000008941,
+      "speedup": 1.1191857510536152,
+      "sameOutput": true,
+      "accepted": true,
+      "threads": 2,
+      "errors": 0,
+      "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-2t.json"
+    },
+    {
+      "case": "sentences-2",
+      "baselineMS": 9990.329999998212,
+      "v80MS": 8458.85000000894,
+      "speedup": 1.1810506156259601,
+      "sameOutput": true,
+      "accepted": true,
+      "threads": 2,
+      "errors": 0,
+      "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-2t.json"
+    },
+    {
+      "case": "sentences-4",
+      "baselineMS": 16347.415000006557,
+      "v80MS": 14306.89999999106,
+      "speedup": 1.1426245378115996,
+      "sameOutput": true,
+      "accepted": true,
+      "threads": 2,
+      "errors": 0,
+      "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-2t.json"
+    },
+    {
+      "case": "sentences-8",
+      "baselineMS": 28605.329999998212,
+      "v80MS": 28516.70000000298,
+      "speedup": 1.0031080033803077,
+      "sameOutput": true,
+      "accepted": true,
+      "threads": 2,
+      "errors": 0,
+      "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-2t.json"
+    }
+  ],
+  "acceptedCount": 5,
+  "total": 8
+}

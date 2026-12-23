@@ -1,0 +1,3870 @@
+{
+  "format": "v80-cpu-progress-v1",
+  "timestamp": "2026-12-23T16:40:24.077Z",
+  "baseDir": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v7.5",
+  "threadsRequested": 2,
+  "runs": 1,
+  "cases": [
+    {
+      "name": "sentences-1",
+      "text": "Câu thử nghiệm số 1, hôm nay trời đẹp quá.",
+      "sentenceCount": 1
+    },
+    {
+      "name": "sentences-2",
+      "text": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá.",
+      "sentenceCount": 2
+    },
+    {
+      "name": "sentences-4",
+      "text": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá. Câu thử nghiệm số 3, hôm nay trời đẹp quá. Câu thử nghiệm số 4, hôm nay trời đẹp quá.",
+      "sentenceCount": 4
+    },
+    {
+      "name": "sentences-8",
+      "text": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá. Câu thử nghiệm số 3, hôm nay trời đẹp quá. Câu thử nghiệm số 4, hôm nay trời đẹp quá. Câu thử nghiệm số 5, hôm nay trời đẹp quá. Câu thử nghiệm số 6, hôm nay trời đẹp quá. Câu thử nghiệm số 7, hôm nay trời đẹp quá. Câu thử nghiệm số 8, hôm nay trời đẹp quá.",
+      "sentenceCount": 8
+    }
+  ],
+  "browser": {
+    "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "platform": {
+    "node": "v24.18.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "results": [
+    {
+      "mode": "baseline",
+      "caption": "Câu thử nghiệm số 1, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 6772.164999991655,
+          "report": null,
+          "summary": "Prompt embeddings  5.47\nPrompt backbone  862.97\nFrame backbone  730.32\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  820.87\nOutput projections  128.23\nToken sampling  7.24\nDecoder  669.34\nOther and scheduling  212.40\nTotal  3436.84\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  3178.25\nTotal including initialization  6615.09\nSubmit through map (included)  n/a\nDecoder path · WASM\nFirst PCM from Generate  6655.35\nFirst output estimate  6702.99\nSpeech offset in PCM  60.00\nPlayback underruns  0",
+          "samples": 115200,
+          "wavHash": "468a24206cb8a9de184fa602d0479e55ff212741a36ed0fa56de17cc153f6699",
+          "run": 1
+        }
+      ],
+      "consoleErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "mode": "baseline",
+      "caption": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 9990.329999998212,
+          "report": null,
+          "summary": "Prompt embeddings  8.10\nPrompt backbone  1481.50\nFrame backbone  1617.74\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  1682.94\nOutput projections  308.08\nToken sampling  14.34\nDecoder  1627.72\nOther and scheduling  209.23\nTotal  6949.63\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  2928.67\nTotal including initialization  9878.30\nSubmit through map (included)  n/a\nDecoder path · WASM\nFirst PCM from Generate  9886.38\nFirst output estimate  9934.12\nSpeech offset in PCM  60.00\nPlayback underruns  0",
+          "samples": 218880,
+          "wavHash": "6e7bc5d8fabb41cf1b23c7f47c5c95797d5965e347ef6b5589c3f271e12c95e2",
+          "run": 1
+        }
+      ],
+      "consoleErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "mode": "baseline",
+      "caption": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá. Câu thử nghiệm số 3, hôm nay trời đẹp quá. Câu thử nghiệm số 4, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 16347.415000006557,
+          "report": null,
+          "summary": "Prompt embeddings  12.14\nPrompt backbone  3066.41\nFrame backbone  2911.52\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  2964.45\nOutput projections  527.87\nToken sampling  25.34\nDecoder  3462.71\nOther and scheduling  288.86\nTotal  13259.29\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  2946.40\nTotal including initialization  16205.69\nSubmit through map (included)  n/a\nDecoder path · WASM, WASM\nFirst PCM from Generate  12980.89\nFirst output estimate  13031.25\nSpeech offset in PCM  60.00\nPlayback underruns  0",
+          "samples": 418080,
+          "wavHash": "56f8254d50472d10a6e898d4b7204dea52b608bc41a7d1ca79bfe0f176314ccb",
+          "run": 1
+        }
+      ],
+      "consoleErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "mode": "baseline",
+      "caption": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá. Câu thử nghiệm số 3, hôm nay trời đẹp quá. Câu thử nghiệm số 4, hôm nay trời đẹp quá. Câu thử nghiệm số 5, hôm nay trời đẹp quá. Câu thử nghiệm số 6, hôm nay trời đẹp quá. Câu thử nghiệm số 7, hôm nay trời đẹp quá. Câu thử nghiệm số 8, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 28605.329999998212,
+          "report": null,
+          "summary": "Prompt embeddings  11.59\nPrompt backbone  5117.40\nFrame backbone  5840.88\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  5773.05\nOutput projections  961.95\nToken sampling  49.28\nDecoder  7326.23\nOther and scheduling  320.20\nTotal  25400.56\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  3029.47\nTotal including initialization  28430.03\nSubmit through map (included)  n/a\nDecoder path · WASM, WASM, WASM\nFirst PCM from Generate  12725.98\nFirst output estimate  12771.13\nSpeech offset in PCM  60.00\nPlayback underruns  1",
+          "samples": 866880,
+          "wavHash": "e55e9b3194430e7005431b183e89e1fbad4e913b4404478709bae6c1a45a0f2a",
+          "run": 1
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "mode": "v8.0",
+      "caption": "Câu thử nghiệm số 1, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 6050.975000008941,
+          "report": {
+            "timing": {
+              "modelInitMS": 3043.7249999940395,
+              "includingInitMS": 5940.899999991059,
+              "acousticOpenMS": 0,
+              "cacheMisses": 0,
+              "decoderOpenMS": 0,
+              "jointWallMS": 0,
+              "jointBookkeepingMS": 0,
+              "encodeMS": 0,
+              "mapMS": 0,
+              "hostReadMS": 0,
+              "jointComputeMS": null,
+              "decoderReadyMS": 2811.395000010729,
+              "firstPCMMS": 5951.920000001788,
+              "firstOutputEstimateMS": 6002.684333325586,
+              "speechOutputEstimateMS": 6062.684333325586,
+              "speechOffsetMS": 60,
+              "trimmedSamples": 0,
+              "speechDetection": {
+                "rms": 0.003,
+                "windowSamples": 480,
+                "sustainedWindows": 3
+              },
+              "decoderPreparation": {
+                "warmup": false,
+                "arm": "B",
+                "readyMS": 2811.395000010729
+              },
+              "playbackRequested": true,
+              "underruns": 0,
+              "requestWallMS": 5953.314999997616,
+              "assetSources": {
+                "seacore": "package",
+                "seadict": "package",
+                "ort": "package",
+                "mjs": "package",
+                "wasm": "package",
+                "mixed": "package",
+                "heads": "package",
+                "decoder": "package",
+                "acoustic": "package"
+              },
+              "startup": {
+                "embeddingsReadyMS": 305.7250000089407,
+                "runtimeReadyMS": 310.71000000834465,
+                "mixedReadyMS": 3032.5550000071526
+              },
+              "streaming": null,
+              "playbackBuffer": null
+            },
+            "series": [
+              {
+                "settings": {
+                  "batch": 0,
+                  "merge": true,
+                  "timestamps": true,
+                  "acousticDiagnostics": false,
+                  "acousticRegisterReduction": false,
+                  "acousticSplitNorm": false,
+                  "backboneTag": null,
+                  "hybrid": {},
+                  "experiments": {
+                    "sampling": "",
+                    "prefill": "",
+                    "mat": 0,
+                    "prefix": false
+                  },
+                  "sentenceWidth": 1
+                },
+                "batch": 0,
+                "decoderSetup": [],
+                "generationId": 1,
+                "total": 2897.1749999970198,
+                "requestedGPU": false,
+                "verifiedGPU": false,
+                "fallback": null,
+                "frames": 30,
+                "mode": "cpu",
+                "decoder": "WASM",
+                "decoderMS": 363.59999999403954,
+                "timing": {
+                  "modelInitMS": 3043.7249999940395,
+                  "includingInitMS": 5940.899999991059,
+                  "acousticOpenMS": 0,
+                  "cacheMisses": 0,
+                  "decoderOpenMS": 0,
+                  "jointWallMS": 0,
+                  "jointBookkeepingMS": 0,
+                  "encodeMS": 0,
+                  "mapMS": 0,
+                  "hostReadMS": 0,
+                  "jointComputeMS": null,
+                  "decoderReadyMS": 2811.395000010729,
+                  "firstPCMMS": 5951.920000001788,
+                  "firstOutputEstimateMS": 6002.684333325586,
+                  "speechOutputEstimateMS": 6062.684333325586,
+                  "speechOffsetMS": 60,
+                  "trimmedSamples": 0,
+                  "speechDetection": {
+                    "rms": 0.003,
+                    "windowSamples": 480,
+                    "sustainedWindows": 3
+                  },
+                  "decoderPreparation": {
+                    "warmup": false,
+                    "arm": "B",
+                    "readyMS": 2811.395000010729
+                  },
+                  "playbackRequested": true,
+                  "underruns": 0,
+                  "requestWallMS": 5953.314999997616,
+                  "assetSources": {
+                    "seacore": "package",
+                    "seadict": "package",
+                    "ort": "package",
+                    "mjs": "package",
+                    "wasm": "package",
+                    "mixed": "package",
+                    "heads": "package",
+                    "decoder": "package",
+                    "acoustic": "package"
+                  },
+                  "startup": {
+                    "embeddingsReadyMS": 305.7250000089407,
+                    "runtimeReadyMS": 310.71000000834465,
+                    "mixedReadyMS": 3032.5550000071526
+                  },
+                  "streaming": null,
+                  "playbackBuffer": null
+                }
+              }
+            ],
+            "generationId": 1,
+            "version": "Turbo GPU V8.0 CPU/WASM",
+            "date": "2026-12-23T16:41:37.399Z",
+            "device": "cpu",
+            "preference": "",
+            "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+            "units": "ms",
+            "total": 2897.1749999970198,
+            "audioSeconds": 2.4,
+            "realTime": 0.828393176112064,
+            "ended": true,
+            "voice": "Adam",
+            "seed": 198,
+            "temp": 0.8,
+            "segments": 1,
+            "settings": {
+              "batch": 0,
+              "merge": true,
+              "timestamps": true,
+              "acousticDiagnostics": false,
+              "acousticRegisterReduction": false,
+              "acousticSplitNorm": false,
+              "backboneTag": null,
+              "hybrid": {},
+              "experiments": {
+                "sampling": "",
+                "prefill": "",
+                "mat": 0,
+                "prefix": false
+              },
+              "sentenceWidth": 1
+            },
+            "profile": {
+              "modelInitMS": 3043.7249999940395,
+              "decoderSetup": [],
+              "acousticSetup": [],
+              "schedule": "separate",
+              "jointGPU": 0,
+              "jointFrames": 0,
+              "jointCalls": [],
+              "acousticCalls": [],
+              "acousticMode": "cpu",
+              "acousticGPU": 0,
+              "acousticGPUFrames": 0,
+              "decoderRuns": [
+                {
+                  "provider": "WASM",
+                  "frames": 30,
+                  "ms": 363.52500000596046,
+                  "adapter": null,
+                  "arm": "B",
+                  "peakSessionCreations75": 1
+                }
+              ],
+              "prompt": 834.4600000083447,
+              "generation": 814.7899999469519,
+              "embeddings": 10.409999996423721,
+              "acoustic": 546.8650000095367,
+              "projections": 125.39000000059605,
+              "sampling": 7.050000086426735,
+              "decoder": 363.59999999403954,
+              "frames": 30,
+              "calls": [
+                {
+                  "rows": 96,
+                  "position": 0,
+                  "wall": 834.4600000083447,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 96,
+                  "wall": 30.844999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 97,
+                  "wall": 32.94499999284744,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 98,
+                  "wall": 28.15999999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 99,
+                  "wall": 29.024999991059303,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 100,
+                  "wall": 29.71500000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 101,
+                  "wall": 31.394999995827675,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 102,
+                  "wall": 27.62000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 103,
+                  "wall": 28.605000004172325,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 104,
+                  "wall": 26.974999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 105,
+                  "wall": 27.765000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 106,
+                  "wall": 28.349999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 107,
+                  "wall": 27.674999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 108,
+                  "wall": 26.200000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 109,
+                  "wall": 27.525000005960464,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 110,
+                  "wall": 26.819999992847443,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 111,
+                  "wall": 29.549999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 112,
+                  "wall": 26.310000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 113,
+                  "wall": 27.439999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 114,
+                  "wall": 26.25500001013279,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 115,
+                  "wall": 28.62999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 116,
+                  "wall": 28.125,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 117,
+                  "wall": 27.280000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 118,
+                  "wall": 27.839999988675117,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 119,
+                  "wall": 28.769999995827675,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 120,
+                  "wall": 26.16499999165535,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 121,
+                  "wall": 26.41500000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 122,
+                  "wall": 27.299999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 123,
+                  "wall": 27.70499999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 124,
+                  "wall": 27.384999990463257,
+                  "gpu": null
+                }
+              ],
+              "cpu": {
+                "phases": {
+                  "textNormalizationAndTokenization": {
+                    "calls": 1,
+                    "totalMS": 1.5150000005960464,
+                    "maxMS": 1.5150000005960464,
+                    "tokens": 55
+                  },
+                  "embeddingWasmBridge": {
+                    "calls": 1707,
+                    "totalMS": 3.400000110268593,
+                    "maxMS": 0.1850000023841858
+                  },
+                  "promptConstruction": {
+                    "calls": 1,
+                    "totalMS": 8.719999998807907,
+                    "maxMS": 8.719999998807907,
+                    "rows": 96
+                  },
+                  "outputProjectionWasmBridge": {
+                    "calls": 510,
+                    "totalMS": 123.29499998688698,
+                    "maxMS": 0.6600000113248825,
+                    "outputs": 1024
+                  },
+                  "acousticInferenceAndScoring": {
+                    "calls": 30,
+                    "totalMS": 855.6749999672174,
+                    "maxMS": 234.2800000011921,
+                    "frames": 1
+                  },
+                  "audioDecoder": {
+                    "calls": 1,
+                    "totalMS": 363.63499999046326,
+                    "maxMS": 363.63499999046326,
+                    "samples": 115200
+                  }
+                },
+                "wasmStats": null,
+                "wasm": {
+                  "forwardCalls": 30,
+                  "forwardRows": 125,
+                  "matrixCalls": 2520,
+                  "packedDots": 3630618,
+                  "attentionDots": 1079280,
+                  "embeddingRows": 1707
+                }
+              },
+              "cpuScheduler84": null,
+              "acousticKernel83": null,
+              "acIndex": 30,
+              "sessionEvents75": [
+                {
+                  "type": "queued",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 5032.390000000596,
+                  "timeoutMs": 30000
+                },
+                {
+                  "type": "started",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 5032.454999998212,
+                  "activeCreations": 1
+                },
+                {
+                  "type": "ready",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 5067.295000001788
+                }
+              ],
+              "cpuRuntime": {
+                "requestedThreads": 2,
+                "threads": 2,
+                "threaded": true,
+                "sharedMemory": true,
+                "validatedMaxThreads": 2,
+                "unsafeOverride": false
+              }
+            },
+            "other": 194.60999995470047,
+            "gpuCompute": null,
+            "submitThroughMap": null
+          },
+          "summary": "Prompt embeddings  10.41\nPrompt backbone  834.46\nFrame backbone  814.79\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  546.87\nOutput projections  125.39\nToken sampling  7.05\nDecoder  363.60\nOther and scheduling  194.61\nTotal  2897.17\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  3043.72\nTotal including initialization  5940.90\nSubmit through map (included)  n/a\nDecoder path · WASM\nFirst PCM from Generate  5951.92\nFirst output estimate  6002.68\nSpeech offset in PCM  60.00\nPlayback underruns  0",
+          "samples": 115200,
+          "wavHash": "468a24206cb8a9de184fa602d0479e55ff212741a36ed0fa56de17cc153f6699",
+          "run": 1
+        }
+      ],
+      "consoleErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "mode": "v8.0",
+      "caption": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 8458.85000000894,
+          "report": {
+            "timing": {
+              "modelInitMS": 2803.625,
+              "includingInitMS": 8342.770000010729,
+              "acousticOpenMS": 0,
+              "cacheMisses": 0,
+              "decoderOpenMS": 0,
+              "jointWallMS": 0,
+              "jointBookkeepingMS": 0,
+              "encodeMS": 0,
+              "mapMS": 0,
+              "hostReadMS": 0,
+              "jointComputeMS": null,
+              "decoderReadyMS": 2567.5099999904633,
+              "firstPCMMS": 8353.789999991655,
+              "firstOutputEstimateMS": 8404.796999991058,
+              "speechOutputEstimateMS": 8464.796999991058,
+              "speechOffsetMS": 60,
+              "trimmedSamples": 0,
+              "speechDetection": {
+                "rms": 0.003,
+                "windowSamples": 480,
+                "sustainedWindows": 3
+              },
+              "decoderPreparation": {
+                "warmup": false,
+                "arm": "B",
+                "readyMS": 2567.5099999904633
+              },
+              "playbackRequested": true,
+              "underruns": 0,
+              "requestWallMS": 8355.459999993443,
+              "assetSources": {
+                "seacore": "package",
+                "seadict": "package",
+                "ort": "package",
+                "mjs": "package",
+                "wasm": "package",
+                "mixed": "package",
+                "heads": "package",
+                "decoder": "package",
+                "acoustic": "package"
+              },
+              "startup": {
+                "embeddingsReadyMS": 291.1799999922514,
+                "runtimeReadyMS": 294.1899999976158,
+                "mixedReadyMS": 2790.934999987483
+              },
+              "streaming": null,
+              "playbackBuffer": null
+            },
+            "series": [
+              {
+                "settings": {
+                  "batch": 0,
+                  "merge": true,
+                  "timestamps": true,
+                  "acousticDiagnostics": false,
+                  "acousticRegisterReduction": false,
+                  "acousticSplitNorm": false,
+                  "backboneTag": null,
+                  "hybrid": {},
+                  "experiments": {
+                    "sampling": "",
+                    "prefill": "",
+                    "mat": 0,
+                    "prefix": false
+                  },
+                  "sentenceWidth": 1
+                },
+                "batch": 0,
+                "decoderSetup": [],
+                "generationId": 1,
+                "total": 5539.145000010729,
+                "requestedGPU": false,
+                "verifiedGPU": false,
+                "fallback": null,
+                "frames": 57,
+                "mode": "cpu",
+                "decoder": "WASM",
+                "decoderMS": 882.9299999922514,
+                "timing": {
+                  "modelInitMS": 2803.625,
+                  "includingInitMS": 8342.770000010729,
+                  "acousticOpenMS": 0,
+                  "cacheMisses": 0,
+                  "decoderOpenMS": 0,
+                  "jointWallMS": 0,
+                  "jointBookkeepingMS": 0,
+                  "encodeMS": 0,
+                  "mapMS": 0,
+                  "hostReadMS": 0,
+                  "jointComputeMS": null,
+                  "decoderReadyMS": 2567.5099999904633,
+                  "firstPCMMS": 8353.789999991655,
+                  "firstOutputEstimateMS": 8404.796999991058,
+                  "speechOutputEstimateMS": 8464.796999991058,
+                  "speechOffsetMS": 60,
+                  "trimmedSamples": 0,
+                  "speechDetection": {
+                    "rms": 0.003,
+                    "windowSamples": 480,
+                    "sustainedWindows": 3
+                  },
+                  "decoderPreparation": {
+                    "warmup": false,
+                    "arm": "B",
+                    "readyMS": 2567.5099999904633
+                  },
+                  "playbackRequested": true,
+                  "underruns": 0,
+                  "requestWallMS": 8355.459999993443,
+                  "assetSources": {
+                    "seacore": "package",
+                    "seadict": "package",
+                    "ort": "package",
+                    "mjs": "package",
+                    "wasm": "package",
+                    "mixed": "package",
+                    "heads": "package",
+                    "decoder": "package",
+                    "acoustic": "package"
+                  },
+                  "startup": {
+                    "embeddingsReadyMS": 291.1799999922514,
+                    "runtimeReadyMS": 294.1899999976158,
+                    "mixedReadyMS": 2790.934999987483
+                  },
+                  "streaming": null,
+                  "playbackBuffer": null
+                }
+              }
+            ],
+            "generationId": 1,
+            "version": "Turbo GPU V8.0 CPU/WASM",
+            "date": "2026-12-23T16:41:46.900Z",
+            "device": "cpu",
+            "preference": "",
+            "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+            "units": "ms",
+            "total": 5539.145000010729,
+            "audioSeconds": 4.56,
+            "realTime": 0.8232317442477436,
+            "ended": true,
+            "voice": "Adam",
+            "seed": 198,
+            "temp": 0.8,
+            "segments": 1,
+            "settings": {
+              "batch": 0,
+              "merge": true,
+              "timestamps": true,
+              "acousticDiagnostics": false,
+              "acousticRegisterReduction": false,
+              "acousticSplitNorm": false,
+              "backboneTag": null,
+              "hybrid": {},
+              "experiments": {
+                "sampling": "",
+                "prefill": "",
+                "mat": 0,
+                "prefix": false
+              },
+              "sentenceWidth": 1
+            },
+            "profile": {
+              "modelInitMS": 2803.625,
+              "decoderSetup": [],
+              "acousticSetup": [],
+              "schedule": "separate",
+              "jointGPU": 0,
+              "jointFrames": 0,
+              "jointCalls": [],
+              "acousticCalls": [],
+              "acousticMode": "cpu",
+              "acousticGPU": 0,
+              "acousticGPUFrames": 0,
+              "decoderRuns": [
+                {
+                  "provider": "WASM",
+                  "frames": 57,
+                  "ms": 882.8649999946356,
+                  "adapter": null,
+                  "arm": "B",
+                  "peakSessionCreations75": 1
+                }
+              ],
+              "prompt": 1379.1899999976158,
+              "generation": 1744.3499999940395,
+              "embeddings": 9.25,
+              "acoustic": 1026.6400001496077,
+              "projections": 261.5350000113249,
+              "sampling": 13.409999817609787,
+              "decoder": 882.9299999922514,
+              "frames": 57,
+              "calls": [
+                {
+                  "rows": 150,
+                  "position": 0,
+                  "wall": 1379.1899999976158,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 150,
+                  "wall": 38.55500000715256,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 151,
+                  "wall": 31.935000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 152,
+                  "wall": 30.140000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 153,
+                  "wall": 37.59000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 154,
+                  "wall": 33.34499999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 155,
+                  "wall": 35.304999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 156,
+                  "wall": 31.41500000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 157,
+                  "wall": 30.140000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 158,
+                  "wall": 33.26000000536442,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 159,
+                  "wall": 32.11499999463558,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 160,
+                  "wall": 28.359999999403954,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 161,
+                  "wall": 29.04000000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 162,
+                  "wall": 30.219999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 163,
+                  "wall": 32.230000004172325,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 164,
+                  "wall": 36.599999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 165,
+                  "wall": 37.650000005960464,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 166,
+                  "wall": 34.20499999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 167,
+                  "wall": 29.575000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 168,
+                  "wall": 30.865000009536743,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 169,
+                  "wall": 28.294999986886978,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 170,
+                  "wall": 34.90500000119209,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 171,
+                  "wall": 29.640000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 172,
+                  "wall": 33.04000000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 173,
+                  "wall": 37.15999999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 174,
+                  "wall": 34.51000000536442,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 175,
+                  "wall": 33.229999989271164,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 176,
+                  "wall": 31.950000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 177,
+                  "wall": 32.26500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 178,
+                  "wall": 28.445000007748604,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 179,
+                  "wall": 27.84000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 180,
+                  "wall": 31.685000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 181,
+                  "wall": 29.28499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 182,
+                  "wall": 29.849999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 183,
+                  "wall": 34.89000000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 184,
+                  "wall": 28.520000010728836,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 185,
+                  "wall": 32.820000007748604,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 186,
+                  "wall": 28.234999999403954,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 187,
+                  "wall": 28.549999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 188,
+                  "wall": 27.625,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 189,
+                  "wall": 30.864999994635582,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 190,
+                  "wall": 29.19999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 191,
+                  "wall": 30.32999999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 192,
+                  "wall": 28.974999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 193,
+                  "wall": 28.75500001013279,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 194,
+                  "wall": 32.685000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 195,
+                  "wall": 28.694999992847443,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 196,
+                  "wall": 28.92000000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 197,
+                  "wall": 29.87999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 198,
+                  "wall": 28.894999995827675,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 199,
+                  "wall": 28.444999992847443,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 200,
+                  "wall": 28.240000009536743,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 201,
+                  "wall": 28.799999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 202,
+                  "wall": 28.899999991059303,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 203,
+                  "wall": 28.069999992847443,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 204,
+                  "wall": 29.075000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 205,
+                  "wall": 30.33499999344349,
+                  "gpu": null
+                }
+              ],
+              "cpu": {
+                "phases": {
+                  "textNormalizationAndTokenization": {
+                    "calls": 1,
+                    "totalMS": 1.7749999910593033,
+                    "maxMS": 1.7749999910593033,
+                    "tokens": 109
+                  },
+                  "embeddingWasmBridge": {
+                    "calls": 2679,
+                    "totalMS": 4.3249998688697815,
+                    "maxMS": 0.32999999821186066
+                  },
+                  "promptConstruction": {
+                    "calls": 1,
+                    "totalMS": 7.254999995231628,
+                    "maxMS": 7.254999995231628,
+                    "rows": 150
+                  },
+                  "outputProjectionWasmBridge": {
+                    "calls": 969,
+                    "totalMS": 257.80499970912933,
+                    "maxMS": 1.0450000017881393,
+                    "outputs": 1024
+                  },
+                  "acousticInferenceAndScoring": {
+                    "calls": 57,
+                    "totalMS": 1484.544999986887,
+                    "maxMS": 245.5400000065565,
+                    "frames": 1
+                  },
+                  "audioDecoder": {
+                    "calls": 1,
+                    "totalMS": 882.9749999940395,
+                    "maxMS": 882.9749999940395,
+                    "samples": 218880
+                  }
+                },
+                "wasmStats": null,
+                "wasm": {
+                  "forwardCalls": 57,
+                  "forwardRows": 206,
+                  "matrixCalls": 4788,
+                  "packedDots": 6987339,
+                  "attentionDots": 2936124,
+                  "embeddingRows": 2679
+                }
+              },
+              "cpuScheduler84": null,
+              "acousticKernel83": null,
+              "acIndex": 57,
+              "sessionEvents75": [
+                {
+                  "type": "queued",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 5278.795000001788,
+                  "timeoutMs": 30000
+                },
+                {
+                  "type": "started",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 5278.82500000298,
+                  "activeCreations": 1
+                },
+                {
+                  "type": "ready",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 5315.109999999404
+                }
+              ],
+              "cpuRuntime": {
+                "requestedThreads": 2,
+                "threads": 2,
+                "threaded": true,
+                "sharedMemory": true,
+                "validatedMaxThreads": 2,
+                "unsafeOverride": false
+              }
+            },
+            "other": 221.84000004827976,
+            "gpuCompute": null,
+            "submitThroughMap": null
+          },
+          "summary": "Prompt embeddings  9.25\nPrompt backbone  1379.19\nFrame backbone  1744.35\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  1026.64\nOutput projections  261.54\nToken sampling  13.41\nDecoder  882.93\nOther and scheduling  221.84\nTotal  5539.15\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  2803.63\nTotal including initialization  8342.77\nSubmit through map (included)  n/a\nDecoder path · WASM\nFirst PCM from Generate  8353.79\nFirst output estimate  8404.80\nSpeech offset in PCM  60.00\nPlayback underruns  0",
+          "samples": 218880,
+          "wavHash": "6e7bc5d8fabb41cf1b23c7f47c5c95797d5965e347ef6b5589c3f271e12c95e2",
+          "run": 1
+        }
+      ],
+      "consoleErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "mode": "v8.0",
+      "caption": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá. Câu thử nghiệm số 3, hôm nay trời đẹp quá. Câu thử nghiệm số 4, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 14306.89999999106,
+          "report": {
+            "timing": {
+              "modelInitMS": 2987,
+              "includingInitMS": 14159.354999989271,
+              "acousticOpenMS": 0,
+              "cacheMisses": 0,
+              "decoderOpenMS": 0,
+              "jointWallMS": 0,
+              "jointBookkeepingMS": 0,
+              "encodeMS": 0,
+              "mapMS": 0,
+              "hostReadMS": 0,
+              "jointComputeMS": null,
+              "decoderReadyMS": 2739.280000001192,
+              "firstPCMMS": 11432.594999998808,
+              "firstOutputEstimateMS": 11484.646999995233,
+              "speechOutputEstimateMS": 11544.646999995233,
+              "speechOffsetMS": 60,
+              "trimmedSamples": 0,
+              "speechDetection": {
+                "rms": 0.003,
+                "windowSamples": 480,
+                "sustainedWindows": 3
+              },
+              "decoderPreparation": {
+                "warmup": false,
+                "arm": "B",
+                "readyMS": 2739.280000001192
+              },
+              "playbackRequested": true,
+              "underruns": 0,
+              "requestWallMS": 14175.920000001788,
+              "assetSources": {
+                "seacore": "package",
+                "seadict": "package",
+                "ort": "package",
+                "mjs": "package",
+                "wasm": "package",
+                "mixed": "package",
+                "heads": "package",
+                "decoder": "package",
+                "acoustic": "package"
+              },
+              "startup": {
+                "embeddingsReadyMS": 319.5949999988079,
+                "runtimeReadyMS": 323.64000000059605,
+                "mixedReadyMS": 2974.625
+              },
+              "streaming": null,
+              "playbackBuffer": null
+            },
+            "series": [
+              {
+                "settings": {
+                  "batch": 0,
+                  "merge": true,
+                  "timestamps": true,
+                  "acousticDiagnostics": false,
+                  "acousticRegisterReduction": false,
+                  "acousticSplitNorm": false,
+                  "backboneTag": null,
+                  "hybrid": {},
+                  "experiments": {
+                    "sampling": "",
+                    "prefill": "",
+                    "mat": 0,
+                    "prefix": false
+                  },
+                  "sentenceWidth": 1
+                },
+                "batch": 0,
+                "decoderSetup": [],
+                "generationId": 1,
+                "total": 11172.354999989271,
+                "requestedGPU": false,
+                "verifiedGPU": false,
+                "fallback": null,
+                "frames": 107,
+                "mode": "cpu",
+                "decoder": "WASM, WASM",
+                "decoderMS": 1935.5100000053644,
+                "timing": {
+                  "modelInitMS": 2987,
+                  "includingInitMS": 14159.354999989271,
+                  "acousticOpenMS": 0,
+                  "cacheMisses": 0,
+                  "decoderOpenMS": 0,
+                  "jointWallMS": 0,
+                  "jointBookkeepingMS": 0,
+                  "encodeMS": 0,
+                  "mapMS": 0,
+                  "hostReadMS": 0,
+                  "jointComputeMS": null,
+                  "decoderReadyMS": 2739.280000001192,
+                  "firstPCMMS": 11432.594999998808,
+                  "firstOutputEstimateMS": 11484.646999995233,
+                  "speechOutputEstimateMS": 11544.646999995233,
+                  "speechOffsetMS": 60,
+                  "trimmedSamples": 0,
+                  "speechDetection": {
+                    "rms": 0.003,
+                    "windowSamples": 480,
+                    "sustainedWindows": 3
+                  },
+                  "decoderPreparation": {
+                    "warmup": false,
+                    "arm": "B",
+                    "readyMS": 2739.280000001192
+                  },
+                  "playbackRequested": true,
+                  "underruns": 0,
+                  "requestWallMS": 14175.920000001788,
+                  "assetSources": {
+                    "seacore": "package",
+                    "seadict": "package",
+                    "ort": "package",
+                    "mjs": "package",
+                    "wasm": "package",
+                    "mixed": "package",
+                    "heads": "package",
+                    "decoder": "package",
+                    "acoustic": "package"
+                  },
+                  "startup": {
+                    "embeddingsReadyMS": 319.5949999988079,
+                    "runtimeReadyMS": 323.64000000059605,
+                    "mixedReadyMS": 2974.625
+                  },
+                  "streaming": null,
+                  "playbackBuffer": null
+                }
+              }
+            ],
+            "generationId": 1,
+            "version": "Turbo GPU V8.0 CPU/WASM",
+            "date": "2026-12-23T16:42:02.271Z",
+            "device": "cpu",
+            "preference": "",
+            "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+            "units": "ms",
+            "total": 11172.354999989271,
+            "audioSeconds": 8.71,
+            "realTime": 0.7796028679726311,
+            "ended": true,
+            "voice": "Adam",
+            "seed": 198,
+            "temp": 0.8,
+            "segments": 2,
+            "settings": {
+              "batch": 0,
+              "merge": true,
+              "timestamps": true,
+              "acousticDiagnostics": false,
+              "acousticRegisterReduction": false,
+              "acousticSplitNorm": false,
+              "backboneTag": null,
+              "hybrid": {},
+              "experiments": {
+                "sampling": "",
+                "prefill": "",
+                "mat": 0,
+                "prefix": false
+              },
+              "sentenceWidth": 1
+            },
+            "profile": {
+              "modelInitMS": 2987,
+              "decoderSetup": [],
+              "acousticSetup": [],
+              "schedule": "separate",
+              "jointGPU": 0,
+              "jointFrames": 0,
+              "jointCalls": [],
+              "acousticCalls": [],
+              "acousticMode": "cpu",
+              "acousticGPU": 0,
+              "acousticGPUFrames": 0,
+              "decoderRuns": [
+                {
+                  "provider": "WASM",
+                  "frames": 79,
+                  "ms": 1592.2849999964237,
+                  "adapter": null,
+                  "arm": "B",
+                  "peakSessionCreations75": 1
+                },
+                {
+                  "provider": "WASM",
+                  "frames": 28,
+                  "ms": 343.10999999940395,
+                  "adapter": null,
+                  "arm": "B",
+                  "peakSessionCreations75": 1
+                }
+              ],
+              "prompt": 2871.7250000089407,
+              "generation": 3494.2599999159575,
+              "embeddings": 10.375,
+              "acoustic": 2026.2350000590086,
+              "projections": 538.5399995744228,
+              "sampling": 26.790000200271606,
+              "decoder": 1935.5100000053644,
+              "frames": 107,
+              "calls": [
+                {
+                  "rows": 203,
+                  "position": 0,
+                  "wall": 2050.060000002384,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 203,
+                  "wall": 40.37000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 204,
+                  "wall": 34.645000010728836,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 205,
+                  "wall": 33.96999999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 206,
+                  "wall": 32.15999999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 207,
+                  "wall": 33.66500000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 208,
+                  "wall": 32.83999998867512,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 209,
+                  "wall": 31.854999989271164,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 210,
+                  "wall": 31.805000007152557,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 211,
+                  "wall": 36.45499999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 212,
+                  "wall": 37.15500000119209,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 213,
+                  "wall": 35.5249999910593,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 214,
+                  "wall": 58.01500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 215,
+                  "wall": 42.34000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 216,
+                  "wall": 50.14000000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 217,
+                  "wall": 35.54000000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 218,
+                  "wall": 40.685000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 219,
+                  "wall": 32.32500000298023,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 220,
+                  "wall": 31.810000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 221,
+                  "wall": 31.54000000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 222,
+                  "wall": 32.69499999284744,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 223,
+                  "wall": 34.34000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 224,
+                  "wall": 32.95999999344349,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 225,
+                  "wall": 33.00499999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 226,
+                  "wall": 36.20499999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 227,
+                  "wall": 33.8999999910593,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 228,
+                  "wall": 30.984999999403954,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 229,
+                  "wall": 32.44499999284744,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 230,
+                  "wall": 31.685000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 231,
+                  "wall": 31.429999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 232,
+                  "wall": 34.87000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 233,
+                  "wall": 34.21999999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 234,
+                  "wall": 32.064999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 235,
+                  "wall": 31.875,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 236,
+                  "wall": 34.730000004172325,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 237,
+                  "wall": 32.6000000089407,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 238,
+                  "wall": 33.75999999046326,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 239,
+                  "wall": 29.62999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 240,
+                  "wall": 32.83500000834465,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 241,
+                  "wall": 30.265000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 242,
+                  "wall": 33.804999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 243,
+                  "wall": 35.86499999463558,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 244,
+                  "wall": 31.59000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 245,
+                  "wall": 36.55000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 246,
+                  "wall": 28.79000000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 247,
+                  "wall": 30.099999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 248,
+                  "wall": 36.70000000298023,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 249,
+                  "wall": 29.37000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 250,
+                  "wall": 31.16500000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 251,
+                  "wall": 33.01500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 252,
+                  "wall": 30.41499999165535,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 253,
+                  "wall": 30.445000007748604,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 254,
+                  "wall": 29.604999989271164,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 255,
+                  "wall": 29.66499999165535,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 256,
+                  "wall": 31.384999990463257,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 257,
+                  "wall": 31.810000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 258,
+                  "wall": 30.270000010728836,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 259,
+                  "wall": 29.200000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 260,
+                  "wall": 32.01500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 261,
+                  "wall": 42.33500000834465,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 262,
+                  "wall": 30.84000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 263,
+                  "wall": 31.969999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 264,
+                  "wall": 32.19499999284744,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 265,
+                  "wall": 33.185000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 266,
+                  "wall": 32.09499999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 267,
+                  "wall": 40.679999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 268,
+                  "wall": 35.11500000953674,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 269,
+                  "wall": 34.58499999344349,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 270,
+                  "wall": 32.07999999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 271,
+                  "wall": 30.86999998986721,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 272,
+                  "wall": 29.859999999403954,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 273,
+                  "wall": 33.625,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 274,
+                  "wall": 32.064999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 275,
+                  "wall": 33.019999995827675,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 276,
+                  "wall": 32.29999999701977,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 277,
+                  "wall": 29.554999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 278,
+                  "wall": 30.24499998986721,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 279,
+                  "wall": 31.04500000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 280,
+                  "wall": 30.82999999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 95,
+                  "position": 0,
+                  "wall": 821.6650000065565,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 95,
+                  "wall": 35.82999999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 96,
+                  "wall": 29.96500000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 97,
+                  "wall": 31.594999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 98,
+                  "wall": 28.365000009536743,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 99,
+                  "wall": 30.21000000834465,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 100,
+                  "wall": 31.900000005960464,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 101,
+                  "wall": 30.429999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 102,
+                  "wall": 38.730000004172325,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 103,
+                  "wall": 35.474999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 104,
+                  "wall": 30.25500001013279,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 105,
+                  "wall": 30.67000000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 106,
+                  "wall": 40.53000000119209,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 107,
+                  "wall": 37.69499999284744,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 108,
+                  "wall": 34.684999987483025,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 109,
+                  "wall": 30.92000000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 110,
+                  "wall": 32.729999989271164,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 111,
+                  "wall": 37.32499998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 112,
+                  "wall": 29.444999992847443,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 113,
+                  "wall": 29.310000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 114,
+                  "wall": 33.86499999463558,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 115,
+                  "wall": 29.489999994635582,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 116,
+                  "wall": 29.344999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 117,
+                  "wall": 31.95999999344349,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 118,
+                  "wall": 30.910000011324883,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 119,
+                  "wall": 32.474999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 120,
+                  "wall": 29.74500000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 121,
+                  "wall": 30.809999987483025,
+                  "gpu": null
+                }
+              ],
+              "cpu": {
+                "phases": {
+                  "textNormalizationAndTokenization": {
+                    "calls": 2,
+                    "totalMS": 1.925000011920929,
+                    "maxMS": 1.7450000047683716,
+                    "tokens": 54
+                  },
+                  "embeddingWasmBridge": {
+                    "calls": 5118,
+                    "totalMS": 7.559999972581863,
+                    "maxMS": 0.23999999463558197
+                  },
+                  "promptConstruction": {
+                    "calls": 2,
+                    "totalMS": 8.240000009536743,
+                    "maxMS": 5.415000006556511,
+                    "rows": 95
+                  },
+                  "outputProjectionWasmBridge": {
+                    "calls": 1819,
+                    "totalMS": 529.9949998259544,
+                    "maxMS": 2.135000005364418,
+                    "outputs": 1024
+                  },
+                  "acousticInferenceAndScoring": {
+                    "calls": 107,
+                    "totalMS": 2778.714999958873,
+                    "maxMS": 257.4699999988079,
+                    "frames": 1
+                  },
+                  "audioDecoder": {
+                    "calls": 2,
+                    "totalMS": 1935.5700000077486,
+                    "maxMS": 1592.4300000071526,
+                    "samples": 107520
+                  }
+                },
+                "wasmStats": null,
+                "wasm": {
+                  "forwardCalls": 107,
+                  "forwardRows": 403,
+                  "matrixCalls": 8988,
+                  "packedDots": 13104417,
+                  "attentionDots": 6486240,
+                  "embeddingRows": 5118
+                }
+              },
+              "cpuScheduler84": null,
+              "acousticKernel83": null,
+              "acIndex": 107,
+              "sessionEvents75": [
+                {
+                  "type": "queued",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 6174.420000001788,
+                  "timeoutMs": 30000
+                },
+                {
+                  "type": "started",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 6174.465000003576,
+                  "activeCreations": 1
+                },
+                {
+                  "type": "ready",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 6212.260000005364
+                }
+              ],
+              "cpuRuntime": {
+                "requestedThreads": 2,
+                "threads": 2,
+                "threaded": true,
+                "sharedMemory": true,
+                "validatedMaxThreads": 2,
+                "unsafeOverride": false
+              }
+            },
+            "other": 268.92000022530556,
+            "gpuCompute": null,
+            "submitThroughMap": null
+          },
+          "summary": "Prompt embeddings  10.38\nPrompt backbone  2871.73\nFrame backbone  3494.26\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  2026.24\nOutput projections  538.54\nToken sampling  26.79\nDecoder  1935.51\nOther and scheduling  268.92\nTotal  11172.35\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  2987.00\nTotal including initialization  14159.35\nSubmit through map (included)  n/a\nDecoder path · WASM, WASM\nFirst PCM from Generate  11432.59\nFirst output estimate  11484.65\nSpeech offset in PCM  60.00\nPlayback underruns  0",
+          "samples": 418080,
+          "wavHash": "56f8254d50472d10a6e898d4b7204dea52b608bc41a7d1ca79bfe0f176314ccb",
+          "run": 1
+        }
+      ],
+      "consoleErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "mode": "v8.0",
+      "caption": "Câu thử nghiệm số 1, hôm nay trời đẹp quá. Câu thử nghiệm số 2, hôm nay trời đẹp quá. Câu thử nghiệm số 3, hôm nay trời đẹp quá. Câu thử nghiệm số 4, hôm nay trời đẹp quá. Câu thử nghiệm số 5, hôm nay trời đẹp quá. Câu thử nghiệm số 6, hôm nay trời đẹp quá. Câu thử nghiệm số 7, hôm nay trời đẹp quá. Câu thử nghiệm số 8, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 28516.70000000298,
+          "report": {
+            "timing": {
+              "modelInitMS": 4178.100000008941,
+              "includingInitMS": 28127.32000000775,
+              "acousticOpenMS": 0,
+              "cacheMisses": 0,
+              "decoderOpenMS": 0,
+              "jointWallMS": 0,
+              "jointBookkeepingMS": 0,
+              "encodeMS": 0,
+              "mapMS": 0,
+              "hostReadMS": 0,
+              "jointComputeMS": null,
+              "decoderReadyMS": 3795.030000001192,
+              "firstPCMMS": 13646.969999998808,
+              "firstOutputEstimateMS": 13697.114333339296,
+              "speechOutputEstimateMS": 13757.114333339296,
+              "speechOffsetMS": 60,
+              "trimmedSamples": 0,
+              "speechDetection": {
+                "rms": 0.003,
+                "windowSamples": 480,
+                "sustainedWindows": 3
+              },
+              "decoderPreparation": {
+                "warmup": false,
+                "arm": "B",
+                "readyMS": 3795.030000001192
+              },
+              "playbackRequested": true,
+              "underruns": 1,
+              "requestWallMS": 28178.990000009537,
+              "assetSources": {
+                "seacore": "package",
+                "seadict": "package",
+                "ort": "package",
+                "mjs": "package",
+                "wasm": "package",
+                "mixed": "package",
+                "heads": "package",
+                "decoder": "package",
+                "acoustic": "package"
+              },
+              "startup": {
+                "embeddingsReadyMS": 516.0699999928474,
+                "runtimeReadyMS": 522.0349999964237,
+                "mixedReadyMS": 4159.199999988079
+              },
+              "streaming": null,
+              "playbackBuffer": null
+            },
+            "series": [
+              {
+                "settings": {
+                  "batch": 0,
+                  "merge": true,
+                  "timestamps": true,
+                  "acousticDiagnostics": false,
+                  "acousticRegisterReduction": false,
+                  "acousticSplitNorm": false,
+                  "backboneTag": null,
+                  "hybrid": {},
+                  "experiments": {
+                    "sampling": "",
+                    "prefill": "",
+                    "mat": 0,
+                    "prefix": false
+                  },
+                  "sentenceWidth": 1
+                },
+                "batch": 0,
+                "decoderSetup": [],
+                "generationId": 1,
+                "total": 23949.219999998808,
+                "requestedGPU": false,
+                "verifiedGPU": false,
+                "fallback": null,
+                "frames": 222,
+                "mode": "cpu",
+                "decoder": "WASM, WASM, WASM",
+                "decoderMS": 4378.955000013113,
+                "timing": {
+                  "modelInitMS": 4178.100000008941,
+                  "includingInitMS": 28127.32000000775,
+                  "acousticOpenMS": 0,
+                  "cacheMisses": 0,
+                  "decoderOpenMS": 0,
+                  "jointWallMS": 0,
+                  "jointBookkeepingMS": 0,
+                  "encodeMS": 0,
+                  "mapMS": 0,
+                  "hostReadMS": 0,
+                  "jointComputeMS": null,
+                  "decoderReadyMS": 3795.030000001192,
+                  "firstPCMMS": 13646.969999998808,
+                  "firstOutputEstimateMS": 13697.114333339296,
+                  "speechOutputEstimateMS": 13757.114333339296,
+                  "speechOffsetMS": 60,
+                  "trimmedSamples": 0,
+                  "speechDetection": {
+                    "rms": 0.003,
+                    "windowSamples": 480,
+                    "sustainedWindows": 3
+                  },
+                  "decoderPreparation": {
+                    "warmup": false,
+                    "arm": "B",
+                    "readyMS": 3795.030000001192
+                  },
+                  "playbackRequested": true,
+                  "underruns": 1,
+                  "requestWallMS": 28178.990000009537,
+                  "assetSources": {
+                    "seacore": "package",
+                    "seadict": "package",
+                    "ort": "package",
+                    "mjs": "package",
+                    "wasm": "package",
+                    "mixed": "package",
+                    "heads": "package",
+                    "decoder": "package",
+                    "acoustic": "package"
+                  },
+                  "startup": {
+                    "embeddingsReadyMS": 516.0699999928474,
+                    "runtimeReadyMS": 522.0349999964237,
+                    "mixedReadyMS": 4159.199999988079
+                  },
+                  "streaming": null,
+                  "playbackBuffer": null
+                }
+              }
+            ],
+            "generationId": 1,
+            "version": "Turbo GPU V8.0 CPU/WASM",
+            "date": "2026-12-23T16:42:32.185Z",
+            "device": "cpu",
+            "preference": "",
+            "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+            "units": "ms",
+            "total": 23949.219999998808,
+            "audioSeconds": 18.06,
+            "realTime": 0.7540955404811054,
+            "ended": true,
+            "voice": "Adam",
+            "seed": 198,
+            "temp": 0.8,
+            "segments": 3,
+            "settings": {
+              "batch": 0,
+              "merge": true,
+              "timestamps": true,
+              "acousticDiagnostics": false,
+              "acousticRegisterReduction": false,
+              "acousticSplitNorm": false,
+              "backboneTag": null,
+              "hybrid": {},
+              "experiments": {
+                "sampling": "",
+                "prefill": "",
+                "mat": 0,
+                "prefix": false
+              },
+              "sentenceWidth": 1
+            },
+            "profile": {
+              "modelInitMS": 4178.100000008941,
+              "decoderSetup": [],
+              "acousticSetup": [],
+              "schedule": "separate",
+              "jointGPU": 0,
+              "jointFrames": 0,
+              "jointCalls": [],
+              "acousticCalls": [],
+              "acousticMode": "cpu",
+              "acousticGPU": 0,
+              "acousticGPUFrames": 0,
+              "decoderRuns": [
+                {
+                  "provider": "WASM",
+                  "frames": 79,
+                  "ms": 1722.469999998808,
+                  "adapter": null,
+                  "arm": "B",
+                  "peakSessionCreations75": 1
+                },
+                {
+                  "provider": "WASM",
+                  "frames": 87,
+                  "ms": 1791.4650000035763,
+                  "adapter": null,
+                  "arm": "B",
+                  "peakSessionCreations75": 1
+                },
+                {
+                  "provider": "WASM",
+                  "frames": 56,
+                  "ms": 864.9149999916553,
+                  "adapter": null,
+                  "arm": "B",
+                  "peakSessionCreations75": 1
+                }
+              ],
+              "prompt": 6258.255000010133,
+              "generation": 7490.45500010252,
+              "embeddings": 25.354999989271164,
+              "acoustic": 4201.264999687672,
+              "projections": 1180.0750002861023,
+              "sampling": 53.85500019788742,
+              "decoder": 4378.955000013113,
+              "frames": 222,
+              "calls": [
+                {
+                  "rows": 203,
+                  "position": 0,
+                  "wall": 2598.8400000035763,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 203,
+                  "wall": 47.05000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 204,
+                  "wall": 43.1000000089407,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 205,
+                  "wall": 41.30500000715256,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 206,
+                  "wall": 36.474999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 207,
+                  "wall": 35.275000005960464,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 208,
+                  "wall": 37.92500001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 209,
+                  "wall": 36.85999999940395,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 210,
+                  "wall": 33.14000000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 211,
+                  "wall": 32.639999985694885,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 212,
+                  "wall": 38.84000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 213,
+                  "wall": 33.599999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 214,
+                  "wall": 35.83499999344349,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 215,
+                  "wall": 33.12999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 216,
+                  "wall": 33.625,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 217,
+                  "wall": 35.7250000089407,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 218,
+                  "wall": 33.48999999463558,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 219,
+                  "wall": 36.445000007748604,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 220,
+                  "wall": 36.05500000715256,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 221,
+                  "wall": 34.24000000953674,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 222,
+                  "wall": 34.03499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 223,
+                  "wall": 33.76500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 224,
+                  "wall": 34.625,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 225,
+                  "wall": 35.28500001132488,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 226,
+                  "wall": 34.82500000298023,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 227,
+                  "wall": 36.34499999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 228,
+                  "wall": 34.33500000834465,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 229,
+                  "wall": 33.37999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 230,
+                  "wall": 37.64000000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 231,
+                  "wall": 37.49500000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 232,
+                  "wall": 33.11499999463558,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 233,
+                  "wall": 33.195000007748604,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 234,
+                  "wall": 33.46999999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 235,
+                  "wall": 36.04500000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 236,
+                  "wall": 35.04500000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 237,
+                  "wall": 37.929999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 238,
+                  "wall": 33.25499999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 239,
+                  "wall": 34.21000000834465,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 240,
+                  "wall": 34.03999999165535,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 241,
+                  "wall": 35.17499999701977,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 242,
+                  "wall": 33.25499999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 243,
+                  "wall": 34.46999999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 244,
+                  "wall": 39.87000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 245,
+                  "wall": 33.59499999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 246,
+                  "wall": 34.26500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 247,
+                  "wall": 36.19999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 248,
+                  "wall": 33.40500000119209,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 249,
+                  "wall": 32.439999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 250,
+                  "wall": 37.29000000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 251,
+                  "wall": 32.89000000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 252,
+                  "wall": 34.21999999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 253,
+                  "wall": 34.310000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 254,
+                  "wall": 35.54500000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 255,
+                  "wall": 32.054999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 256,
+                  "wall": 33.71499998867512,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 257,
+                  "wall": 36.06999999284744,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 258,
+                  "wall": 38.554999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 259,
+                  "wall": 34.54500000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 260,
+                  "wall": 35.40999999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 261,
+                  "wall": 33.435000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 262,
+                  "wall": 32.92000000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 263,
+                  "wall": 33.62999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 264,
+                  "wall": 33.75499999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 265,
+                  "wall": 33.23499999940395,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 266,
+                  "wall": 34.57499998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 267,
+                  "wall": 36.395000010728836,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 268,
+                  "wall": 35.26500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 269,
+                  "wall": 34.80500000715256,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 270,
+                  "wall": 36.57999999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 271,
+                  "wall": 35.28500001132488,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 272,
+                  "wall": 34.88500000536442,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 273,
+                  "wall": 33.46999999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 274,
+                  "wall": 34.03499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 275,
+                  "wall": 36.95000000298023,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 276,
+                  "wall": 37.87000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 277,
+                  "wall": 36.8999999910593,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 278,
+                  "wall": 38.525000005960464,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 279,
+                  "wall": 34.270000010728836,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 280,
+                  "wall": 32.76500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 202,
+                  "position": 0,
+                  "wall": 2272.2750000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 202,
+                  "wall": 34.33000001311302,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 203,
+                  "wall": 36.18000000715256,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 204,
+                  "wall": 32.650000005960464,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 205,
+                  "wall": 33.46999999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 206,
+                  "wall": 37.92000000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 207,
+                  "wall": 35.76500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 208,
+                  "wall": 32.95499999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 209,
+                  "wall": 34.67499999701977,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 210,
+                  "wall": 32.09000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 211,
+                  "wall": 35.61500000953674,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 212,
+                  "wall": 36.78499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 213,
+                  "wall": 34.314999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 214,
+                  "wall": 33.644999995827675,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 215,
+                  "wall": 33.5,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 216,
+                  "wall": 34.025000005960464,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 217,
+                  "wall": 34.65999999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 218,
+                  "wall": 32.51500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 219,
+                  "wall": 32.38499999046326,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 220,
+                  "wall": 32.34499999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 221,
+                  "wall": 32.564999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 222,
+                  "wall": 31.87999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 223,
+                  "wall": 33.2749999910593,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 224,
+                  "wall": 34.34000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 225,
+                  "wall": 32.45000000298023,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 226,
+                  "wall": 35.23499999940395,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 227,
+                  "wall": 32.98499999940395,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 228,
+                  "wall": 34.2749999910593,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 229,
+                  "wall": 33.20499999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 230,
+                  "wall": 34.625,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 231,
+                  "wall": 34.349999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 232,
+                  "wall": 33.439999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 233,
+                  "wall": 34.96000000834465,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 234,
+                  "wall": 35.48499999940395,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 235,
+                  "wall": 33.144999995827675,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 236,
+                  "wall": 35.46999999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 237,
+                  "wall": 31.614999994635582,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 238,
+                  "wall": 36.06999999284744,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 239,
+                  "wall": 35.28499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 240,
+                  "wall": 35.689999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 241,
+                  "wall": 37.39000000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 242,
+                  "wall": 34.064999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 243,
+                  "wall": 33.860000014305115,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 244,
+                  "wall": 36.064999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 245,
+                  "wall": 60.81999999284744,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 246,
+                  "wall": 34.40500000119209,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 247,
+                  "wall": 32.439999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 248,
+                  "wall": 32.945000007748604,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 249,
+                  "wall": 33.21500000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 250,
+                  "wall": 42.40999999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 251,
+                  "wall": 38.73999999463558,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 252,
+                  "wall": 38.61500000953674,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 253,
+                  "wall": 34.05500000715256,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 254,
+                  "wall": 33.5249999910593,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 255,
+                  "wall": 34.855000004172325,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 256,
+                  "wall": 37.03499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 257,
+                  "wall": 32.520000010728836,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 258,
+                  "wall": 31.979999989271164,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 259,
+                  "wall": 31.5,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 260,
+                  "wall": 31.855000004172325,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 261,
+                  "wall": 32.10999999940395,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 262,
+                  "wall": 38.2749999910593,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 263,
+                  "wall": 32.974999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 264,
+                  "wall": 32.025000005960464,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 265,
+                  "wall": 32.91000001132488,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 266,
+                  "wall": 35.63000001013279,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 267,
+                  "wall": 32.71000000834465,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 268,
+                  "wall": 33.23999999463558,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 269,
+                  "wall": 32.66499999165535,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 270,
+                  "wall": 33.560000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 271,
+                  "wall": 49.20000000298023,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 272,
+                  "wall": 34.9750000089407,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 273,
+                  "wall": 35.55000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 274,
+                  "wall": 38.37000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 275,
+                  "wall": 33.67000000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 276,
+                  "wall": 39.03499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 277,
+                  "wall": 35.145000010728836,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 278,
+                  "wall": 31.799999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 279,
+                  "wall": 32.76500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 280,
+                  "wall": 34.09000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 281,
+                  "wall": 31.37000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 282,
+                  "wall": 30.655000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 283,
+                  "wall": 31.219999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 284,
+                  "wall": 31.430000007152557,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 285,
+                  "wall": 33.17000000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 286,
+                  "wall": 30.894999995827675,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 287,
+                  "wall": 31.765000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 151,
+                  "position": 0,
+                  "wall": 1387.140000000596,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 151,
+                  "wall": 33.73499999940395,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 152,
+                  "wall": 30.010000005364418,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 153,
+                  "wall": 34.46000000834465,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 154,
+                  "wall": 31.62999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 155,
+                  "wall": 28.385000005364418,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 156,
+                  "wall": 29.66500000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 157,
+                  "wall": 31.34000000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 158,
+                  "wall": 30.28499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 159,
+                  "wall": 30.015000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 160,
+                  "wall": 30.200000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 161,
+                  "wall": 30.61999998986721,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 162,
+                  "wall": 32.24000000953674,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 163,
+                  "wall": 32.12999999523163,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 164,
+                  "wall": 29.405000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 165,
+                  "wall": 34.73999999463558,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 166,
+                  "wall": 35.15500000119209,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 167,
+                  "wall": 31.54500000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 168,
+                  "wall": 30.90999999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 169,
+                  "wall": 28.66500000655651,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 170,
+                  "wall": 30.475000008940697,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 171,
+                  "wall": 29.480000004172325,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 172,
+                  "wall": 30.009999990463257,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 173,
+                  "wall": 33.21500000357628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 174,
+                  "wall": 34.564999997615814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 175,
+                  "wall": 30.32999999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 176,
+                  "wall": 31.859999999403954,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 177,
+                  "wall": 32.945000007748604,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 178,
+                  "wall": 34.92000000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 179,
+                  "wall": 31.87000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 180,
+                  "wall": 34.26500000059605,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 181,
+                  "wall": 33.554999992251396,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 182,
+                  "wall": 31.799999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 183,
+                  "wall": 36.58000001311302,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 184,
+                  "wall": 32.12000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 185,
+                  "wall": 33.57500000298023,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 186,
+                  "wall": 38.849999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 187,
+                  "wall": 31.280000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 188,
+                  "wall": 43.79999999701977,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 189,
+                  "wall": 33.15500000119209,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 190,
+                  "wall": 37.935000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 191,
+                  "wall": 31.099999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 192,
+                  "wall": 29.79500000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 193,
+                  "wall": 35.74500000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 194,
+                  "wall": 29.435000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 195,
+                  "wall": 38.90499998629093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 196,
+                  "wall": 28.825000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 197,
+                  "wall": 32.09499999880791,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 198,
+                  "wall": 27.739999994635582,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 199,
+                  "wall": 31.309999987483025,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 200,
+                  "wall": 28.859999999403954,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 201,
+                  "wall": 28.54500000178814,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 202,
+                  "wall": 29.655000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 203,
+                  "wall": 29.310000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 204,
+                  "wall": 29.575000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 205,
+                  "wall": 30.549999997019768,
+                  "gpu": null
+                }
+              ],
+              "cpu": {
+                "phases": {
+                  "textNormalizationAndTokenization": {
+                    "calls": 3,
+                    "totalMS": 5.0150000005960464,
+                    "maxMS": 2.655000001192093,
+                    "tokens": 110
+                  },
+                  "embeddingWasmBridge": {
+                    "calls": 9877,
+                    "totalMS": 17.800000175833702,
+                    "maxMS": 0.48499999940395355
+                  },
+                  "promptConstruction": {
+                    "calls": 3,
+                    "totalMS": 19.924999997019768,
+                    "maxMS": 12.765000000596046,
+                    "rows": 151
+                  },
+                  "outputProjectionWasmBridge": {
+                    "calls": 3774,
+                    "totalMS": 1165.3400000333786,
+                    "maxMS": 1.4399999976158142,
+                    "outputs": 1024
+                  },
+                  "acousticInferenceAndScoring": {
+                    "calls": 222,
+                    "totalMS": 5649.400000035763,
+                    "maxMS": 272.97499999403954,
+                    "frames": 1
+                  },
+                  "audioDecoder": {
+                    "calls": 3,
+                    "totalMS": 4379.035000026226,
+                    "maxMS": 1791.4950000047684,
+                    "samples": 215040
+                  }
+                },
+                "wasmStats": null,
+                "wasm": {
+                  "forwardCalls": 222,
+                  "forwardRows": 775,
+                  "matrixCalls": 18648,
+                  "packedDots": 27302490,
+                  "attentionDots": 14142804,
+                  "embeddingRows": 9877
+                }
+              },
+              "cpuScheduler84": null,
+              "acousticKernel83": null,
+              "acIndex": 222,
+              "sessionEvents75": [
+                {
+                  "type": "queued",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 8493.54999999702,
+                  "timeoutMs": 30000
+                },
+                {
+                  "type": "started",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 8493.594999998808,
+                  "activeCreations": 1
+                },
+                {
+                  "type": "ready",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 8530.530000001192
+                }
+              ],
+              "cpuRuntime": {
+                "requestedThreads": 2,
+                "threads": 2,
+                "threaded": true,
+                "sharedMemory": true,
+                "validatedMaxThreads": 2,
+                "unsafeOverride": false
+              }
+            },
+            "other": 361.00499971210957,
+            "gpuCompute": null,
+            "submitThroughMap": null
+          },
+          "summary": "Prompt embeddings  25.35\nPrompt backbone  6258.26\nFrame backbone  7490.46\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  4201.26\nOutput projections  1180.08\nToken sampling  53.86\nDecoder  4378.96\nOther and scheduling  361.00\nTotal  23949.22\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  4178.10\nTotal including initialization  28127.32\nSubmit through map (included)  n/a\nDecoder path · WASM, WASM, WASM\nFirst PCM from Generate  13646.97\nFirst output estimate  13697.11\nSpeech offset in PCM  60.00\nPlayback underruns  1",
+          "samples": 866880,
+          "wavHash": "e55e9b3194430e7005431b183e89e1fbad4e913b4404478709bae6c1a45a0f2a",
+          "run": 1
+        }
+      ],
+      "consoleErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ],
+  "errors": [],
+  "comparison": {
+    "rows": [
+      {
+        "case": "sentences-1",
+        "baselineMS": 6772.164999991655,
+        "v80MS": 6050.975000008941,
+        "speedup": 1.1191857510536152,
+        "sameOutput": true,
+        "accepted": true
+      },
+      {
+        "case": "sentences-2",
+        "baselineMS": 9990.329999998212,
+        "v80MS": 8458.85000000894,
+        "speedup": 1.1810506156259601,
+        "sameOutput": true,
+        "accepted": true
+      },
+      {
+        "case": "sentences-4",
+        "baselineMS": 16347.415000006557,
+        "v80MS": 14306.89999999106,
+        "speedup": 1.1426245378115996,
+        "sameOutput": true,
+        "accepted": true
+      },
+      {
+        "case": "sentences-8",
+        "baselineMS": 28605.329999998212,
+        "v80MS": 28516.70000000298,
+        "speedup": 1.0031080033803077,
+        "sameOutput": true,
+        "accepted": true
+      }
+    ],
+    "acceptedCount": 4,
+    "total": 4
+  }
+}
