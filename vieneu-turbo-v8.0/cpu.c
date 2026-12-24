@@ -57,8 +57,7 @@ api("prepare") void prepare(U cpu){
  if(cpu)for(U i=0;i<36;i++)expand(book3[i],meta[7*(i/3)+4+i%3][0],4096);
 }
 // Four independent SIMD accumulators in the original reduction order.
-static inline __attribute__((always_inline)) float packedDot(const float *src,const V *book,const float *lut,const B *scales,const B *ids,U dim,U bits){
-  cpuStats[3]++;
+static inline __attribute__((always_inline)) float packedDotRaw(const float *src,const V *book,const float *lut,const B *scales,const B *ids,U dim,U bits){
  V a=splat(0),b=a,c=a,d=a;
  for(U j=0;j<dim;j+=16,ids+=2*bits){
   V s=splat(lut[*scales++]);
@@ -77,22 +76,35 @@ static inline __attribute__((always_inline)) float packedDot(const float *src,co
  }
  return sum(add(add(a,b),add(c,d)));
 }
-static void mat(U id,U rows,float *src,float *dest){
-  cpuStats[2]++;
+static inline __attribute__((always_inline)) float packedDot(const float *src,const V *book,const float *lut,const B *scales,const B *ids,U dim,U bits){
+ cpuStats[3]++;
+ return packedDotRaw(src,book,lut,scales,ids,dim,bits);
+}
+#ifdef V85_SHARED
+static volatile int cancelFlag __attribute__((aligned(4)));
+#define V85_CANCELLED() __atomic_load_n(&cancelFlag,__ATOMIC_RELAXED)
+#else
+#define V85_CANCELLED() 0
+#endif
+// Compute output channels [cStart,cEnd) without changing their arithmetic order.
+static void matRange(U id,U rows,float *src,float *dest,U cStart,U cEnd){
  const U bits=id%7>=4?3:4;const U *p=meta[id];U dim=p[2],ch=p[3];
  const V *book=bits==4?book4:book3[(id/7)*3+id%7-4];
  const float *lut=(const float *)(model+p[1]);
  const B *scales=(const B *)(lut+256),*ids=scales+dim*ch/16;
  if(rows==1){
   if(bits==3){
-   for(U c=0;c<ch;c++)dest[c]=packedDot(src,book,lut,scales+c*dim/16,ids+c*dim*3/8,dim,3);
+   for(U c=cStart;c<cEnd;c++){if(((c-cStart)&31)==0&&V85_CANCELLED())return;dest[c]=packedDotRaw(src,book,lut,scales+c*dim/16,ids+c*dim*3/8,dim,3);}
   }else{
-   for(U c=0;c<ch;c++)dest[c]=packedDot(src,book,lut,scales+c*dim/16,ids+c*dim/2,dim,4);
+   for(U c=cStart;c<cEnd;c++){if(((c-cStart)&31)==0&&V85_CANCELLED())return;dest[c]=packedDotRaw(src,book,lut,scales+c*dim/16,ids+c*dim/2,dim,4);}
   }
   return;
  }
+ scales+=cStart*dim/16;
+ ids+=cStart*(bits==4?dim/2:dim*3/8);
  float w[3072];
- for(U c=0;c<ch;c++){
+ for(U c=cStart;c<cEnd;c++){
+  if(((c-cStart)&31)==0&&V85_CANCELLED())return;
   for(U j=0;j<dim;j+=16){
    V s=splat(lut[*scales++]);
    if(bits==4){
@@ -122,6 +134,71 @@ static void mat(U id,U rows,float *src,float *dest){
   }
   if(i<rows)dest[i*ch+c]=dot(src+i*dim,w,dim);
  }
+}
+#ifdef V85_SHARED
+// Shared-memory task queue. The coordinator computes one channel slice and
+// waits in Atomics.wait through an imported host function while helpers finish.
+extern int v85Wait(int *addr,int expected);
+extern int v85Notify(int *addr,int count);
+static volatile int taskSeq __attribute__((aligned(4)));
+static volatile int taskDone __attribute__((aligned(4)));
+static volatile int threadCount=1;
+static U taskId,taskRows,taskSrc,taskDst;
+api("setThreads") void setThreads(U n){__atomic_store_n(&threadCount,n?n:1,__ATOMIC_RELEASE);}
+api("threads") U threads(){return (U)__atomic_load_n(&threadCount,__ATOMIC_ACQUIRE);}
+api("cancelTasks") void cancelTasks(){
+ __atomic_store_n(&cancelFlag,1,__ATOMIC_RELEASE);
+ v85Notify((int*)&taskSeq,64);
+ v85Notify((int*)&taskDone,64);
+}
+api("clearCancel") void clearCancel(){__atomic_store_n(&cancelFlag,0,__ATOMIC_RELEASE);}
+static void computeTaskRange(U slot,U n){
+ const U ch=meta[taskId][3];
+ const U c0=(ch*slot)/n,c1=(ch*(slot+1))/n;
+ if(c0<c1)matRange(taskId,taskRows,(float*)taskSrc,(float*)taskDst,c0,c1);
+}
+api("workerLoop") void workerLoop(U slot,U n){
+ int seen=0;
+ for(;;){
+  int seq;
+  for(;;){
+   seq=__atomic_load_n(&taskSeq,__ATOMIC_ACQUIRE);
+   if(seq!=seen)break;
+   if(__atomic_load_n(&cancelFlag,__ATOMIC_ACQUIRE))return;
+   v85Wait((int*)&taskSeq,seen);
+  }
+  if(seq<0)return;
+  seen=seq;
+  if(__atomic_load_n(&cancelFlag,__ATOMIC_ACQUIRE))return;
+  computeTaskRange(slot,n);
+  __atomic_add_fetch(&taskDone,1,__ATOMIC_ACQ_REL);
+  v85Notify((int*)&taskDone,1);
+  if(__atomic_load_n(&cancelFlag,__ATOMIC_ACQUIRE))return;
+ }
+}
+#endif
+static void mat(U id,U rows,float *src,float *dest){
+  cpuStats[2]++;
+ const U *p=meta[id],ch=p[3];
+ if(rows==1)cpuStats[3]+=ch;
+#ifdef V85_SHARED
+ const U n=(U)__atomic_load_n(&threadCount,__ATOMIC_ACQUIRE);
+ if(n>1){
+  if(__atomic_load_n(&cancelFlag,__ATOMIC_ACQUIRE))return;
+  taskId=id;taskRows=rows;taskSrc=(U)src;taskDst=(U)dest;
+  __atomic_store_n(&taskDone,0,__ATOMIC_RELEASE);
+  __atomic_add_fetch(&taskSeq,1,__ATOMIC_ACQ_REL);
+  v85Notify((int*)&taskSeq,(int)n);
+  computeTaskRange(0,n);
+  for(;;){
+   int done=__atomic_load_n(&taskDone,__ATOMIC_ACQUIRE);
+   if(done>=(int)(n-1)||__atomic_load_n(&cancelFlag,__ATOMIC_ACQUIRE))break;
+   v85Wait((int*)&taskDone,done);
+  }
+  return;
+ }
+#endif
+ matRange(id,rows,src,dest,0,ch);
 }
 static void norm(float *a,float *b,float *w,U dim){
   float scale=1/__builtin_sqrtf(dot(a,a,dim)/dim+1e-6f);
