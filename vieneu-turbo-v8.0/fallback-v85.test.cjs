@@ -134,8 +134,8 @@ async function runScenario(browser, url, scenario) {
       const held = await page.evaluate(() => ({ atStop: globalThis.__v90StopStarts, after: globalThis.__v90Starts, status: document.querySelector('#status').textContent, report: Boolean(globalThis.__v80LastReport) }));
       if (held.atStop !== 0 || held.after !== 0 || held.report || held.status !== 'Generation stopped.') throw Error(`Stop while holding failed: ${JSON.stringify(held)}`);
     }
-    if (scenario.firstDevice) {
-      await page.selectOption('#device', scenario.firstDevice);
+    for (const device of scenario.firstDevices ?? []) {
+      await page.selectOption('#device', device);
       await page.selectOption('#audioMode', 'cpu');
       await page.fill('#line', CAPTION);
       await page.click('#go');
@@ -212,7 +212,9 @@ async function runScenario(browser, url, scenario) {
     { name: 'default-desktop', flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 2 } },
     { name: 'default-stale-cache', flags: { cores: 16, staleCache: true }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 2 } },
     // ONNX keeps the thread count it was opened with for the life of the page.
-    { name: 'default-after-other-device', firstDevice: 'classic', flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 1 } },
+    { name: 'default-after-other-device', firstDevices: ['classic'], flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 1 } },
+    { name: 'default-after-gpu', firstDevices: ['v2'], flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 1 } },
+    { name: 'default-cpu-gpu-cpu', firstDevices: ['cpu', 'v2'], flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 2 } },
     { name: 'default-startup-failure', flags: { cores: 16, testFail: true }, expected: { mode: 'serial-fallback', active: false, minFailures: 1 } },
     { name: 'default-few-cores', flags: { cores: 4 }, expected: { mode: 'serial', active: false, configured: 1, observed: 0, failures: 0, onnx: 1 } },
     { name: 'default-non-isolated', isolated: false, flags: { cores: 16 }, expected: { mode: 'serial', active: false, configured: 1, observed: 0, failures: 0, onnx: 1 } },

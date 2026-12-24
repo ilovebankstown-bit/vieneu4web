@@ -359,6 +359,9 @@ async function createCpuPool85(module,memory,requested,threads,dataEnd,H){
    const useSharedBackbone=device==='cpu'&&requestedBackbone>1&&globalThis.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined'&&typeof Worker!=='undefined'&&typeof THREAD_BINARY==='string'&&typeof THREAD_MEMORY_INITIAL==='number';
   const backboneThreads=useSharedBackbone?requestedBackbone:1;
   let sharedBackboneModule=null,sharedBackboneMemory=null;
+  // The pool needs an instance created here on shared memory. One left over from
+  // GPU mode or an earlier CPU setup would silently keep the backbone serial.
+  if(useSharedBackbone)api=null;
   const embeddings=(async()=>{
    if(api)return;
    log('Loading shared voice embeddings');
