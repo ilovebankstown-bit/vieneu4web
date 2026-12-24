@@ -27,7 +27,7 @@ const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application
 const OUT_FILE = process.env.V85_FALLBACK_OUT ? path.resolve(process.env.V85_FALLBACK_OUT) : path.join(ROOT, 'V8.5-Fallback-Test.json');
 const CAPTION = 'Xin chào, hôm nay trời đẹp quá.';
 const LONG_CAPTION = 'Xin chào, hôm nay trời đẹp quá. Tôi đang kiểm tra tốc độ tạo giọng nói tiếng Việt trực tiếp trên máy tính bằng WebAssembly và muốn đo từng giai đoạn xử lý.';
-const OVERLAY_FILES = new Set(['engine.js', 'studio.js', 'assets70.js', 'index.html', 'simd.js', 'playback72.js', 'adaptive-cpu84.js', 'acoustic-kernel83.js', 'adaptive-settings89.js', 'sentence-lanes88.js']);
+const OVERLAY_FILES = new Set(['engine.js', 'studio.js', 'assets70.js', 'index.html', 'simd.js', 'playback72.js', 'adaptive-cpu84.js', 'acoustic-kernel83.js', 'adaptive-settings89.js', 'auto-mode90.js', 'sentence-lanes88.js']);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm' };
 
 function findSource(rel) {
@@ -213,7 +213,7 @@ async function runScenario(browser, url, scenario) {
     { name: 'default-stale-cache', flags: { cores: 16, staleCache: true }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 2 } },
     // ONNX keeps the thread count it was opened with for the life of the page.
     { name: 'default-after-other-device', firstDevices: ['classic'], flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 1 } },
-    { name: 'default-after-gpu', firstDevices: ['v2'], flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 1 } },
+    { name: 'default-after-gpu', firstDevices: ['v2'], flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 2 } },
     { name: 'default-cpu-gpu-cpu', firstDevices: ['cpu', 'v2'], flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 2 } },
     { name: 'default-startup-failure', flags: { cores: 16, testFail: true }, expected: { mode: 'serial-fallback', active: false, minFailures: 1 } },
     { name: 'default-few-cores', flags: { cores: 4 }, expected: { mode: 'serial', active: false, configured: 1, observed: 0, failures: 0, onnx: 1 } },

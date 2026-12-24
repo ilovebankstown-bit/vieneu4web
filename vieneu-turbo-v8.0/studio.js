@@ -321,13 +321,58 @@ $('repeat3').onclick=async()=>{
   for(const name of Object.keys(voices))voices[name]=packagedVoices73[name];
   if(backbone instanceof TurboGPU)backbone.prefix64=null;
  };
+  // Automatic speed mode. Settings changed since it last applied, by hand or by a
+  // tuning button, belong to the user: the mode becomes Custom and leaves them be.
+  const Auto90=V90AutoMode;
+  let found90={mode:'cpu',reason:'Not checked yet'},applied90=null,sessionFailure90=null;
+  const completed90={gpu:0,cpu:0,mixed:0};
+  const storage90=()=>{try{return localStorage}catch{return null}};
+  const snapshot90=()=>JSON.stringify(Object.keys(Auto90.SETTINGS.gpu).map(id=>$(id).value));
+  function apply90(mode,reason){
+   for(const [id,value] of Object.entries(Auto90.SETTINGS[mode]))$(id).value=value;
+   applied90=snapshot90();
+   $('modeInfo90').textContent='Using '+{gpu:'GPU',cpu:'CPU',mixed:'GPU + CPU'}[mode]+(reason?' · '+reason:'');
+   return mode;
+  }
+  function custom90(){$('mode90').value='custom';$('modeInfo90').textContent='';applied90=null;}
+  function chooseAuto90(){
+   const choice=sessionFailure90?{mode:'cpu',reason:'The graphics card failed · '+sessionFailure90}:Auto90.choose(found90,Auto90.read(storage90(),found90.key));
+   return apply90(choice.mode,choice.reason);
+  }
+  async function detect90(){
+   found90=await Auto90.probe({power:$('power').value});
+   if($('mode90').value==='auto')chooseAuto90();
+  }
+  $('mode90').onchange=()=>{
+   const mode=$('mode90').value;
+   if(mode==='auto'){sessionFailure90=null;chooseAuto90();}
+   else if(mode==='custom')custom90();
+   else apply90(mode);
+  };
+  $('power').addEventListener('change',()=>{sessionFailure90=null;detect90();});
+  for(const id of Object.keys(Auto90.SETTINGS.gpu))$(id).addEventListener('change',()=>{
+   // A CPU backbone chosen by hand means CPU, not CPU mixed with GPU stages.
+   if(id==='device'&&applied90&&!['v2','gpu','original'].includes($('device').value))
+    for(const [key,value] of Object.entries(Auto90.SETTINGS.cpu))if(key!=='device')$(key).value=value;
+   custom90();
+  });
+  // A lost device can leave its cleanup unresolved, so CPU does not wait for it.
+  async function leaveGPU90(){
+   for(const engine of engines.splice(0))try{engine.dispose()}catch{}
+   try{backbone?.close?.()}catch{}
+   backbone=null;modelKey=null;
+   await Promise.race([Promise.resolve().then(releaseGPUDecoder75).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1000))]);
+  }
  $('go').onclick=async(event)=>{
+ if(applied90&&snapshot90()!==applied90)custom90();
+ const auto90=$('mode90').value==='auto'&&(event?.isTrusted||event?.retry90)?chooseAuto90():null;
+ let retry90=null,canRetry90=false;
  if(!repeating){warmTest=null;series=[];$('runStats').textContent=''}
  const bits=4,name=$('voice').value,device=$('device').value,seed=+$('seed').value,temp=+$('temp').value;
   if(!$('seed').reportValidity()||!$('temp').reportValidity()||!temp)return;
   const requestedAt=performance.now();
   $('stopPlayback70').onclick();
-  const live=$('live70').checked&&(event?.isTrusted||event?.live70);
+  const live=$('live70').checked&&(event?.isTrusted||event?.live70),changes90=visibilityChanges;
     // WASM can choose different rounding kernels for long and chunked inputs.
    const mode=live&&navigator.gpu&&audioMode().value==='gpu'&&+$('batch59').value>0&&device==='v2'&&$('acMode').value==='gpu'&&$('gpuSchedule').value==='joint'&&$('acKernel').value==='tile8-merge-int'?$('incremental72').value:'0';
    const hybrid=mode==='hybrid',step=hybrid?0:+mode,incremental=hybrid||step>0;
@@ -343,6 +388,7 @@ $('repeat3').onclick=async()=>{
    stopped=false;window.v2Stopped=false;$('controls').disabled=$('go').disabled=true;$('stop').hidden=false;
  try{
    const parts=read();if(!parts.length)throw Error('Enter a sentence.');
+     canRetry90=true;
      const initStart=performance.now();
      setAssetWorkers73(+$('workers73').value);
     const gpuAudio=audioMode().value==='gpu';
@@ -482,7 +528,13 @@ $('repeat3').onclick=async()=>{
        playbackBuffer:incremental?{buffered:playback.buffered,highWater:playback.highWater,minBuffer:playback.minBuffer,underrunEvents:playback.underrunEvents??[],error:playback.error??null}:null});
   const fallback=profile.sentenceFallback||profile.sentenceWorkerFallback||profile.batchFallback||profile.jointFallback||profile.decoderFallback||profile.acFallback||null;
    series.push({settings,batch:profile.batch||0,batches:profile.batches,batchSegments:profile.batchSegments,decoderSetup:profile.decoderSetup,selectionSource:backbone.selectionSource,backboneKernel:backbone.choice?.label,generationId,total,requestedGPU:gpuTest,verifiedGPU:!fallback&&ended&&profile.frames>0&&profile.jointFrames===profile.frames&&profile.acKernel==='tile8-merge-int'&&profile.decoderRuns.every(r=>r.provider==='WebGPU + WASM'&&r.adapter&&!r.adapter.fallback)&&!backbone.info?.software,fallback,frames:profile.frames,mode:profile.jointFrames?'joint':profile.acousticGPUFrames?'gpu':'cpu',kernel:profile.acKernel,decoder:profile.decoderRuns.map(x=>x.provider).join(', '),decoderMS:profile.decoder,timing});
-          const report={timing,series,generationId,version:'Turbo GPU V8.0 CPU/WASM',date:new Date().toISOString(),device,preference:$('power').value,adapter:backbone.info,browser:navigator.userAgent,tuning:backbone.stats,units:'ms',total,audioSeconds:length,realTime:length/seconds,ended,voice:name,seed,temp,segments:parts.length,settings,profile,acousticCodes:profile.acousticCodes??null,stopFlags:profile.stopFlags??null,other:total-partsMS,gpuCompute:gpu,submitThroughMap:span};
+          if(auto90){
+           const failure=event.retry90??(auto90==='cpu'?null:fallback);
+           if(failure){sessionFailure90=String(failure).slice(0,120);Auto90.recordFailure(storage90(),found90,failure);}
+           // First runs include compilation; hidden pages are throttled.
+           else if(completed90[auto90]++&&ended&&length>1.5&&!document.hidden&&changes90===visibilityChanges)Auto90.recordSpeed(storage90(),found90,auto90,length/seconds);
+          }
+          const report={autoMode90:auto90?{mode:auto90,reason:$('modeInfo90').textContent,recoveredFrom:event.retry90??null}:null,timing,series,generationId,version:'Turbo GPU V8.0 CPU/WASM',date:new Date().toISOString(),device,preference:$('power').value,adapter:backbone.info,browser:navigator.userAgent,tuning:backbone.stats,units:'ms',total,audioSeconds:length,realTime:length/seconds,ended,voice:name,seed,temp,segments:parts.length,settings,profile,acousticCodes:profile.acousticCodes??null,stopFlags:profile.stopFlags??null,other:total-partsMS,gpuCompute:gpu,submitThroughMap:span};
           globalThis.__v80LastReport=report;
  $('summary').textContent=Object.entries({'Prompt embeddings':profile.embeddings,'Prompt backbone':profile.prompt,'Frame backbone':profile.generation,'Joint backbone + acoustic':profile.jointGPU,'GPU acoustic incl. scoring':profile.acousticGPU,'CPU acoustic inference':profile.acoustic,'Output projections':profile.projections,'Token sampling':profile.sampling,'Decoder':profile.decoder,'Other and scheduling':total-partsMS,'Total':total,'Backbone GPU compute':gpu,'Joint GPU compute':timing.jointComputeMS,'Acoustic open':timing.acousticOpenMS,'Decoder open':timing.decoderOpenMS,'Model initialization (outside total)':modelInitMS,'Total including initialization':timing.includingInitMS,'Submit through map (included)':profile.jointFrames?timing.mapMS:span}).map(([k,v])=>k+'  '+ms(v)).join('\n');
  $('tune57').disabled=$('compareJointKernels').disabled=$('compareSchedule').disabled=!(backbone instanceof TurboGPU)||!jointBench.length;$('prof60').disabled=$('compareAc').disabled=$('compareAudio').disabled=false;$('saveProfile').disabled=false;
@@ -495,8 +547,20 @@ $('repeat3').onclick=async()=>{
   a.onplay=()=>{$('stopPlayback70').onclick();document.querySelectorAll('audio').forEach(x=>{if(x!==a)x.pause()});};
   playback.finish(()=>$('stopPlayback70').onclick());
   log((ended?'Ready · timing excludes model loading.':'Frame limit reached. Try a shorter sentence.')+(profile.sentenceFallback?' Serial fallback: '+profile.sentenceFallback:''))
-      }catch(e){$('stopPlayback70').onclick();log(stopped?'Generation stopped.':(device==='v2'||device==='gpu'||device==='original'?'Try CPU mode. ':'')+e.message)}
-  finally{hold90?.close();if(typeof __v88CloseProductionWorker==='function')__v88CloseProductionWorker();await firstStream?.cancel();await Promise.allSettled([streamPreparation,decoderPreparation]);acousticPayload71=null;profile=null;window.forceTest=false;if(!repeating){$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}if(activeGeneration70===runState)activeGeneration70=window.__v88ActiveGeneration70=null;if(runState.cancelled)log('Generation stopped.');window.__v88LastStopState70={cancelled:runState.cancelled,status:$('status').textContent}}
+      }catch(e){$('stopPlayback70').onclick();if(auto90&&auto90!=='cpu'&&canRetry90&&!stopped&&!runState.cancelled)retry90=e.message||'GPU error';log(stopped?'Generation stopped.':(device==='v2'||device==='gpu'||device==='original'?'Try CPU mode. ':'')+e.message)}
+  finally{if(auto90)applied90=snapshot90();/* engine fallbacks are not user choices */hold90?.close();if(typeof __v88CloseProductionWorker==='function')__v88CloseProductionWorker();await firstStream?.cancel();await Promise.allSettled([streamPreparation,decoderPreparation]);acousticPayload71=null;profile=null;window.forceTest=false;if(!repeating){$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}if(activeGeneration70===runState)activeGeneration70=window.__v88ActiveGeneration70=null;if(runState.cancelled)log('Generation stopped.');if(!retry90)window.__v88LastStopState70={cancelled:runState.cancelled,status:$('status').textContent}}
+ // Nothing is awaited between unlocking the controls above and locking them in
+ // the retry, except cleanup, during which they stay locked. The failure is only
+ // remembered if CPU then succeeds: a bad download or text is not the card's fault.
+ if(retry90){
+  $('controls').disabled=$('go').disabled=true;$('stop').hidden=false;log('The graphics card failed. Switching to CPU…');
+  await leaveGPU90();
+  $('stop').hidden=true;$('controls').disabled=$('go').disabled=false;
+  if(stopped){log('Generation stopped.');window.__v88LastStopState70={cancelled:true,status:$('status').textContent};return;}
+  sessionFailure90=retry90.slice(0,120);
+  await $('go').onclick({retry90,live70:live});
+  if(!series.length)sessionFailure90=null;
+ }
 };
 // Compare identical, fixed inputs and cache positions. This does not synthesize speech.
  $('device').value=navigator.gpu?'v2':'cpu';
@@ -644,7 +708,9 @@ $('compareAudio').onclick=async()=>{
 startSea().then(()=>{
  try{$('dict').value=localStorage.turboDict||''}catch{}
  $('dict').oninput=()=>{try{localStorage.turboDict=$('dict').value}catch{}read()};
- $('line').oninput=read;read();$('controls').disabled=$('go').disabled=false;log('Ready · models load on first use.')
+ $('line').oninput=read;read();return detect90()
+}).then(()=>{
+ $('controls').disabled=$('go').disabled=false;log('Ready · models load on first use.')
 }).catch(e=>log(e.message))
 const engines=[];let acBench=[],jointBench=[],acousticTest=null,scheduleTest=null,jointKernelTest=null,acDevice,generationId=0,lastCompletedGeneration=0;
 const shareGPU=()=>backbone instanceof TurboGPU&&$('gpuSchedule').value!=='separate';

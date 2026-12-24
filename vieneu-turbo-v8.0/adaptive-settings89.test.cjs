@@ -56,9 +56,10 @@ assert.equal(vm.runInNewContext('(()=>{try{return globalThis.localStorage||null}
 // Desktop default: 4+2 only where it was measured to help and is supported.
 const pick=over=>{const d=S.defaultSettings({...base,device:'cpu',...over});return d.backboneThreads+'+'+d.onnxThreads;};
 assert.equal(pick({}),'4+2');
+assert.equal(pick({device:'v2'}),'1+2');
 for(const over of [{hardwareConcurrency:4},{crossOriginIsolated:false},{sharedMemory:false},{wasmSimd:false},{deviceMemory:2},{mobile:true},
   {userAgent:'Mozilla/5.0 (Linux; Android 15) Chrome/140 Mobile'},{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)'},
-  {userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari',maxTouchPoints:5},{device:'v2'},{device:'classic'}])
+  {userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari',maxTouchPoints:5},{device:'v2',hardwareConcurrency:4},{device:'gpu'},{device:'classic'}])
   assert.equal(pick(over),'1+1',JSON.stringify(over));
 const report={format:'v89-adaptive-settings-test-v1',tests:10,passed:10};
 fs.writeFileSync(require('node:path').join(__dirname,'V8.9-Settings-Test.json'),JSON.stringify(report,null,2));

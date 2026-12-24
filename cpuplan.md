@@ -1079,6 +1079,27 @@ CPU reused the unshared WASM instance and stayed at one backbone thread. `init()
 now reloads it, giving 4+1 after a switch and 4+2 on a fresh page. Fallback tests
 now cover 18 scenarios.
 
+**Automatic speed mode (2026-12-25).** The page used to default to a GPU backbone
+with a CPU acoustic model and decoder. `auto-mode90.js` now picks full GPU on
+desktops with a hardware adapter and CPU otherwise. Phones keep the old mix, as
+full GPU is untested there. Rules:
+
+- A GPU run that fails is repeated on CPU at once. If CPU succeeds, CPU is used
+  for a day. A partial GPU fallback finishes, then CPU is used for a day.
+- CPU is tried after two warm GPU runs slower than real time; the faster wins.
+  Speeds are kept for seven days.
+- Changing any engine setting by hand switches the mode to Custom.
+- GPU mode opens ONNX with two threads where supported, so switching to CPU now
+  gives 4+2 rather than 4+1.
+
+Old default against full GPU, warm medians (`V9.1-Default-vs-Full-GPU.json`):
+1.85 / 0.49 s short, 4.31 / 0.96 s medium, 9.73 / 2.06 s long. The page's
+automatic mode afterwards took 0.47 / 0.94 / 2.01 s
+(`V9.2-Automatic-vs-Old-Default.json`), with audio identical to full GPU. GPU and
+CPU audio differ slightly from each other, so the default reading changed; the
+owner approved this. `auto-mode90-browser.test.cjs` covers 12 cases, including no
+WebGPU and a graphics card lost partway through. Measured on one NVIDIA PC only.
+
 ### Acceptance criteria for each optimization
 
 - [ ] Use identical inputs, voice, seed and temperature. Run short/medium/long
