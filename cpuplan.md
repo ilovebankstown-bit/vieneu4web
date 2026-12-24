@@ -695,9 +695,7 @@ three-segment output. Candidate median was 27,261.16 ms vs. 26,938.82 ms
 baseline (0.988x), so it does not pass a speed gate. This validates the safe
 production fallback only, not CPU worker dispatch.
 
-CDP worker-memory instrumentation feasibility: the benchmark imports
-`playwright-core` from the external `F:/Projects/RopeKnotSimulator` checkout;
-the package is not resolvable from this repository root. Worker targets can be
+CDP worker-memory instrumentation feasibility: Worker targets can be
 discovered with CDP, but `Runtime.getHeapUsage` is unsupported by this Chrome
 build, and the worker realm exposes no `performance.memory`. Do not infer
 worker/ORT heap from page metrics. Complete resource qualification remains

@@ -1,4 +1,4 @@
-const {chromium}=require('F:/Projects/RopeKnotSimulator/node_modules/playwright-core');
+const {chromium}=require('playwright-core');
 const {pathToFileURL}=require('node:url');
 const fs=require('node:fs');
 const path=require('node:path');

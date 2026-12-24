@@ -17,7 +17,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { chromium } = require('F:/Projects/RopeKnotSimulator/node_modules/playwright-core');
+const { chromium } = require('playwright-core');
 
 const ROOT = __dirname;
 const BASE_DIR = process.env.BASE_DIR || path.resolve(ROOT, '..', 'vieneu-turbo-v7.5');
