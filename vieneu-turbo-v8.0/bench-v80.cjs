@@ -71,7 +71,7 @@ const MIME = {
 const OVERLAY_FILES = new Set([
   'engine.js', 'studio.js', 'assets70.js', 'index.html', 'simd.js', 'playback72.js',
   'adaptive-cpu84.js', 'acoustic-kernel83.js',
-  'adaptive-settings89.js',
+  'adaptive-settings89.js', 'auto-mode90.js',
   'sentence-lanes88.js', 'sentence-worker88.js', 'sentence-state-worker88.mjs', 'engine.js',
 ]);
 const REQUIRED_SCRIPTS_V85 = ['adaptive-cpu84.js', 'acoustic-kernel83.js', 'adaptive-settings89.js', 'sentence-lanes88.js', 'sentence-worker88.js', 'sentence-state-worker88.mjs'];

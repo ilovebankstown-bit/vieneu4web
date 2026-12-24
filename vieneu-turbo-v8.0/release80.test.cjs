@@ -57,13 +57,17 @@ async function run(mode) {
         const cpu = report.profile.cpuRuntime;
         return { device: report.device, wavHash: [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, '0')).join(''),
           synthesisMS: Math.round(report.total), realTime: report.realTime, threads: cpu ? `${cpu.backbone.configuredThreads}+${cpu.threads}` : null,
-          verifiedGPU: report.series.at(-1).verifiedGPU, ended: report.ended };
+          verifiedGPU: report.series.at(-1).verifiedGPU, auto: report.autoMode90, ended: report.ended };
       });
     };
     const result = { mode };
     // Exactly what a visitor gets: type and press Generate.
     result.untouched = await generate({});
     if (result.untouched.error || !result.untouched.ended) problems.push('default settings failed: ' + JSON.stringify(result.untouched));
+    // Automatic mode picks GPU on a computer with a graphics card, else CPU.
+    const picked = result.untouched.auto?.mode;
+    if (picked === 'gpu' ? !result.untouched.verifiedGPU || result.untouched.wavHash !== expected('GPU') : picked !== 'cpu' || result.untouched.wavHash !== expected('CPU'))
+      problems.push('automatic mode: ' + JSON.stringify(result.untouched));
     if (mode === 'gpu') {
       result.full = await generate({ '#device': 'v2', '#audioMode': 'gpu', '#acMode': 'gpu', '#acKernel': 'tile8-merge-int', '#gpuSchedule': 'joint', '#batch59': '2' });
       if (result.full.wavHash !== expected('GPU')) problems.push('GPU audio differs from V7.5');
@@ -75,8 +79,7 @@ async function run(mode) {
         if (run.wavHash !== expected('CPU')) problems.push(`${name}: audio differs from V7.5`);
         if (run.threads !== threads) problems.push(`${name}: threads ${run.threads}, expected ${threads}`);
       };
-      // ONNX keeps the thread count of the first generation until a reload.
-      await cpu('switchedToCPU', !capable ? '1+1' : result.untouched.device === 'cpu' ? '4+2' : '4+1');
+      await cpu('switchedToCPU', capable ? '4+2' : '1+1');
       await page.reload({ waitUntil: 'load' });
       await page.waitForFunction(() => !document.querySelector('#go').disabled, null, { timeout: 30000 });
       await cpu('cpuFirst', capable ? '4+2' : '1+1');

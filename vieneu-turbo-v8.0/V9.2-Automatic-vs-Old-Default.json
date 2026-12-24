@@ -1,0 +1,1032 @@
+{
+ "timestamp": "2026-12-24T18:39:16.027Z",
+ "texts": {
+  "short": "Xin chào, hôm nay trời đẹp quá.",
+  "medium": "Xin chào, hôm nay trời đẹp quá. Tôi đang kiểm tra tốc độ tạo giọng nói tiếng Việt.",
+  "long": "Xin chào, hôm nay trời đẹp quá. Tôi đang kiểm tra tốc độ tạo giọng nói tiếng Việt trực tiếp trên máy tính bằng WebAssembly và muốn đo từng giai đoạn xử lý."
+ },
+ "order": [
+  "auto",
+  "default",
+  "auto"
+ ],
+ "summary": [
+  {
+   "phase": "first",
+   "size": "short",
+   "auto": {
+    "n": 2,
+    "synthesisMS": 1238,
+    "withSetupMS": 4109,
+    "firstSoundMS": 4200,
+    "audioSeconds": 1.92,
+    "rangeMS": [
+     3980,
+     4238
+    ],
+    "outputs": 1,
+    "paused": 0
+   },
+   "default": {
+    "n": 1,
+    "synthesisMS": 1338,
+    "withSetupMS": 4483,
+    "firstSoundMS": 4574,
+    "audioSeconds": 1.92,
+    "rangeMS": [
+     4483,
+     4483
+    ],
+    "outputs": 1,
+    "paused": 0
+   }
+  },
+  {
+   "phase": "returning",
+   "size": "short",
+   "auto": {
+    "n": 2,
+    "synthesisMS": 2315,
+    "withSetupMS": 2478,
+    "firstSoundMS": 2570,
+    "audioSeconds": 1.92,
+    "rangeMS": [
+     2429,
+     2528
+    ],
+    "outputs": 1,
+    "paused": 0
+   },
+   "default": {
+    "n": 1,
+    "synthesisMS": 2981,
+    "withSetupMS": 3145,
+    "firstSoundMS": 3235,
+    "audioSeconds": 1.92,
+    "rangeMS": [
+     3145,
+     3145
+    ],
+    "outputs": 1,
+    "paused": 0
+   }
+  },
+  {
+   "phase": "warm",
+   "size": "short",
+   "auto": {
+    "n": 4,
+    "synthesisMS": 466,
+    "withSetupMS": 466,
+    "firstSoundMS": 516,
+    "audioSeconds": 1.92,
+    "rangeMS": [
+     457,
+     478
+    ],
+    "outputs": 1,
+    "paused": 0
+   },
+   "default": {
+    "n": 2,
+    "synthesisMS": 1021,
+    "withSetupMS": 1021,
+    "firstSoundMS": 1072,
+    "audioSeconds": 1.92,
+    "rangeMS": [
+     1011,
+     1031
+    ],
+    "outputs": 1,
+    "paused": 0
+   }
+  },
+  {
+   "phase": "warm",
+   "size": "medium",
+   "auto": {
+    "n": 4,
+    "synthesisMS": 944,
+    "withSetupMS": 944,
+    "firstSoundMS": 998,
+    "audioSeconds": 3.92,
+    "rangeMS": [
+     935,
+     962
+    ],
+    "outputs": 1,
+    "paused": 0
+   },
+   "default": {
+    "n": 2,
+    "synthesisMS": 2332,
+    "withSetupMS": 2333,
+    "firstSoundMS": 2388,
+    "audioSeconds": 4.16,
+    "rangeMS": [
+     2332,
+     2333
+    ],
+    "outputs": 1,
+    "paused": 0
+   }
+  },
+  {
+   "phase": "warm",
+   "size": "long",
+   "auto": {
+    "n": 4,
+    "synthesisMS": 2005,
+    "withSetupMS": 2005,
+    "firstSoundMS": 530,
+    "audioSeconds": 8.63,
+    "rangeMS": [
+     1980,
+     2056
+    ],
+    "outputs": 1,
+    "paused": 0
+   },
+   "default": {
+    "n": 2,
+    "synthesisMS": 5309,
+    "withSetupMS": 5309,
+    "firstSoundMS": 3547,
+    "audioSeconds": 8.87,
+    "rangeMS": [
+     5139,
+     5478
+    ],
+    "outputs": 1,
+    "paused": 0
+   }
+  }
+ ],
+ "errors": [],
+ "runs": [
+  {
+   "session": 0,
+   "arm": "auto",
+   "size": "short",
+   "phase": "first",
+   "wavHash": "266c195af59631db4aadf06bdbe93e5b570e26837dc678bf979bcca2b068efc2",
+   "synthesisMS": 1151.530000001192,
+   "withSetupMS": 3979.6749999821186,
+   "firstSoundMS": 4070.455999998808,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 598.1700000166893,
+    "decoder": 545.6299999952316
+   }
+  },
+  {
+   "session": 0,
+   "arm": "auto",
+   "size": "short",
+   "phase": "warm",
+   "wavHash": "266c195af59631db4aadf06bdbe93e5b570e26837dc678bf979bcca2b068efc2",
+   "synthesisMS": 465.6650000214577,
+   "withSetupMS": 465.8700000345707,
+   "firstSoundMS": 517.9803333524069,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 396.6599999964237,
+    "decoder": 65.71000000834465
+   }
+  },
+  {
+   "session": 0,
+   "arm": "auto",
+   "size": "medium",
+   "phase": "warm",
+   "wavHash": "dd70c7ea5fffaaba6532e584cdd72afb949b31ec1c99c6de08a47d18f22eaba0",
+   "synthesisMS": 949.6450000107288,
+   "withSetupMS": 949.8250000178814,
+   "firstSoundMS": 1004.2419999821186,
+   "audioSeconds": 3.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 818.5749999880791,
+    "decoder": 128.625
+   }
+  },
+  {
+   "session": 0,
+   "arm": "auto",
+   "size": "long",
+   "phase": "warm",
+   "wavHash": "3df2ff1db248aca888a286ac47b2161d61e7911292b37dc92b9b9597b769bfbb",
+   "synthesisMS": 2055.860000014305,
+   "withSetupMS": 2056.1599999964237,
+   "firstSoundMS": 530.7765555401902,
+   "audioSeconds": 8.63,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 1706.9099999964237,
+    "decoder": 342.10000002384186
+   }
+  },
+  {
+   "session": 0,
+   "arm": "auto",
+   "size": "short",
+   "phase": "warm",
+   "wavHash": "266c195af59631db4aadf06bdbe93e5b570e26837dc678bf979bcca2b068efc2",
+   "synthesisMS": 466.4350000023842,
+   "withSetupMS": 466.5750000178814,
+   "firstSoundMS": 514.4633333309484,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 401.3900000154972,
+    "decoder": 63.189999997615814
+   }
+  },
+  {
+   "session": 0,
+   "arm": "auto",
+   "size": "medium",
+   "phase": "warm",
+   "wavHash": "dd70c7ea5fffaaba6532e584cdd72afb949b31ec1c99c6de08a47d18f22eaba0",
+   "synthesisMS": 938.7849999964237,
+   "withSetupMS": 938.9299999773502,
+   "firstSoundMS": 991.8923333428702,
+   "audioSeconds": 3.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 813.0300000011921,
+    "decoder": 123.23499998450279
+   }
+  },
+  {
+   "session": 0,
+   "arm": "auto",
+   "size": "long",
+   "phase": "warm",
+   "wavHash": "3df2ff1db248aca888a286ac47b2161d61e7911292b37dc92b9b9597b769bfbb",
+   "synthesisMS": 1979.449999988079,
+   "withSetupMS": 1979.619999974966,
+   "firstSoundMS": 511.6633333237969,
+   "audioSeconds": 8.63,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 1666.45999994874,
+    "decoder": 307.7399999797344
+   }
+  },
+  {
+   "session": 0,
+   "arm": "auto",
+   "size": "short",
+   "phase": "returning",
+   "wavHash": "266c195af59631db4aadf06bdbe93e5b570e26837dc678bf979bcca2b068efc2",
+   "synthesisMS": 2264.3199999928474,
+   "withSetupMS": 2429.1799999773502,
+   "firstSoundMS": 2519.8246666809723,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 2077.9749999940395,
+    "decoder": 175.00499999523163
+   }
+  },
+  {
+   "session": 1,
+   "arm": "default",
+   "size": "short",
+   "phase": "first",
+   "wavHash": "010be4ec2630a554154b6ea9b0fc62cc4e61afc6cd7bfcadfdf003d1df46e415",
+   "synthesisMS": 1338.080000013113,
+   "withSetupMS": 4482.830000013113,
+   "firstSoundMS": 4574.320999972583,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "cpu",
+    "audio": "cpu",
+    "schedule": "separate"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 134.00999999046326,
+    "generation": 164.19499999284744,
+    "acoustic": 467.30500000715256,
+    "projections": 117.60500034689903,
+    "jointGPU": 0,
+    "decoder": 278.44500002264977
+   }
+  },
+  {
+   "session": 1,
+   "arm": "default",
+   "size": "short",
+   "phase": "warm",
+   "wavHash": "010be4ec2630a554154b6ea9b0fc62cc4e61afc6cd7bfcadfdf003d1df46e415",
+   "synthesisMS": 1030.7150000035763,
+   "withSetupMS": 1030.905000001192,
+   "firstSoundMS": 1079.4929999821188,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "cpu",
+    "audio": "cpu",
+    "schedule": "separate"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 119.52500000596046,
+    "generation": 153.35999989509583,
+    "acoustic": 381.554999768734,
+    "projections": 101.15499991178513,
+    "jointGPU": 0,
+    "decoder": 251.3449999988079
+   }
+  },
+  {
+   "session": 1,
+   "arm": "default",
+   "size": "medium",
+   "phase": "warm",
+   "wavHash": "2d0b4764e57d6c41d3ccb1326370cf4b72a66066d08b5cc73d2711abfafedf86",
+   "synthesisMS": 2332.810000002384,
+   "withSetupMS": 2333.0250000059605,
+   "firstSoundMS": 2391.1576666487854,
+   "audioSeconds": 4.16,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "cpu",
+    "audio": "cpu",
+    "schedule": "separate"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 213.71500000357628,
+    "generation": 361.95499989390373,
+    "acoustic": 790.1949997842312,
+    "projections": 209.78499945998192,
+    "jointGPU": 0,
+    "decoder": 729.3550000190735
+   }
+  },
+  {
+   "session": 1,
+   "arm": "default",
+   "size": "long",
+   "phase": "warm",
+   "wavHash": "8e34dd12dac56dcbe04c9acd720f4ad042411a34b56c678a7b791c6a54913507",
+   "synthesisMS": 5478.314999997616,
+   "withSetupMS": 5478.485000014305,
+   "firstSoundMS": 3556.6622778433775,
+   "audioSeconds": 8.87,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "cpu",
+    "audio": "cpu",
+    "schedule": "separate"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 411.6100000143051,
+    "generation": 793.9750000536442,
+    "acoustic": 1711.114999204874,
+    "projections": 469.270000398159,
+    "jointGPU": 0,
+    "decoder": 2029.3850000202656
+   }
+  },
+  {
+   "session": 1,
+   "arm": "default",
+   "size": "short",
+   "phase": "warm",
+   "wavHash": "010be4ec2630a554154b6ea9b0fc62cc4e61afc6cd7bfcadfdf003d1df46e415",
+   "synthesisMS": 1011.2700000107288,
+   "withSetupMS": 1011.410000026226,
+   "firstSoundMS": 1065.0696666702424,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "cpu",
+    "audio": "cpu",
+    "schedule": "separate"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 120.625,
+    "generation": 165.05500003695488,
+    "acoustic": 358.56999984383583,
+    "projections": 95.62500002980232,
+    "jointGPU": 0,
+    "decoder": 256.7800000011921
+   }
+  },
+  {
+   "session": 1,
+   "arm": "default",
+   "size": "medium",
+   "phase": "warm",
+   "wavHash": "2d0b4764e57d6c41d3ccb1326370cf4b72a66066d08b5cc73d2711abfafedf86",
+   "synthesisMS": 2331.8650000095367,
+   "withSetupMS": 2332.0450000166893,
+   "firstSoundMS": 2385.4873333369105,
+   "audioSeconds": 4.16,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "cpu",
+    "audio": "cpu",
+    "schedule": "separate"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 212.35499998927116,
+    "generation": 386.5900000035763,
+    "acoustic": 778.330000013113,
+    "projections": 208.45500010252,
+    "jointGPU": 0,
+    "decoder": 713.6849999725819
+   }
+  },
+  {
+   "session": 1,
+   "arm": "default",
+   "size": "long",
+   "phase": "warm",
+   "wavHash": "8e34dd12dac56dcbe04c9acd720f4ad042411a34b56c678a7b791c6a54913507",
+   "synthesisMS": 5139.045000016689,
+   "withSetupMS": 5139.215000033379,
+   "firstSoundMS": 3536.4894167086204,
+   "audioSeconds": 8.87,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "cpu",
+    "audio": "cpu",
+    "schedule": "separate"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 409.625,
+    "generation": 783.4700000286102,
+    "acoustic": 1634.239999473095,
+    "projections": 432.4700001180172,
+    "jointGPU": 0,
+    "decoder": 1820.3850000202656
+   }
+  },
+  {
+   "session": 1,
+   "arm": "default",
+   "size": "short",
+   "phase": "returning",
+   "wavHash": "010be4ec2630a554154b6ea9b0fc62cc4e61afc6cd7bfcadfdf003d1df46e415",
+   "synthesisMS": 2981.344999998808,
+   "withSetupMS": 3145.0850000083447,
+   "firstSoundMS": 3235.3430000011917,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "cpu",
+    "audio": "cpu",
+    "schedule": "separate"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 1806.4200000166893,
+    "generation": 157.28499990701675,
+    "acoustic": 519.6949997544289,
+    "projections": 141.60499995946884,
+    "jointGPU": 0,
+    "decoder": 283.7650000154972
+   }
+  },
+  {
+   "session": 2,
+   "arm": "auto",
+   "size": "short",
+   "phase": "first",
+   "wavHash": "266c195af59631db4aadf06bdbe93e5b570e26837dc678bf979bcca2b068efc2",
+   "synthesisMS": 1323.9300000071526,
+   "withSetupMS": 4237.5250000059605,
+   "firstSoundMS": 4329.7236666595145,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 730.3150000274181,
+    "decoder": 586.205000013113
+   }
+  },
+  {
+   "session": 2,
+   "arm": "auto",
+   "size": "short",
+   "phase": "warm",
+   "wavHash": "266c195af59631db4aadf06bdbe93e5b570e26837dc678bf979bcca2b068efc2",
+   "synthesisMS": 477.34999999403954,
+   "withSetupMS": 477.55999997258186,
+   "firstSoundMS": 528.8889999976154,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 404.19499999284744,
+    "decoder": 69.88499999046326
+   }
+  },
+  {
+   "session": 2,
+   "arm": "auto",
+   "size": "medium",
+   "phase": "warm",
+   "wavHash": "dd70c7ea5fffaaba6532e584cdd72afb949b31ec1c99c6de08a47d18f22eaba0",
+   "synthesisMS": 961.9799999892712,
+   "withSetupMS": 962.1999999880791,
+   "firstSoundMS": 1018.8486666821636,
+   "audioSeconds": 3.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 819.3849999904633,
+    "decoder": 139.86500000953674
+   }
+  },
+  {
+   "session": 2,
+   "arm": "auto",
+   "size": "long",
+   "phase": "warm",
+   "wavHash": "3df2ff1db248aca888a286ac47b2161d61e7911292b37dc92b9b9597b769bfbb",
+   "synthesisMS": 2014.7699999809263,
+   "withSetupMS": 2014.9349999725816,
+   "firstSoundMS": 528.302999984503,
+   "audioSeconds": 8.63,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 1686.2200000286102,
+    "decoder": 320.43000000715256
+   }
+  },
+  {
+   "session": 2,
+   "arm": "auto",
+   "size": "short",
+   "phase": "warm",
+   "wavHash": "266c195af59631db4aadf06bdbe93e5b570e26837dc678bf979bcca2b068efc2",
+   "synthesisMS": 456.5949999988079,
+   "withSetupMS": 456.72499999403954,
+   "firstSoundMS": 503.1606666785883,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 395.80000001192093,
+    "decoder": 58.91499999165535
+   }
+  },
+  {
+   "session": 2,
+   "arm": "auto",
+   "size": "medium",
+   "phase": "warm",
+   "wavHash": "dd70c7ea5fffaaba6532e584cdd72afb949b31ec1c99c6de08a47d18f22eaba0",
+   "synthesisMS": 934.7249999940395,
+   "withSetupMS": 934.875,
+   "firstSoundMS": 987.8073333345255,
+   "audioSeconds": 3.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 811.3199999928474,
+    "decoder": 121.09999999403954
+   }
+  },
+  {
+   "session": 2,
+   "arm": "auto",
+   "size": "long",
+   "phase": "warm",
+   "wavHash": "3df2ff1db248aca888a286ac47b2161d61e7911292b37dc92b9b9597b769bfbb",
+   "synthesisMS": 1995.4350000023842,
+   "withSetupMS": 1995.5900000035763,
+   "firstSoundMS": 553.7218612462802,
+   "audioSeconds": 8.63,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 1683.824999988079,
+    "decoder": 307.11999997496605
+   }
+  },
+  {
+   "session": 2,
+   "arm": "auto",
+   "size": "short",
+   "phase": "returning",
+   "wavHash": "266c195af59631db4aadf06bdbe93e5b570e26837dc678bf979bcca2b068efc2",
+   "synthesisMS": 2364.7000000178814,
+   "withSetupMS": 2527.645000010729,
+   "firstSoundMS": 2619.8849999928475,
+   "audioSeconds": 1.92,
+   "underruns": 0,
+   "ended": true,
+   "modes": {
+    "device": "v2",
+    "acoustic": "gpu",
+    "audio": "gpu",
+    "schedule": "joint"
+   },
+   "fallbacks": [],
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "description": "",
+    "subgroup": 32,
+    "max": 512,
+    "software": false
+   },
+   "stages": {
+    "prompt": 0,
+    "generation": 0,
+    "acoustic": 0,
+    "projections": 0,
+    "jointGPU": 2159.2899999916553,
+    "decoder": 195.3149999976158
+   }
+  }
+ ]
+}
