@@ -1,0 +1,8 @@
+{
+  "format": "v88-real-wasm-backbone-isolation-v1",
+  "independentInstances": true,
+  "independentMemories": true,
+  "matchingForward": true,
+  "otherLaneUnaffected": true,
+  "outputSHA256": "a6391f6c5a1ca501105569d2c743d6b6e833472697c99c0e222605d72bdbc93f"
+}

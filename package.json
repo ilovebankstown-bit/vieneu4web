@@ -1,0 +1,8 @@
+{
+  "name": "vieneu-turbo-webgpu",
+  "private": true,
+  "description": "Development dependencies for the browser tests and benchmarks. The app itself needs none.",
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

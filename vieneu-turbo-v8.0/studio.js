@@ -1,6 +1,6 @@
 (()=>{
 const $=id=>document.getElementById(id),log=m=>$('status').textContent=String(m).slice(0,250);
- let stopped=false;
+ let stopped=false,activeGeneration70=null;
  let visibilityChanges=0;
  document.addEventListener('visibilitychange',()=>{if(document.hidden)visibilityChanges++});
 for(const v of Object.keys(voices))$('voice').add(new Option(v,v));
@@ -20,7 +20,7 @@ function wave(y){
 }
  let playback70;
  $('stopPlayback70').onclick=()=>{playback70?.stop();$('stopPlayback70').hidden=true;};
- $('stop').onclick=()=>{stopped=true;window.v2Stopped=true;$('stopPlayback70').onclick();log('Stopping…')};
+    $('stop').onclick=()=>{stopped=true;window.v2Stopped=true;if(activeGeneration70)activeGeneration70.cancelled=true;$('stopPlayback70').onclick();log('Stopping…')};
   let compare59=null,hybridTest=null,acousticReductionTest=null,acousticFusionTest=null,trace59=[],warmTest=null,backboneTest=null,series=[],repeating=false,gpuTest=false;
   const experiments64={sampling64:'Sampling',prefill64:'Prefill',mat64:'INT8 matrices',prefix64:'Prompt cache',joint64:'Combined'};
   const results64={};
@@ -311,8 +311,8 @@ $('repeat3').onclick=async()=>{
   $('compareAc63').onclick=()=>warmGPU('acoustic');
   $('compare64').onclick=()=>warmGPU($('benchmark64').value);
   $('compareFusion63').onclick=()=>warmGPU('fusion');
- new MutationObserver(()=>{
-    for(const id of ['batch59','merge61','clock61','acProfile63','acMat63','splitNorm63','sampling64','prefill64','mat64','prefix64','benchmark64','auto59','merge62','width62','tune63','compareAc63','compareFusion63','compare64','warm5','gpu3','repeat3'])$(id).disabled=$('go').disabled;
+  new MutationObserver(()=>{
+     for(const id of ['batch59','merge61','clock61','acProfile63','acMat63','splitNorm63','sampling64','prefill64','mat64','prefix64','benchmark64','auto59','merge62','width62','tune63','compareAc63','compareFusion63','compare64','warm5','gpu3','repeat3'])$(id).disabled=$('go').disabled;
   $('preset70').disabled=$('go').disabled||!navigator.gpu;
   for(const id of ['workers73','mixedFile73','voicesFile73','incremental72','resident73','shared73','warmDecoder73','trim73'])$(id).disabled=$('go').disabled;
   }).observe($('go'),{attributes:true,attributeFilter:['disabled']});
@@ -334,12 +334,13 @@ $('repeat3').onclick=async()=>{
    const setup=$('shared73').value,shared=setup==='wgsl'?'wgsl':setup==='shared';
    const resident=$('resident73').checked,trim=live&&$('trim73').checked;
    const playback=playback70=incremental?new WorkletPlayback72(live):new SentencePlayback70(live);
-   let playbackReady,firstStream,streamPreparation,decoderPreparation;
+   let hold90=null,playbackReady,firstStream,streamPreparation,decoderPreparation;
   if(live){
    $('stopPlayback70').hidden=false;
     playbackReady=playback.prime();
   }
- stopped=false;window.v2Stopped=false;$('controls').disabled=$('go').disabled=true;$('stop').hidden=false;
+   const runState={cancelled:false};activeGeneration70=runState;window.__v88ActiveGeneration70=runState;
+   stopped=false;window.v2Stopped=false;$('controls').disabled=$('go').disabled=true;$('stop').hidden=false;
  try{
    const parts=read();if(!parts.length)throw Error('Enter a sentence.');
      const initStart=performance.now();
@@ -374,13 +375,22 @@ $('repeat3').onclick=async()=>{
    const modelInitMS=performance.now()-initStart;
   const settings=gpuSettings();
  acBench=[];jointBench=[];trace59=[];generationId++;$('stats61').textContent='';$('tune57').disabled=$('compareJointKernels').disabled=$('compareSchedule').disabled=true;$('prof60').disabled=$('compareAc').disabled=$('compareAudio').disabled=$('saveProfile').disabled=true;$('acStats').textContent='Ready to compare after generation. Previous comparisons remain in the JSON with their original generation ID.';$('audioStats').textContent='';
-   profile={modelInitMS,decoderSetup:[],acousticSetup:[],schedule:$('gpuSchedule').value,jointGPU:0,jointFrames:0,jointCalls:[],acousticCalls:[],acousticMode:$('acMode').value,acousticGPU:0,acousticGPUFrames:0,decoderRuns:[],prompt:0,generation:0,embeddings:0,acoustic:0,projections:0,sampling:0,decoder:0,frames:0,calls:[],cpu:{phases:{},wasmStats:null},cpuScheduler84:globalThis.V84CpuScheduler?.executionPlan(parts.length,{device,requested:globalThis.V80_CPU_THREADS,wasmThreads:globalThis.V80_CPU_THREADS})??null,acousticKernel83:globalThis.V83AcousticKernel?.version??null};
+   profile={modelInitMS,decoderSetup:[],acousticSetup:[],schedule:$('gpuSchedule').value,jointGPU:0,jointFrames:0,jointCalls:[],acousticCalls:[],acousticMode:$('acMode').value,acousticGPU:0,acousticGPUFrames:0,decoderRuns:[],prompt:0,generation:0,embeddings:0,acoustic:0,projections:0,sampling:0,decoder:0,frames:0,calls:[],cpu:{phases:{},wasmStats:null},cpuScheduler84:globalThis.V84CpuScheduler?.executionPlan(parts.length,{device,requested:globalThis.V80_CPU_THREADS,wasmThreads:globalThis.V80_CPU_THREADS})??null,acousticKernel83:globalThis.V83AcousticKernel?.version??null,adaptiveSettings89:globalThis.__v80RuntimeSnapshot?.().adaptiveSettings89??null,cpuLayout86:globalThis.__v80RuntimeSnapshot?.().cpuLayout86??null};
    const start=performance.now(),ys=[];let ended=true;
       const stream=live&&(incremental?!!playback.context:playback.context?.state==='running');
    const width=event?.serialSentences?1:Math.min(+$('sentences69').value,8);
     const pausePrevious=()=>document.querySelectorAll('audio').forEach(audio=>audio.pause());
-    const startWorklet=samples=>{pausePrevious();playback.startAt(samples,requestedAt);};
+     const startWorklet=samples=>{
+      // The first sentence is streamed while later sentences are still being
+      // synthesized serially. Starting playback from that short prefix can
+      // drain the ring before the next sentence is ready. Keep the ring queued
+      // for multi-sentence input; append() starts it after sentence two arrives.
+      if(parts.length>1&&next===0)return;
+      pausePrevious();playback.startAt(samples,requestedAt);
+     };
      let trimmedSamples=0,scannedSamples=0,atQuietPrefix=true,playedPCM=false;
+     // Complete-sentence playback only; stateful modes manage their own buffer.
+     hold90=live&&!incremental&&parts.length>1?new PlaybackHold90({playback,parts,startedAt:start,onStart:pausePrevious}):null;
      const enqueueFirst=(samples,gap)=>{
        if(samples.length&&playback.firstPCMMS==null)playback.firstPCMMS=performance.now()-requestedAt;
        if(trim&&next===0&&atQuietPrefix&&scannedSamples<trimLimit73){
@@ -391,6 +401,7 @@ $('repeat3').onclick=async()=>{
         samples=samples.subarray(skip);
        }
        if(!samples.length)return;
+       if(hold90){hold90.add(samples,requestedAt,gap);return;}
        if(!playback.node&&!playedPCM&&playback.context?.state==='running')pausePrevious();
        playedPCM=true;
      playback.enqueue(samples,requestedAt,gap);
@@ -463,28 +474,29 @@ $('repeat3').onclick=async()=>{
    const speechTiming=()=>({firstOutputEstimateMS:playback.firstOutputEstimateMS??null,
     speechOutputEstimateMS:speechSample==null||playback.firstOutputEstimateMS==null?null:playback.firstOutputEstimateMS+Math.max(0,speechSample-trimmedSamples)/48});
    Object.assign(timing,{decoderReadyMS:decoderWarm?0:preparationStats.readyMS??null,firstPCMMS:playback.firstPCMMS??null,
+    firstAudioAfterInitMS:playback.firstPCMMS==null?null:Math.max(0,playback.firstPCMMS-modelInitMS),
     ...speechTiming(),speechOffsetMS:speechSample==null?null:speechSample/48,trimmedSamples,
     speechDetection:{rms:speechThreshold73,windowSamples:speechWindow73,sustainedWindows:speechWindows73},decoderPreparation:preparationStats,
-    playbackRequested:!!live,underruns:playback.underruns,
+     playbackRequested:!!live,underruns:playback.underruns,playbackHold90:hold90?{released:hold90.released,heldMS:hold90.heldMS,silenceMS:hold90.silenceMS}:null,
      requestWallMS:performance.now()-requestedAt,assetSources:{...assetSources70},startup,streaming:profile.streaming??null,
-      playbackBuffer:incremental?{buffered:playback.buffered,highWater:playback.highWater,minBuffer:playback.minBuffer,error:playback.error??null}:null});
-  const fallback=profile.sentenceFallback||profile.batchFallback||profile.jointFallback||profile.decoderFallback||profile.acFallback||null;
+       playbackBuffer:incremental?{buffered:playback.buffered,highWater:playback.highWater,minBuffer:playback.minBuffer,underrunEvents:playback.underrunEvents??[],error:playback.error??null}:null});
+  const fallback=profile.sentenceFallback||profile.sentenceWorkerFallback||profile.batchFallback||profile.jointFallback||profile.decoderFallback||profile.acFallback||null;
    series.push({settings,batch:profile.batch||0,batches:profile.batches,batchSegments:profile.batchSegments,decoderSetup:profile.decoderSetup,selectionSource:backbone.selectionSource,backboneKernel:backbone.choice?.label,generationId,total,requestedGPU:gpuTest,verifiedGPU:!fallback&&ended&&profile.frames>0&&profile.jointFrames===profile.frames&&profile.acKernel==='tile8-merge-int'&&profile.decoderRuns.every(r=>r.provider==='WebGPU + WASM'&&r.adapter&&!r.adapter.fallback)&&!backbone.info?.software,fallback,frames:profile.frames,mode:profile.jointFrames?'joint':profile.acousticGPUFrames?'gpu':'cpu',kernel:profile.acKernel,decoder:profile.decoderRuns.map(x=>x.provider).join(', '),decoderMS:profile.decoder,timing});
-          const report={timing,series,generationId,version:'Turbo GPU V8.0 CPU/WASM',date:new Date().toISOString(),device,preference:$('power').value,adapter:backbone.info,browser:navigator.userAgent,tuning:backbone.stats,units:'ms',total,audioSeconds:length,realTime:length/seconds,ended,voice:name,seed,temp,segments:parts.length,settings,profile,other:total-partsMS,gpuCompute:gpu,submitThroughMap:span};
+          const report={timing,series,generationId,version:'Turbo GPU V8.0 CPU/WASM',date:new Date().toISOString(),device,preference:$('power').value,adapter:backbone.info,browser:navigator.userAgent,tuning:backbone.stats,units:'ms',total,audioSeconds:length,realTime:length/seconds,ended,voice:name,seed,temp,segments:parts.length,settings,profile,acousticCodes:profile.acousticCodes??null,stopFlags:profile.stopFlags??null,other:total-partsMS,gpuCompute:gpu,submitThroughMap:span};
           globalThis.__v80LastReport=report;
  $('summary').textContent=Object.entries({'Prompt embeddings':profile.embeddings,'Prompt backbone':profile.prompt,'Frame backbone':profile.generation,'Joint backbone + acoustic':profile.jointGPU,'GPU acoustic incl. scoring':profile.acousticGPU,'CPU acoustic inference':profile.acoustic,'Output projections':profile.projections,'Token sampling':profile.sampling,'Decoder':profile.decoder,'Other and scheduling':total-partsMS,'Total':total,'Backbone GPU compute':gpu,'Joint GPU compute':timing.jointComputeMS,'Acoustic open':timing.acousticOpenMS,'Decoder open':timing.decoderOpenMS,'Model initialization (outside total)':modelInitMS,'Total including initialization':timing.includingInitMS,'Submit through map (included)':profile.jointFrames?timing.mapMS:span}).map(([k,v])=>k+'  '+ms(v)).join('\n');
  $('tune57').disabled=$('compareJointKernels').disabled=$('compareSchedule').disabled=!(backbone instanceof TurboGPU)||!jointBench.length;$('prof60').disabled=$('compareAc').disabled=$('compareAudio').disabled=false;$('saveProfile').disabled=false;
  $('summary').textContent+='\nDecoder path · '+profile.decoderRuns.map(r=>r.provider).join(', ');
    $('summary').textContent+='\nFirst PCM from Generate  '+ms(timing.firstPCMMS)+'\nFirst output estimate  '+ms(timing.firstOutputEstimateMS)+'\nSpeech offset in PCM  '+ms(timing.speechOffsetMS)+'\nPlayback underruns  '+timing.underruns;
-         $('saveProfile').onclick=()=>{const a=document.createElement('a');a.download='Turbo-V7.3-'+(report.adapter?.vendor||device)+'-'+(report.preference||'default')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({...report,timing:{...timing,...speechTiming(),underruns:playback.underruns},results64,decoderProfile60,compare59,hybridTest,acousticReductionTest,acousticFusionTest,warmTest,backboneTest,decoderTest,acousticTest,scheduleTest,jointKernelTest},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+         $('saveProfile').onclick=()=>{const a=document.createElement('a');a.download='Turbo-V8.0-'+(report.adapter?.vendor||device)+'-'+(report.preference||'default')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({...report,timing:{...timing,...speechTiming(),underruns:playback.underruns},results64,decoderProfile60,compare59,hybridTest,acousticReductionTest,acousticFusionTest,warmTest,backboneTest,decoderTest,acousticTest,scheduleTest,jointKernelTest},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
  const c=p.querySelector('canvas').getContext('2d');c.fillStyle='#217058';
  for(let i=0;i<720;i+=4){let m=0;for(let k=Math.floor(i*y.length/720);k<(i+4)*y.length/720;k++)m=Math.max(m,Math.abs(y[k]));let h=1+46*Math.sqrt(m);c.fillRect(i,48-h,3,h*2)}
  const a=p.querySelector('audio'),link=p.querySelector('a');link.href=a.src=wave(y);link.download='Turbo-SuperLiteB-'+name+'-'+seed+'.wav';
   a.onplay=()=>{$('stopPlayback70').onclick();document.querySelectorAll('audio').forEach(x=>{if(x!==a)x.pause()});};
   playback.finish(()=>$('stopPlayback70').onclick());
   log((ended?'Ready · timing excludes model loading.':'Frame limit reached. Try a shorter sentence.')+(profile.sentenceFallback?' Serial fallback: '+profile.sentenceFallback:''))
-  }catch(e){$('stopPlayback70').onclick();log(stopped?'Generation stopped.':(device==='v2'||device==='gpu'||device==='original'?'Try CPU mode. ':'')+e.message)}
-     finally{await firstStream?.cancel();await Promise.allSettled([streamPreparation,decoderPreparation]);acousticPayload71=null;profile=null;window.forceTest=false;if(!repeating){$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}}
+      }catch(e){$('stopPlayback70').onclick();log(stopped?'Generation stopped.':(device==='v2'||device==='gpu'||device==='original'?'Try CPU mode. ':'')+e.message)}
+  finally{hold90?.close();if(typeof __v88CloseProductionWorker==='function')__v88CloseProductionWorker();await firstStream?.cancel();await Promise.allSettled([streamPreparation,decoderPreparation]);acousticPayload71=null;profile=null;window.forceTest=false;if(!repeating){$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}if(activeGeneration70===runState)activeGeneration70=window.__v88ActiveGeneration70=null;if(runState.cancelled)log('Generation stopped.');window.__v88LastStopState70={cancelled:runState.cancelled,status:$('status').textContent}}
 };
 // Compare identical, fixed inputs and cache positions. This does not synthesize speech.
  $('device').value=navigator.gpu?'v2':'cpu';

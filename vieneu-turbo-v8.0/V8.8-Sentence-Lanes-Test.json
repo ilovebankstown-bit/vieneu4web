@@ -1,0 +1,10 @@
+{
+  "format": "v88-sentence-lanes-test-v1",
+  "tests": 4,
+  "passed": 4,
+  "maxConcurrent": 2,
+  "ordered": true,
+  "duplicateStateRejected": true,
+  "failureRecovery": true,
+  "cancellation": true
+}

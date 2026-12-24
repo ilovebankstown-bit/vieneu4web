@@ -1,0 +1,47 @@
+{
+  "format": "p4-headed-chrome-webgpu-capability-v1",
+  "timestamp": "2026-12-24T09:35:19.844Z",
+  "browserPath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "mode": "headed desktop Chrome on secure loopback origin",
+  "capability": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "webgpuApi": true,
+    "crossOriginIsolated": false,
+    "isSecureContext": true,
+    "adapterAvailable": true,
+    "features": [
+      "depth32float-stencil8",
+      "rg11b10ufloat-renderable",
+      "bgra8unorm-storage",
+      "texture-formats-tier1",
+      "chromium-experimental-multi-draw-indirect",
+      "texture-compression-bc",
+      "dual-source-blending",
+      "core-features-and-limits",
+      "chromium-experimental-sampling-resource-table",
+      "chromium-experimental-timestamp-query-inside-passes",
+      "float32-filterable",
+      "indirect-first-instance",
+      "float32-blendable",
+      "subgroup-size-control",
+      "texture-compression-unaligned",
+      "depth-clip-control",
+      "texture-compression-bc-sliced-3d",
+      "timestamp-query",
+      "clip-distances",
+      "texture-formats-tier2",
+      "primitive-index",
+      "texture-component-swizzle",
+      "subgroups"
+    ],
+    "limits": {
+      "maxBufferSize": 2147483648,
+      "maxStorageBufferBindingSize": 2147483644,
+      "maxComputeWorkgroupStorageSize": 32768
+    },
+    "deviceCreated": true,
+    "storageBufferCreated": true
+  },
+  "gpuQualification": false,
+  "reason": "Capability smoke only; production GPU synthesis matrix and output parity not run."
+}

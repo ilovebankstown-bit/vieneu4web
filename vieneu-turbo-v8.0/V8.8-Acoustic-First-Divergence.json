@@ -1,0 +1,147 @@
+{
+  "format": "v88-acoustic-first-divergence-summary-v2",
+  "backboneMaxAbs": 0,
+  "step0": {
+    "input": {
+      "lengthA": 1536,
+      "lengthB": 1536,
+      "maxAbs": 0,
+      "first": -1
+    },
+    "hidden": {
+      "lengthA": 1536,
+      "lengthB": 1536,
+      "maxAbs": 0,
+      "first": -1
+    },
+    "scores": {
+      "lengthA": 1024,
+      "lengthB": 1024,
+      "maxAbs": 0,
+      "first": -1
+    },
+    "productionCode": 771,
+    "candidateCode": 771,
+    "productionPickOnCandidate": 771
+  },
+  "stepParity": [
+    {
+      "step": 0,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 1,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 2,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 3,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 4,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 5,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 6,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 7,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 8,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 9,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 10,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 11,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 12,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 13,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 14,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    },
+    {
+      "step": 15,
+      "inputMaxAbs": 0,
+      "hiddenMaxAbs": 0,
+      "scoresMaxAbs": 0,
+      "codesEqual": true
+    }
+  ],
+  "drawArraysFirst16Equal": true,
+  "candidateFrames": 29,
+  "capturedProductionValues": 384,
+  "exactCapturedProductionCodes": false,
+  "fullWavParity": false,
+  "accepted": false
+}

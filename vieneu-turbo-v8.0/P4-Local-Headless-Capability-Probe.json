@@ -1,0 +1,20 @@
+{
+  "format": "p4-local-capability-probe-v1",
+  "timestamp": "2026-12-24T00:35:48.553Z",
+  "browserPath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "mode": "headless desktop Chromium",
+  "platform": {
+    "os": "win32",
+    "arch": "x64",
+    "node": "v24.18.1"
+  },
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "webgpuApi": false,
+    "adapterAvailable": false,
+    "adapterInfo": null,
+    "adapterError": null,
+    "crossOriginIsolated": false
+  },
+  "gpuQualified": false
+}

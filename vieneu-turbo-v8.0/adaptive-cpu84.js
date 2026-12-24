@@ -20,11 +20,10 @@
   function executionPlan(count,options={}){
     const base=sentencePlan(count,options);
     const device=options.device||'cpu';
-    const workerOpt=options.cpuSentenceWorkers===true;
-    // A CPU sentence worker needs an isolated model instance or explicitly
-    // shared, synchronized WASM memory. Until that exists, serial CPU work is
-    // safer than concurrently mutating one backbone/KV cache.
-    const enabled=device!=='cpu'||workerOpt;
+    // CPU sentence workers are not integrated with isolated model/KV state.
+    // Do not let caller-supplied flags opt into concurrency: only a future
+    // scheduler wired to a validated worker factory can safely change this.
+    const enabled=device!=='cpu';
     return {...base,parallel:enabled&&base.parallel,lanes:enabled?base.lanes:1,
       groups:enabled?base.groups:[{start:0,count:base.sentenceCount}],
       reason:enabled?base.reason:'CPU model state is not worker-isolated'};

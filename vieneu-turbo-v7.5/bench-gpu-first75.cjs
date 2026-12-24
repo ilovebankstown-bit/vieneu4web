@@ -8,7 +8,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('F:/Projects/RopeKnotSimulator/node_modules/playwright-core');
+const { chromium } = require('playwright-core');
 
 const READER_PUBLIC = 'F:/temp/user/opencode/vieneu-v75-reader/public';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';

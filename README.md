@@ -2,7 +2,7 @@
 
 Offline Vietnamese text-to-speech in the browser powered by an independent port of [VieNeu-TTS v3 Turbo](https://github.com/pnnbao97/VieNeu-TTS), using WebGPU with a CPU/WebAssembly fallback. Supports 25 voice profiles, packed mixed-precision weights, parallel sentence generation, and 48 kHz WAV export.
 
-This repository archives the full progression of browser builds, overlay patches, benchmarks, and optimization experiments from **V6.1** through **V7.5**.
+This repository archives the full progression of browser builds, overlay patches, benchmarks, and optimization experiments from **V6.1** through **V8.0**.
 
 ---
 
@@ -13,6 +13,16 @@ This repository archives the full progression of browser builds, overlay patches
 - **`vieneu-turbo-v7.4/` – `vieneu-turbo-v7.5/`** are standalone probes, scripts, traces, and diagnostic reports (no full app replacement).
 
 > **Quick start:** To run a patched version locally, copy `Turbo-B-GPU-V6.1/` to a fresh folder, apply the overlay patches in order up to the desired version (note **V6.9** branches directly from **V6.4**), and open `index.html` in desktop Chrome or Edge with WebGPU enabled.
+
+---
+
+## Build and host V8.0
+
+```sh
+node vieneu-turbo-v8.0/build-release80.cjs
+```
+
+This writes the complete app (about 115 MB) to `dist/vieneu-turbo-v8.0/`, which is not committed. Upload that folder. For multithreaded CPU generation the host must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`; without them it runs on one thread. To test the built folder, run `npm install` once, then `node vieneu-turbo-v8.0/release80.test.cjs`. Tested in desktop Chrome only.
 
 ---
 
@@ -35,6 +45,7 @@ This repository archives the full progression of browser builds, overlay patches
 | **V7.3** | [`vieneu-turbo-v7.3/`](vieneu-turbo-v7.3/) | V7.2 | GPU-resident streaming KV option, shared RoPE/mask decoder graphs, optional decoder warmup, leading-silence trimming, and binary asset experiments (`mixed-*.bin`, `voices-*.bin`). |
 | **V7.4** | [`vieneu-turbo-v7.4/`](vieneu-turbo-v7.4/) | Diagnostics / scripts | Fixed-capacity persistent KV ring buffer contract & append kernel probes, binary loading/CRC/warmup tests, and detailed startup timeline measurements. |
 | **V7.5** | [`vieneu-turbo-v7.5/`](vieneu-turbo-v7.5/) | V7.3 | **Shipped default (Arm B).** GPU-first initialization + shared `SessionCoordinator` + lazy serialized CPU fallback (**−38.9%** init on GTX 1050 Ti, **−35.8%** on RX 580, 0 timeouts). |
+| **V8.0** | [`vieneu-turbo-v8.0/`](vieneu-turbo-v8.0/) | V7.5 | CPU generation on 4+2 threads on capable desktops (**1.5–1.7×** V7.5 on CPU, GPU unchanged, identical audio) and gap-resistant multi-part playback. Build with `build-release80.cjs`. |
 
 ---
 
