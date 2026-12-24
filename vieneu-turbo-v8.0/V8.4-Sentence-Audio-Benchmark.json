@@ -1,6 +1,6 @@
 {
   "format": "v84-sentence-audio-v1",
-  "timestamp": "2026-12-23T16:42:32.488Z",
+  "timestamp": "2026-12-23T21:59:50.280Z",
   "sentenceCounts": [
     1,
     2,
@@ -15,93 +15,2725 @@
   "rows": [
     {
       "case": "sentences-1",
-      "baselineMS": 6822.034999996424,
-      "v80MS": 8183.375,
-      "speedup": 0.8336456535349319,
+      "baselineMS": 2960.630000010133,
+      "v80MS": 2148.890000000596,
+      "speedup": 1.3777485120268191,
+      "baselineSynthesisMS": 2885.2,
+      "v80SynthesisMS": 2089.515000000596,
+      "synthesisSpeedup": 1.3807988935227442,
+      "baselineRealTime": 0.83,
+      "v80RealTime": 1.148591898119571,
       "sameOutput": true,
-      "accepted": false,
+      "accepted": true,
+      "baselineMetrics": {
+        "wallMS": {
+          "median": 2960.630000010133,
+          "min": 2960.630000010133,
+          "max": 2960.630000010133,
+          "spread": 0,
+          "mean": 2960.630000010133,
+          "values": [
+            2960.630000010133
+          ]
+        },
+        "synthesisMS": {
+          "median": 2885.2,
+          "min": 2885.2,
+          "max": 2885.2,
+          "spread": 0,
+          "mean": 2885.2,
+          "values": [
+            2885.2
+          ]
+        },
+        "realTime": {
+          "median": 0.83,
+          "min": 0.83,
+          "max": 0.83,
+          "spread": 0,
+          "mean": 0.83,
+          "values": [
+            0.83
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 2887.62,
+          "min": 2887.62,
+          "max": 2887.62,
+          "spread": 0,
+          "mean": 2887.62,
+          "values": [
+            2887.62
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 2887.5299999999997,
+          "min": 2887.5299999999997,
+          "max": 2887.5299999999997,
+          "spread": 0,
+          "mean": 2887.5299999999997,
+          "values": [
+            2887.5299999999997
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 2932.84,
+          "min": 2932.84,
+          "max": 2932.84,
+          "spread": 0,
+          "mean": 2932.84,
+          "values": [
+            2932.84
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 2992.84,
+          "min": 2992.84,
+          "max": 2992.84,
+          "spread": 0,
+          "mean": 2992.84,
+          "values": [
+            2992.84
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 327093493,
+          "min": 327093493,
+          "max": 327093493,
+          "spread": 0,
+          "mean": 327093493,
+          "values": [
+            327093493
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 107479040,
+          "min": 107479040,
+          "max": 107479040,
+          "spread": 0,
+          "mean": 107479040,
+          "values": [
+            107479040
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 434572533,
+          "min": 434572533,
+          "max": 434572533,
+          "spread": 0,
+          "mean": 434572533,
+          "values": [
+            434572533
+          ]
+        },
+        "coldStartMS": {
+          "median": 6922,
+          "min": 6922,
+          "max": 6922,
+          "spread": 0,
+          "mean": 6922,
+          "values": [
+            6922
+          ]
+        },
+        "coldWallMS": {
+          "median": 6035.215000003576,
+          "min": 6035.215000003576,
+          "max": 6035.215000003576,
+          "spread": 0,
+          "mean": 6035.215000003576,
+          "values": [
+            6035.215000003576
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 3236.11,
+          "min": 3236.11,
+          "max": 3236.11,
+          "spread": 0,
+          "mean": 3236.11,
+          "values": [
+            3236.11
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2653.03,
+          "min": 2653.03,
+          "max": 2653.03,
+          "spread": 0,
+          "mean": 2653.03,
+          "values": [
+            2653.03
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 5924.75,
+          "min": 5924.75,
+          "max": 5924.75,
+          "spread": 0,
+          "mean": 5924.75,
+          "values": [
+            5924.75
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 323100270,
+          "min": 323100270,
+          "max": 323100270,
+          "spread": 0,
+          "mean": 323100270,
+          "values": [
+            323100270
+          ]
+        }
+      },
+      "v80Metrics": {
+        "wallMS": {
+          "median": 2148.890000000596,
+          "min": 2148.890000000596,
+          "max": 2148.890000000596,
+          "spread": 0,
+          "mean": 2148.890000000596,
+          "values": [
+            2148.890000000596
+          ]
+        },
+        "synthesisMS": {
+          "median": 2089.515000000596,
+          "min": 2089.515000000596,
+          "max": 2089.515000000596,
+          "spread": 0,
+          "mean": 2089.515000000596,
+          "values": [
+            2089.515000000596
+          ]
+        },
+        "realTime": {
+          "median": 1.148591898119571,
+          "min": 1.148591898119571,
+          "max": 1.148591898119571,
+          "spread": 0,
+          "mean": 1.148591898119571,
+          "values": [
+            1.148591898119571
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 2092.1349999904633,
+          "min": 2092.1349999904633,
+          "max": 2092.1349999904633,
+          "spread": 0,
+          "mean": 2092.1349999904633,
+          "values": [
+            2092.1349999904633
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 2092.0199999958277,
+          "min": 2092.0199999958277,
+          "max": 2092.0199999958277,
+          "spread": 0,
+          "mean": 2092.0199999958277,
+          "values": [
+            2092.0199999958277
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 2136.9156666690506,
+          "min": 2136.9156666690506,
+          "max": 2136.9156666690506,
+          "spread": 0,
+          "mean": 2136.9156666690506,
+          "values": [
+            2136.9156666690506
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 2196.9156666690506,
+          "min": 2196.9156666690506,
+          "max": 2196.9156666690506,
+          "spread": 0,
+          "mean": 2196.9156666690506,
+          "values": [
+            2196.9156666690506
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 335609187,
+          "min": 335609187,
+          "max": 335609187,
+          "spread": 0,
+          "mean": 335609187,
+          "values": [
+            335609187
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 108003328,
+          "min": 108003328,
+          "max": 108003328,
+          "spread": 0,
+          "mean": 108003328,
+          "values": [
+            108003328
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 443612515,
+          "min": 443612515,
+          "max": 443612515,
+          "spread": 0,
+          "mean": 443612515,
+          "values": [
+            443612515
+          ]
+        },
+        "coldStartMS": {
+          "median": 6302,
+          "min": 6302,
+          "max": 6302,
+          "spread": 0,
+          "mean": 6302,
+          "values": [
+            6302
+          ]
+        },
+        "coldWallMS": {
+          "median": 5461.2249999940395,
+          "min": 5461.2249999940395,
+          "max": 5461.2249999940395,
+          "spread": 0,
+          "mean": 5461.2249999940395,
+          "values": [
+            5461.2249999940395
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 2604.494999989867,
+          "min": 2604.494999989867,
+          "max": 2604.494999989867,
+          "spread": 0,
+          "mean": 2604.494999989867,
+          "values": [
+            2604.494999989867
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2757.309999987483,
+          "min": 2757.309999987483,
+          "max": 2757.309999987483,
+          "spread": 0,
+          "mean": 2757.309999987483,
+          "values": [
+            2757.309999987483
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 5371.7249999940395,
+          "min": 5371.7249999940395,
+          "max": 5371.7249999940395,
+          "spread": 0,
+          "mean": 5371.7249999940395,
+          "values": [
+            5371.7249999940395
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 338648596,
+          "min": 338648596,
+          "max": 338648596,
+          "spread": 0,
+          "mean": 338648596,
+          "values": [
+            338648596
+          ]
+        }
+      },
       "threads": 1,
       "errors": 0,
       "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-1t.json"
     },
     {
       "case": "sentences-2",
-      "baselineMS": 10265.280000001192,
-      "v80MS": 9944.54999999702,
-      "speedup": 1.0322518364334503,
+      "baselineMS": 5749.8499999940395,
+      "v80MS": 4470.734999999404,
+      "speedup": 1.2861084363074093,
+      "baselineSynthesisMS": 5671.14,
+      "v80SynthesisMS": 4414.45000000298,
+      "synthesisSpeedup": 1.2846764602603205,
+      "baselineRealTime": 0.8,
+      "v80RealTime": 1.03297126482278,
       "sameOutput": true,
       "accepted": true,
+      "baselineMetrics": {
+        "wallMS": {
+          "median": 5749.8499999940395,
+          "min": 5749.8499999940395,
+          "max": 5749.8499999940395,
+          "spread": 0,
+          "mean": 5749.8499999940395,
+          "values": [
+            5749.8499999940395
+          ]
+        },
+        "synthesisMS": {
+          "median": 5671.14,
+          "min": 5671.14,
+          "max": 5671.14,
+          "spread": 0,
+          "mean": 5671.14,
+          "values": [
+            5671.14
+          ]
+        },
+        "realTime": {
+          "median": 0.8,
+          "min": 0.8,
+          "max": 0.8,
+          "spread": 0,
+          "mean": 0.8,
+          "values": [
+            0.8
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 5682.26,
+          "min": 5682.26,
+          "max": 5682.26,
+          "spread": 0,
+          "mean": 5682.26,
+          "values": [
+            5682.26
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 5682.150000000001,
+          "min": 5682.150000000001,
+          "max": 5682.150000000001,
+          "spread": 0,
+          "mean": 5682.150000000001,
+          "values": [
+            5682.150000000001
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 5731.74,
+          "min": 5731.74,
+          "max": 5731.74,
+          "spread": 0,
+          "mean": 5731.74,
+          "values": [
+            5731.74
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 5791.74,
+          "min": 5791.74,
+          "max": 5791.74,
+          "spread": 0,
+          "mean": 5791.74,
+          "values": [
+            5791.74
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 334265640,
+          "min": 334265640,
+          "max": 334265640,
+          "spread": 0,
+          "mean": 334265640,
+          "values": [
+            334265640
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 107479040,
+          "min": 107479040,
+          "max": 107479040,
+          "spread": 0,
+          "mean": 107479040,
+          "values": [
+            107479040
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 441744680,
+          "min": 441744680,
+          "max": 441744680,
+          "spread": 0,
+          "mean": 441744680,
+          "values": [
+            441744680
+          ]
+        },
+        "coldStartMS": {
+          "median": 9762,
+          "min": 9762,
+          "max": 9762,
+          "spread": 0,
+          "mean": 9762,
+          "values": [
+            9762
+          ]
+        },
+        "coldWallMS": {
+          "median": 8886.439999997616,
+          "min": 8886.439999997616,
+          "max": 8886.439999997616,
+          "spread": 0,
+          "mean": 8886.439999997616,
+          "values": [
+            8886.439999997616
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 6092.79,
+          "min": 6092.79,
+          "max": 6092.79,
+          "spread": 0,
+          "mean": 6092.79,
+          "values": [
+            6092.79
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2687.89,
+          "min": 2687.89,
+          "max": 2687.89,
+          "spread": 0,
+          "mean": 2687.89,
+          "values": [
+            2687.89
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 8791.59,
+          "min": 8791.59,
+          "max": 8791.59,
+          "spread": 0,
+          "mean": 8791.59,
+          "values": [
+            8791.59
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 326403007,
+          "min": 326403007,
+          "max": 326403007,
+          "spread": 0,
+          "mean": 326403007,
+          "values": [
+            326403007
+          ]
+        }
+      },
+      "v80Metrics": {
+        "wallMS": {
+          "median": 4470.734999999404,
+          "min": 4470.734999999404,
+          "max": 4470.734999999404,
+          "spread": 0,
+          "mean": 4470.734999999404,
+          "values": [
+            4470.734999999404
+          ]
+        },
+        "synthesisMS": {
+          "median": 4414.45000000298,
+          "min": 4414.45000000298,
+          "max": 4414.45000000298,
+          "spread": 0,
+          "mean": 4414.45000000298,
+          "values": [
+            4414.45000000298
+          ]
+        },
+        "realTime": {
+          "median": 1.03297126482278,
+          "min": 1.03297126482278,
+          "max": 1.03297126482278,
+          "spread": 0,
+          "mean": 1.03297126482278,
+          "values": [
+            1.03297126482278
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 4418.260000005364,
+          "min": 4418.260000005364,
+          "max": 4418.260000005364,
+          "spread": 0,
+          "mean": 4418.260000005364,
+          "values": [
+            4418.260000005364
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 4418.125,
+          "min": 4418.125,
+          "max": 4418.125,
+          "spread": 0,
+          "mean": 4418.125,
+          "values": [
+            4418.125
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 4470.623333343465,
+          "min": 4470.623333343465,
+          "max": 4470.623333343465,
+          "spread": 0,
+          "mean": 4470.623333343465,
+          "values": [
+            4470.623333343465
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 4530.623333343465,
+          "min": 4530.623333343465,
+          "max": 4530.623333343465,
+          "spread": 0,
+          "mean": 4530.623333343465,
+          "values": [
+            4530.623333343465
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 293639942,
+          "min": 293639942,
+          "max": 293639942,
+          "spread": 0,
+          "mean": 293639942,
+          "values": [
+            293639942
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 108003328,
+          "min": 108003328,
+          "max": 108003328,
+          "spread": 0,
+          "mean": 108003328,
+          "values": [
+            108003328
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 401643270,
+          "min": 401643270,
+          "max": 401643270,
+          "spread": 0,
+          "mean": 401643270,
+          "values": [
+            401643270
+          ]
+        },
+        "coldStartMS": {
+          "median": 8773,
+          "min": 8773,
+          "max": 8773,
+          "spread": 0,
+          "mean": 8773,
+          "values": [
+            8773
+          ]
+        },
+        "coldWallMS": {
+          "median": 7921.090000003576,
+          "min": 7921.090000003576,
+          "max": 7921.090000003576,
+          "spread": 0,
+          "mean": 7921.090000003576,
+          "values": [
+            7921.090000003576
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 4963.484999999404,
+          "min": 4963.484999999404,
+          "max": 4963.484999999404,
+          "spread": 0,
+          "mean": 4963.484999999404,
+          "values": [
+            4963.484999999404
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2848.1949999928474,
+          "min": 2848.1949999928474,
+          "max": 2848.1949999928474,
+          "spread": 0,
+          "mean": 2848.1949999928474,
+          "values": [
+            2848.1949999928474
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 7822.445000007749,
+          "min": 7822.445000007749,
+          "max": 7822.445000007749,
+          "spread": 0,
+          "mean": 7822.445000007749,
+          "values": [
+            7822.445000007749
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 338649294,
+          "min": 338649294,
+          "max": 338649294,
+          "spread": 0,
+          "mean": 338649294,
+          "values": [
+            338649294
+          ]
+        }
+      },
       "threads": 1,
       "errors": 0,
       "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-1t.json"
     },
     {
       "case": "sentences-4",
-      "baselineMS": 15976.809999987483,
-      "v80MS": 16280.210000008345,
-      "speedup": 0.9813638767546177,
+      "baselineMS": 10960.284999996424,
+      "v80MS": 8564.454999998212,
+      "speedup": 1.2797410926905113,
+      "baselineSynthesisMS": 10881.37,
+      "v80SynthesisMS": 8488.640000000596,
+      "synthesisSpeedup": 1.2818743638556043,
+      "baselineRealTime": 0.8,
+      "v80RealTime": 1.0260772043577522,
       "sameOutput": true,
-      "accepted": false,
+      "accepted": true,
+      "baselineMetrics": {
+        "wallMS": {
+          "median": 10960.284999996424,
+          "min": 10960.284999996424,
+          "max": 10960.284999996424,
+          "spread": 0,
+          "mean": 10960.284999996424,
+          "values": [
+            10960.284999996424
+          ]
+        },
+        "synthesisMS": {
+          "median": 10881.37,
+          "min": 10881.37,
+          "max": 10881.37,
+          "spread": 0,
+          "mean": 10881.37,
+          "values": [
+            10881.37
+          ]
+        },
+        "realTime": {
+          "median": 0.8,
+          "min": 0.8,
+          "max": 0.8,
+          "spread": 0,
+          "mean": 0.8,
+          "values": [
+            0.8
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 8239.78,
+          "min": 8239.78,
+          "max": 8239.78,
+          "spread": 0,
+          "mean": 8239.78,
+          "values": [
+            8239.78
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 8239.51,
+          "min": 8239.51,
+          "max": 8239.51,
+          "spread": 0,
+          "mean": 8239.51,
+          "values": [
+            8239.51
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 8290.6,
+          "min": 8290.6,
+          "max": 8290.6,
+          "spread": 0,
+          "mean": 8290.6,
+          "values": [
+            8290.6
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 8350.6,
+          "min": 8350.6,
+          "max": 8350.6,
+          "spread": 0,
+          "mean": 8350.6,
+          "values": [
+            8350.6
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 281452727,
+          "min": 281452727,
+          "max": 281452727,
+          "spread": 0,
+          "mean": 281452727,
+          "values": [
+            281452727
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 107479040,
+          "min": 107479040,
+          "max": 107479040,
+          "spread": 0,
+          "mean": 107479040,
+          "values": [
+            107479040
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 388931767,
+          "min": 388931767,
+          "max": 388931767,
+          "spread": 0,
+          "mean": 388931767,
+          "values": [
+            388931767
+          ]
+        },
+        "coldStartMS": {
+          "median": 15101,
+          "min": 15101,
+          "max": 15101,
+          "spread": 0,
+          "mean": 15101,
+          "values": [
+            15101
+          ]
+        },
+        "coldWallMS": {
+          "median": 14263.534999996424,
+          "min": 14263.534999996424,
+          "max": 14263.534999996424,
+          "spread": 0,
+          "mean": 14263.534999996424,
+          "values": [
+            14263.534999996424
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 11498.03,
+          "min": 11498.03,
+          "max": 11498.03,
+          "spread": 0,
+          "mean": 11498.03,
+          "values": [
+            11498.03
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2643.72,
+          "min": 2643.72,
+          "max": 2643.72,
+          "spread": 0,
+          "mean": 2643.72,
+          "values": [
+            2643.72
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 11454.25,
+          "min": 11454.25,
+          "max": 11454.25,
+          "spread": 0,
+          "mean": 11454.25,
+          "values": [
+            11454.25
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 329611332,
+          "min": 329611332,
+          "max": 329611332,
+          "spread": 0,
+          "mean": 329611332,
+          "values": [
+            329611332
+          ]
+        }
+      },
+      "v80Metrics": {
+        "wallMS": {
+          "median": 8564.454999998212,
+          "min": 8564.454999998212,
+          "max": 8564.454999998212,
+          "spread": 0,
+          "mean": 8564.454999998212,
+          "values": [
+            8564.454999998212
+          ]
+        },
+        "synthesisMS": {
+          "median": 8488.640000000596,
+          "min": 8488.640000000596,
+          "max": 8488.640000000596,
+          "spread": 0,
+          "mean": 8488.640000000596,
+          "values": [
+            8488.640000000596
+          ]
+        },
+        "realTime": {
+          "median": 1.0260772043577522,
+          "min": 1.0260772043577522,
+          "max": 1.0260772043577522,
+          "spread": 0,
+          "mean": 1.0260772043577522,
+          "values": [
+            1.0260772043577522
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 6556.114999994636,
+          "min": 6556.114999994636,
+          "max": 6556.114999994636,
+          "spread": 0,
+          "mean": 6556.114999994636,
+          "values": [
+            6556.114999994636
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 6555.79999999702,
+          "min": 6555.79999999702,
+          "max": 6555.79999999702,
+          "spread": 0,
+          "mean": 6555.79999999702,
+          "values": [
+            6555.79999999702
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 6606.36400000596,
+          "min": 6606.36400000596,
+          "max": 6606.36400000596,
+          "spread": 0,
+          "mean": 6606.36400000596,
+          "values": [
+            6606.36400000596
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 6666.36400000596,
+          "min": 6666.36400000596,
+          "max": 6666.36400000596,
+          "spread": 0,
+          "mean": 6666.36400000596,
+          "values": [
+            6666.36400000596
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 294732867,
+          "min": 294732867,
+          "max": 294732867,
+          "spread": 0,
+          "mean": 294732867,
+          "values": [
+            294732867
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 108003328,
+          "min": 108003328,
+          "max": 108003328,
+          "spread": 0,
+          "mean": 108003328,
+          "values": [
+            108003328
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 402736195,
+          "min": 402736195,
+          "max": 402736195,
+          "spread": 0,
+          "mean": 402736195,
+          "values": [
+            402736195
+          ]
+        },
+        "coldStartMS": {
+          "median": 12617,
+          "min": 12617,
+          "max": 12617,
+          "spread": 0,
+          "mean": 12617,
+          "values": [
+            12617
+          ]
+        },
+        "coldWallMS": {
+          "median": 11708.125,
+          "min": 11708.125,
+          "max": 11708.125,
+          "spread": 0,
+          "mean": 11708.125,
+          "values": [
+            11708.125
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 8700.709999993443,
+          "min": 8700.709999993443,
+          "max": 8700.709999993443,
+          "spread": 0,
+          "mean": 8700.709999993443,
+          "values": [
+            8700.709999993443
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2887.6349999904633,
+          "min": 2887.6349999904633,
+          "max": 2887.6349999904633,
+          "spread": 0,
+          "mean": 2887.6349999904633,
+          "values": [
+            2887.6349999904633
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 9582.25,
+          "min": 9582.25,
+          "max": 9582.25,
+          "spread": 0,
+          "mean": 9582.25,
+          "values": [
+            9582.25
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 338649540,
+          "min": 338649540,
+          "max": 338649540,
+          "spread": 0,
+          "mean": 338649540,
+          "values": [
+            338649540
+          ]
+        }
+      },
       "threads": 1,
       "errors": 0,
       "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-1t.json"
     },
     {
       "case": "sentences-8",
-      "baselineMS": 29269.22499999404,
-      "v80MS": 30153.344999998808,
-      "speedup": 0.9706792065687968,
+      "baselineMS": 22843.62999999523,
+      "v80MS": 17944.375,
+      "speedup": 1.273024555048322,
+      "baselineSynthesisMS": 22737.01,
+      "v80SynthesisMS": 17838.295000001788,
+      "synthesisSpeedup": 1.2746178936943087,
+      "baselineRealTime": 0.79,
+      "v80RealTime": 1.0124285981366599,
       "sameOutput": true,
-      "accepted": false,
+      "accepted": true,
+      "baselineMetrics": {
+        "wallMS": {
+          "median": 22843.62999999523,
+          "min": 22843.62999999523,
+          "max": 22843.62999999523,
+          "spread": 0,
+          "mean": 22843.62999999523,
+          "values": [
+            22843.62999999523
+          ]
+        },
+        "synthesisMS": {
+          "median": 22737.01,
+          "min": 22737.01,
+          "max": 22737.01,
+          "spread": 0,
+          "mean": 22737.01,
+          "values": [
+            22737.01
+          ]
+        },
+        "realTime": {
+          "median": 0.79,
+          "min": 0.79,
+          "max": 0.79,
+          "spread": 0,
+          "mean": 0.79,
+          "values": [
+            0.79
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 8351.34,
+          "min": 8351.34,
+          "max": 8351.34,
+          "spread": 0,
+          "mean": 8351.34,
+          "values": [
+            8351.34
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 8351.210000000001,
+          "min": 8351.210000000001,
+          "max": 8351.210000000001,
+          "spread": 0,
+          "mean": 8351.210000000001,
+          "values": [
+            8351.210000000001
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 8397.13,
+          "min": 8397.13,
+          "max": 8397.13,
+          "spread": 0,
+          "mean": 8397.13,
+          "values": [
+            8397.13
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 8457.13,
+          "min": 8457.13,
+          "max": 8457.13,
+          "spread": 0,
+          "mean": 8457.13,
+          "values": [
+            8457.13
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 312047364,
+          "min": 312047364,
+          "max": 312047364,
+          "spread": 0,
+          "mean": 312047364,
+          "values": [
+            312047364
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 107479040,
+          "min": 107479040,
+          "max": 107479040,
+          "spread": 0,
+          "mean": 107479040,
+          "values": [
+            107479040
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 419526404,
+          "min": 419526404,
+          "max": 419526404,
+          "spread": 0,
+          "mean": 419526404,
+          "values": [
+            419526404
+          ]
+        },
+        "coldStartMS": {
+          "median": 27076,
+          "min": 27076,
+          "max": 27076,
+          "spread": 0,
+          "mean": 27076,
+          "values": [
+            27076
+          ]
+        },
+        "coldWallMS": {
+          "median": 26208.75,
+          "min": 26208.75,
+          "max": 26208.75,
+          "spread": 0,
+          "mean": 26208.75,
+          "values": [
+            26208.75
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 23427.7,
+          "min": 23427.7,
+          "max": 23427.7,
+          "spread": 0,
+          "mean": 23427.7,
+          "values": [
+            23427.7
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2638.35,
+          "min": 2638.35,
+          "max": 2638.35,
+          "spread": 0,
+          "mean": 2638.35,
+          "values": [
+            2638.35
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 11417.02,
+          "min": 11417.02,
+          "max": 11417.02,
+          "spread": 0,
+          "mean": 11417.02,
+          "values": [
+            11417.02
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 313191859,
+          "min": 313191859,
+          "max": 313191859,
+          "spread": 0,
+          "mean": 313191859,
+          "values": [
+            313191859
+          ]
+        }
+      },
+      "v80Metrics": {
+        "wallMS": {
+          "median": 17944.375,
+          "min": 17944.375,
+          "max": 17944.375,
+          "spread": 0,
+          "mean": 17944.375,
+          "values": [
+            17944.375
+          ]
+        },
+        "synthesisMS": {
+          "median": 17838.295000001788,
+          "min": 17838.295000001788,
+          "max": 17838.295000001788,
+          "spread": 0,
+          "mean": 17838.295000001788,
+          "values": [
+            17838.295000001788
+          ]
+        },
+        "realTime": {
+          "median": 1.0124285981366599,
+          "min": 1.0124285981366599,
+          "max": 1.0124285981366599,
+          "spread": 0,
+          "mean": 1.0124285981366599,
+          "values": [
+            1.0124285981366599
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 6275.949999988079,
+          "min": 6275.949999988079,
+          "max": 6275.949999988079,
+          "spread": 0,
+          "mean": 6275.949999988079,
+          "values": [
+            6275.949999988079
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 6275.694999977946,
+          "min": 6275.694999977946,
+          "max": 6275.694999977946,
+          "spread": 0,
+          "mean": 6275.694999977946,
+          "values": [
+            6275.694999977946
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 6322.3139999999985,
+          "min": 6322.3139999999985,
+          "max": 6322.3139999999985,
+          "spread": 0,
+          "mean": 6322.3139999999985,
+          "values": [
+            6322.3139999999985
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 6382.3139999999985,
+          "min": 6382.3139999999985,
+          "max": 6382.3139999999985,
+          "spread": 0,
+          "mean": 6382.3139999999985,
+          "values": [
+            6382.3139999999985
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 302397690,
+          "min": 302397690,
+          "max": 302397690,
+          "spread": 0,
+          "mean": 302397690,
+          "values": [
+            302397690
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 108003328,
+          "min": 108003328,
+          "max": 108003328,
+          "spread": 0,
+          "mean": 108003328,
+          "values": [
+            108003328
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 410401018,
+          "min": 410401018,
+          "max": 410401018,
+          "spread": 0,
+          "mean": 410401018,
+          "values": [
+            410401018
+          ]
+        },
+        "coldStartMS": {
+          "median": 23921,
+          "min": 23921,
+          "max": 23921,
+          "spread": 0,
+          "mean": 23921,
+          "values": [
+            23921
+          ]
+        },
+        "coldWallMS": {
+          "median": 23040.140000000596,
+          "min": 23040.140000000596,
+          "max": 23040.140000000596,
+          "spread": 0,
+          "mean": 23040.140000000596,
+          "values": [
+            23040.140000000596
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 20090.234999999404,
+          "min": 20090.234999999404,
+          "max": 20090.234999999404,
+          "spread": 0,
+          "mean": 20090.234999999404,
+          "values": [
+            20090.234999999404
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2799.5700000077486,
+          "min": 2799.5700000077486,
+          "max": 2799.5700000077486,
+          "spread": 0,
+          "mean": 2799.5700000077486,
+          "values": [
+            2799.5700000077486
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 10423.509999990463,
+          "min": 10423.509999990463,
+          "max": 10423.509999990463,
+          "spread": 0,
+          "mean": 10423.509999990463,
+          "values": [
+            10423.509999990463
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 338673488,
+          "min": 338673488,
+          "max": 338673488,
+          "spread": 0,
+          "mean": 338673488,
+          "values": [
+            338673488
+          ]
+        }
+      },
       "threads": 1,
       "errors": 0,
       "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-1t.json"
     },
     {
       "case": "sentences-1",
-      "baselineMS": 6772.164999991655,
-      "v80MS": 6050.975000008941,
-      "speedup": 1.1191857510536152,
+      "baselineMS": 2945.8850000053644,
+      "v80MS": 1604.030000001192,
+      "speedup": 1.836552308874008,
+      "baselineSynthesisMS": 2876.11,
+      "v80SynthesisMS": 1549.640000000596,
+      "synthesisSpeedup": 1.8559859064033541,
+      "baselineRealTime": 0.83,
+      "v80RealTime": 1.5487468057091174,
       "sameOutput": true,
       "accepted": true,
+      "baselineMetrics": {
+        "wallMS": {
+          "median": 2945.8850000053644,
+          "min": 2945.8850000053644,
+          "max": 2945.8850000053644,
+          "spread": 0,
+          "mean": 2945.8850000053644,
+          "values": [
+            2945.8850000053644
+          ]
+        },
+        "synthesisMS": {
+          "median": 2876.11,
+          "min": 2876.11,
+          "max": 2876.11,
+          "spread": 0,
+          "mean": 2876.11,
+          "values": [
+            2876.11
+          ]
+        },
+        "realTime": {
+          "median": 0.83,
+          "min": 0.83,
+          "max": 0.83,
+          "spread": 0,
+          "mean": 0.83,
+          "values": [
+            0.83
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 2878.75,
+          "min": 2878.75,
+          "max": 2878.75,
+          "spread": 0,
+          "mean": 2878.75,
+          "values": [
+            2878.75
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 2878.63,
+          "min": 2878.63,
+          "max": 2878.63,
+          "spread": 0,
+          "mean": 2878.63,
+          "values": [
+            2878.63
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 2925.06,
+          "min": 2925.06,
+          "max": 2925.06,
+          "spread": 0,
+          "mean": 2925.06,
+          "values": [
+            2925.06
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 2985.06,
+          "min": 2985.06,
+          "max": 2985.06,
+          "spread": 0,
+          "mean": 2985.06,
+          "values": [
+            2985.06
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 328947141,
+          "min": 328947141,
+          "max": 328947141,
+          "spread": 0,
+          "mean": 328947141,
+          "values": [
+            328947141
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 107479040,
+          "min": 107479040,
+          "max": 107479040,
+          "spread": 0,
+          "mean": 107479040,
+          "values": [
+            107479040
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 436426181,
+          "min": 436426181,
+          "max": 436426181,
+          "spread": 0,
+          "mean": 436426181,
+          "values": [
+            436426181
+          ]
+        },
+        "coldStartMS": {
+          "median": 6784,
+          "min": 6784,
+          "max": 6784,
+          "spread": 0,
+          "mean": 6784,
+          "values": [
+            6784
+          ]
+        },
+        "coldWallMS": {
+          "median": 5891.685000002384,
+          "min": 5891.685000002384,
+          "max": 5891.685000002384,
+          "spread": 0,
+          "mean": 5891.685000002384,
+          "values": [
+            5891.685000002384
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 3163.53,
+          "min": 3163.53,
+          "max": 3163.53,
+          "spread": 0,
+          "mean": 3163.53,
+          "values": [
+            3163.53
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2593.8,
+          "min": 2593.8,
+          "max": 2593.8,
+          "spread": 0,
+          "mean": 2593.8,
+          "values": [
+            2593.8
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 5793.82,
+          "min": 5793.82,
+          "max": 5793.82,
+          "spread": 0,
+          "mean": 5793.82,
+          "values": [
+            5793.82
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 323185674,
+          "min": 323185674,
+          "max": 323185674,
+          "spread": 0,
+          "mean": 323185674,
+          "values": [
+            323185674
+          ]
+        }
+      },
+      "v80Metrics": {
+        "wallMS": {
+          "median": 1604.030000001192,
+          "min": 1604.030000001192,
+          "max": 1604.030000001192,
+          "spread": 0,
+          "mean": 1604.030000001192,
+          "values": [
+            1604.030000001192
+          ]
+        },
+        "synthesisMS": {
+          "median": 1549.640000000596,
+          "min": 1549.640000000596,
+          "max": 1549.640000000596,
+          "spread": 0,
+          "mean": 1549.640000000596,
+          "values": [
+            1549.640000000596
+          ]
+        },
+        "realTime": {
+          "median": 1.5487468057091174,
+          "min": 1.5487468057091174,
+          "max": 1.5487468057091174,
+          "spread": 0,
+          "mean": 1.5487468057091174,
+          "values": [
+            1.5487468057091174
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 1559.4750000089407,
+          "min": 1559.4750000089407,
+          "max": 1559.4750000089407,
+          "spread": 0,
+          "mean": 1559.4750000089407,
+          "values": [
+            1559.4750000089407
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 1559.3650000095367,
+          "min": 1559.3650000095367,
+          "max": 1559.3650000095367,
+          "spread": 0,
+          "mean": 1559.3650000095367,
+          "values": [
+            1559.3650000095367
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 1610.8420000059596,
+          "min": 1610.8420000059596,
+          "max": 1610.8420000059596,
+          "spread": 0,
+          "mean": 1610.8420000059596,
+          "values": [
+            1610.8420000059596
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 1670.8420000059596,
+          "min": 1670.8420000059596,
+          "max": 1670.8420000059596,
+          "spread": 0,
+          "mean": 1670.8420000059596,
+          "values": [
+            1670.8420000059596
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 335539061,
+          "min": 335539061,
+          "max": 335539061,
+          "spread": 0,
+          "mean": 335539061,
+          "values": [
+            335539061
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 108003328,
+          "min": 108003328,
+          "max": 108003328,
+          "spread": 0,
+          "mean": 108003328,
+          "values": [
+            108003328
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 443542389,
+          "min": 443542389,
+          "max": 443542389,
+          "spread": 0,
+          "mean": 443542389,
+          "values": [
+            443542389
+          ]
+        },
+        "coldStartMS": {
+          "median": 5610,
+          "min": 5610,
+          "max": 5610,
+          "spread": 0,
+          "mean": 5610,
+          "values": [
+            5610
+          ]
+        },
+        "coldWallMS": {
+          "median": 4791.180000007153,
+          "min": 4791.180000007153,
+          "max": 4791.180000007153,
+          "spread": 0,
+          "mean": 4791.180000007153,
+          "values": [
+            4791.180000007153
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 2021.9650000035765,
+          "min": 2021.9650000035765,
+          "max": 2021.9650000035765,
+          "spread": 0,
+          "mean": 2021.9650000035765,
+          "values": [
+            2021.9650000035765
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2660.2399999946356,
+          "min": 2660.2399999946356,
+          "max": 2660.2399999946356,
+          "spread": 0,
+          "mean": 2660.2399999946356,
+          "values": [
+            2660.2399999946356
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 4692.055000007153,
+          "min": 4692.055000007153,
+          "max": 4692.055000007153,
+          "spread": 0,
+          "mean": 4692.055000007153,
+          "values": [
+            4692.055000007153
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 338656954,
+          "min": 338656954,
+          "max": 338656954,
+          "spread": 0,
+          "mean": 338656954,
+          "values": [
+            338656954
+          ]
+        }
+      },
       "threads": 2,
       "errors": 0,
       "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-2t.json"
     },
     {
       "case": "sentences-2",
-      "baselineMS": 9990.329999998212,
-      "v80MS": 8458.85000000894,
-      "speedup": 1.1810506156259601,
+      "baselineMS": 5878.204999998212,
+      "v80MS": 3092.9950000047684,
+      "speedup": 1.9004896548455945,
+      "baselineSynthesisMS": 5789.07,
+      "v80SynthesisMS": 3027.2549999952316,
+      "synthesisSpeedup": 1.9123166036587993,
+      "baselineRealTime": 0.79,
+      "v80RealTime": 1.5063151270729365,
       "sameOutput": true,
       "accepted": true,
+      "baselineMetrics": {
+        "wallMS": {
+          "median": 5878.204999998212,
+          "min": 5878.204999998212,
+          "max": 5878.204999998212,
+          "spread": 0,
+          "mean": 5878.204999998212,
+          "values": [
+            5878.204999998212
+          ]
+        },
+        "synthesisMS": {
+          "median": 5789.07,
+          "min": 5789.07,
+          "max": 5789.07,
+          "spread": 0,
+          "mean": 5789.07,
+          "values": [
+            5789.07
+          ]
+        },
+        "realTime": {
+          "median": 0.79,
+          "min": 0.79,
+          "max": 0.79,
+          "spread": 0,
+          "mean": 0.79,
+          "values": [
+            0.79
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 5803.59,
+          "min": 5803.59,
+          "max": 5803.59,
+          "spread": 0,
+          "mean": 5803.59,
+          "values": [
+            5803.59
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 5803.39,
+          "min": 5803.39,
+          "max": 5803.39,
+          "spread": 0,
+          "mean": 5803.39,
+          "values": [
+            5803.39
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 5852.48,
+          "min": 5852.48,
+          "max": 5852.48,
+          "spread": 0,
+          "mean": 5852.48,
+          "values": [
+            5852.48
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 5912.48,
+          "min": 5912.48,
+          "max": 5912.48,
+          "spread": 0,
+          "mean": 5912.48,
+          "values": [
+            5912.48
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 336861686,
+          "min": 336861686,
+          "max": 336861686,
+          "spread": 0,
+          "mean": 336861686,
+          "values": [
+            336861686
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 107479040,
+          "min": 107479040,
+          "max": 107479040,
+          "spread": 0,
+          "mean": 107479040,
+          "values": [
+            107479040
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 444340726,
+          "min": 444340726,
+          "max": 444340726,
+          "spread": 0,
+          "mean": 444340726,
+          "values": [
+            444340726
+          ]
+        },
+        "coldStartMS": {
+          "median": 9768,
+          "min": 9768,
+          "max": 9768,
+          "spread": 0,
+          "mean": 9768,
+          "values": [
+            9768
+          ]
+        },
+        "coldWallMS": {
+          "median": 8908.059999987483,
+          "min": 8908.059999987483,
+          "max": 8908.059999987483,
+          "spread": 0,
+          "mean": 8908.059999987483,
+          "values": [
+            8908.059999987483
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 6194,
+          "min": 6194,
+          "max": 6194,
+          "spread": 0,
+          "mean": 6194,
+          "values": [
+            6194
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2609.04,
+          "min": 2609.04,
+          "max": 2609.04,
+          "spread": 0,
+          "mean": 2609.04,
+          "values": [
+            2609.04
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 8813.86,
+          "min": 8813.86,
+          "max": 8813.86,
+          "spread": 0,
+          "mean": 8813.86,
+          "values": [
+            8813.86
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 324978064,
+          "min": 324978064,
+          "max": 324978064,
+          "spread": 0,
+          "mean": 324978064,
+          "values": [
+            324978064
+          ]
+        }
+      },
+      "v80Metrics": {
+        "wallMS": {
+          "median": 3092.9950000047684,
+          "min": 3092.9950000047684,
+          "max": 3092.9950000047684,
+          "spread": 0,
+          "mean": 3092.9950000047684,
+          "values": [
+            3092.9950000047684
+          ]
+        },
+        "synthesisMS": {
+          "median": 3027.2549999952316,
+          "min": 3027.2549999952316,
+          "max": 3027.2549999952316,
+          "spread": 0,
+          "mean": 3027.2549999952316,
+          "values": [
+            3027.2549999952316
+          ]
+        },
+        "realTime": {
+          "median": 1.5063151270729365,
+          "min": 1.5063151270729365,
+          "max": 1.5063151270729365,
+          "spread": 0,
+          "mean": 1.5063151270729365,
+          "values": [
+            1.5063151270729365
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 3030.464999988675,
+          "min": 3030.464999988675,
+          "max": 3030.464999988675,
+          "spread": 0,
+          "mean": 3030.464999988675,
+          "values": [
+            3030.464999988675
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 3030.3649999946356,
+          "min": 3030.3649999946356,
+          "max": 3030.3649999946356,
+          "spread": 0,
+          "mean": 3030.3649999946356,
+          "values": [
+            3030.3649999946356
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 3083.89299998808,
+          "min": 3083.89299998808,
+          "max": 3083.89299998808,
+          "spread": 0,
+          "mean": 3083.89299998808,
+          "values": [
+            3083.89299998808
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 3143.89299998808,
+          "min": 3143.89299998808,
+          "max": 3143.89299998808,
+          "spread": 0,
+          "mean": 3143.89299998808,
+          "values": [
+            3143.89299998808
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 339318787,
+          "min": 339318787,
+          "max": 339318787,
+          "spread": 0,
+          "mean": 339318787,
+          "values": [
+            339318787
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 108003328,
+          "min": 108003328,
+          "max": 108003328,
+          "spread": 0,
+          "mean": 108003328,
+          "values": [
+            108003328
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 447322115,
+          "min": 447322115,
+          "max": 447322115,
+          "spread": 0,
+          "mean": 447322115,
+          "values": [
+            447322115
+          ]
+        },
+        "coldStartMS": {
+          "median": 7054,
+          "min": 7054,
+          "max": 7054,
+          "spread": 0,
+          "mean": 7054,
+          "values": [
+            7054
+          ]
+        },
+        "coldWallMS": {
+          "median": 6188.760000005364,
+          "min": 6188.760000005364,
+          "max": 6188.760000005364,
+          "spread": 0,
+          "mean": 6188.760000005364,
+          "values": [
+            6188.760000005364
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 3451.0199999958277,
+          "min": 3451.0199999958277,
+          "max": 3451.0199999958277,
+          "spread": 0,
+          "mean": 3451.0199999958277,
+          "values": [
+            3451.0199999958277
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2638.530000001192,
+          "min": 2638.530000001192,
+          "max": 2638.530000001192,
+          "spread": 0,
+          "mean": 2638.530000001192,
+          "values": [
+            2638.530000001192
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 6100.54999999702,
+          "min": 6100.54999999702,
+          "max": 6100.54999999702,
+          "spread": 0,
+          "mean": 6100.54999999702,
+          "values": [
+            6100.54999999702
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 338658380,
+          "min": 338658380,
+          "max": 338658380,
+          "spread": 0,
+          "mean": 338658380,
+          "values": [
+            338658380
+          ]
+        }
+      },
       "threads": 2,
       "errors": 0,
       "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-2t.json"
     },
     {
       "case": "sentences-4",
-      "baselineMS": 16347.415000006557,
-      "v80MS": 14306.89999999106,
-      "speedup": 1.1426245378115996,
+      "baselineMS": 11078.909999996424,
+      "v80MS": 6223.70000000298,
+      "speedup": 1.7801163295131703,
+      "baselineSynthesisMS": 11002.59,
+      "v80SynthesisMS": 6142.3349999934435,
+      "synthesisSpeedup": 1.7912715604101281,
+      "baselineRealTime": 0.79,
+      "v80RealTime": 1.4180275090839718,
       "sameOutput": true,
       "accepted": true,
+      "baselineMetrics": {
+        "wallMS": {
+          "median": 11078.909999996424,
+          "min": 11078.909999996424,
+          "max": 11078.909999996424,
+          "spread": 0,
+          "mean": 11078.909999996424,
+          "values": [
+            11078.909999996424
+          ]
+        },
+        "synthesisMS": {
+          "median": 11002.59,
+          "min": 11002.59,
+          "max": 11002.59,
+          "spread": 0,
+          "mean": 11002.59,
+          "values": [
+            11002.59
+          ]
+        },
+        "realTime": {
+          "median": 0.79,
+          "min": 0.79,
+          "max": 0.79,
+          "spread": 0,
+          "mean": 0.79,
+          "values": [
+            0.79
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 8159.72,
+          "min": 8159.72,
+          "max": 8159.72,
+          "spread": 0,
+          "mean": 8159.72,
+          "values": [
+            8159.72
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 8159.4800000000005,
+          "min": 8159.4800000000005,
+          "max": 8159.4800000000005,
+          "spread": 0,
+          "mean": 8159.4800000000005,
+          "values": [
+            8159.4800000000005
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 8205.83,
+          "min": 8205.83,
+          "max": 8205.83,
+          "spread": 0,
+          "mean": 8205.83,
+          "values": [
+            8205.83
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 8265.83,
+          "min": 8265.83,
+          "max": 8265.83,
+          "spread": 0,
+          "mean": 8265.83,
+          "values": [
+            8265.83
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 278791371,
+          "min": 278791371,
+          "max": 278791371,
+          "spread": 0,
+          "mean": 278791371,
+          "values": [
+            278791371
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 107479040,
+          "min": 107479040,
+          "max": 107479040,
+          "spread": 0,
+          "mean": 107479040,
+          "values": [
+            107479040
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 386270411,
+          "min": 386270411,
+          "max": 386270411,
+          "spread": 0,
+          "mean": 386270411,
+          "values": [
+            386270411
+          ]
+        },
+        "coldStartMS": {
+          "median": 15263,
+          "min": 15263,
+          "max": 15263,
+          "spread": 0,
+          "mean": 15263,
+          "values": [
+            15263
+          ]
+        },
+        "coldWallMS": {
+          "median": 14406.064999997616,
+          "min": 14406.064999997616,
+          "max": 14406.064999997616,
+          "spread": 0,
+          "mean": 14406.064999997616,
+          "values": [
+            14406.064999997616
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 11622.03,
+          "min": 11622.03,
+          "max": 11622.03,
+          "spread": 0,
+          "mean": 11622.03,
+          "values": [
+            11622.03
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2645.92,
+          "min": 2645.92,
+          "max": 2645.92,
+          "spread": 0,
+          "mean": 2645.92,
+          "values": [
+            2645.92
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 11473.06,
+          "min": 11473.06,
+          "max": 11473.06,
+          "spread": 0,
+          "mean": 11473.06,
+          "values": [
+            11473.06
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 328987040,
+          "min": 328987040,
+          "max": 328987040,
+          "spread": 0,
+          "mean": 328987040,
+          "values": [
+            328987040
+          ]
+        }
+      },
+      "v80Metrics": {
+        "wallMS": {
+          "median": 6223.70000000298,
+          "min": 6223.70000000298,
+          "max": 6223.70000000298,
+          "spread": 0,
+          "mean": 6223.70000000298,
+          "values": [
+            6223.70000000298
+          ]
+        },
+        "synthesisMS": {
+          "median": 6142.3349999934435,
+          "min": 6142.3349999934435,
+          "max": 6142.3349999934435,
+          "spread": 0,
+          "mean": 6142.3349999934435,
+          "values": [
+            6142.3349999934435
+          ]
+        },
+        "realTime": {
+          "median": 1.4180275090839718,
+          "min": 1.4180275090839718,
+          "max": 1.4180275090839718,
+          "spread": 0,
+          "mean": 1.4180275090839718,
+          "values": [
+            1.4180275090839718
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 4719.149999991059,
+          "min": 4719.149999991059,
+          "max": 4719.149999991059,
+          "spread": 0,
+          "mean": 4719.149999991059,
+          "values": [
+            4719.149999991059
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 4718.979999989271,
+          "min": 4718.979999989271,
+          "max": 4718.979999989271,
+          "spread": 0,
+          "mean": 4718.979999989271,
+          "values": [
+            4718.979999989271
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 4770.447,
+          "min": 4770.447,
+          "max": 4770.447,
+          "spread": 0,
+          "mean": 4770.447,
+          "values": [
+            4770.447
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 4830.447,
+          "min": 4830.447,
+          "max": 4830.447,
+          "spread": 0,
+          "mean": 4830.447,
+          "values": [
+            4830.447
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 355597064,
+          "min": 355597064,
+          "max": 355597064,
+          "spread": 0,
+          "mean": 355597064,
+          "values": [
+            355597064
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 108003328,
+          "min": 108003328,
+          "max": 108003328,
+          "spread": 0,
+          "mean": 108003328,
+          "values": [
+            108003328
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 463600392,
+          "min": 463600392,
+          "max": 463600392,
+          "spread": 0,
+          "mean": 463600392,
+          "values": [
+            463600392
+          ]
+        },
+        "coldStartMS": {
+          "median": 10179,
+          "min": 10179,
+          "max": 10179,
+          "spread": 0,
+          "mean": 10179,
+          "values": [
+            10179
+          ]
+        },
+        "coldWallMS": {
+          "median": 9330.040000006557,
+          "min": 9330.040000006557,
+          "max": 9330.040000006557,
+          "spread": 0,
+          "mean": 9330.040000006557,
+          "values": [
+            9330.040000006557
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 6604.679999992251,
+          "min": 6604.679999992251,
+          "max": 6604.679999992251,
+          "spread": 0,
+          "mean": 6604.679999992251,
+          "values": [
+            6604.679999992251
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2585.720000013709,
+          "min": 2585.720000013709,
+          "max": 2585.720000013709,
+          "spread": 0,
+          "mean": 2585.720000013709,
+          "values": [
+            2585.720000013709
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 7616.254999995232,
+          "min": 7616.254999995232,
+          "max": 7616.254999995232,
+          "spread": 0,
+          "mean": 7616.254999995232,
+          "values": [
+            7616.254999995232
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 338660026,
+          "min": 338660026,
+          "max": 338660026,
+          "spread": 0,
+          "mean": 338660026,
+          "values": [
+            338660026
+          ]
+        }
+      },
       "threads": 2,
       "errors": 0,
       "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-2t.json"
     },
     {
       "case": "sentences-8",
-      "baselineMS": 28605.329999998212,
-      "v80MS": 28516.70000000298,
-      "speedup": 1.0031080033803077,
+      "baselineMS": 22270.390000000596,
+      "v80MS": 12725.255000010133,
+      "speedup": 1.7500938095136689,
+      "baselineSynthesisMS": 22152.52,
+      "v80SynthesisMS": 12624.104999989271,
+      "synthesisSpeedup": 1.7547794477326375,
+      "baselineRealTime": 0.82,
+      "v80RealTime": 1.4305964660477197,
       "sameOutput": true,
       "accepted": true,
+      "baselineMetrics": {
+        "wallMS": {
+          "median": 22270.390000000596,
+          "min": 22270.390000000596,
+          "max": 22270.390000000596,
+          "spread": 0,
+          "mean": 22270.390000000596,
+          "values": [
+            22270.390000000596
+          ]
+        },
+        "synthesisMS": {
+          "median": 22152.52,
+          "min": 22152.52,
+          "max": 22152.52,
+          "spread": 0,
+          "mean": 22152.52,
+          "values": [
+            22152.52
+          ]
+        },
+        "realTime": {
+          "median": 0.82,
+          "min": 0.82,
+          "max": 0.82,
+          "spread": 0,
+          "mean": 0.82,
+          "values": [
+            0.82
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 7916.21,
+          "min": 7916.21,
+          "max": 7916.21,
+          "spread": 0,
+          "mean": 7916.21,
+          "values": [
+            7916.21
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 7916.01,
+          "min": 7916.01,
+          "max": 7916.01,
+          "spread": 0,
+          "mean": 7916.01,
+          "values": [
+            7916.01
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 7963.65,
+          "min": 7963.65,
+          "max": 7963.65,
+          "spread": 0,
+          "mean": 7963.65,
+          "values": [
+            7963.65
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 8023.65,
+          "min": 8023.65,
+          "max": 8023.65,
+          "spread": 0,
+          "mean": 8023.65,
+          "values": [
+            8023.65
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 311376231,
+          "min": 311376231,
+          "max": 311376231,
+          "spread": 0,
+          "mean": 311376231,
+          "values": [
+            311376231
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 107479040,
+          "min": 107479040,
+          "max": 107479040,
+          "spread": 0,
+          "mean": 107479040,
+          "values": [
+            107479040
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 418855271,
+          "min": 418855271,
+          "max": 418855271,
+          "spread": 0,
+          "mean": 418855271,
+          "values": [
+            418855271
+          ]
+        },
+        "coldStartMS": {
+          "median": 27871,
+          "min": 27871,
+          "max": 27871,
+          "spread": 0,
+          "mean": 27871,
+          "values": [
+            27871
+          ]
+        },
+        "coldWallMS": {
+          "median": 27033.905000001192,
+          "min": 27033.905000001192,
+          "max": 27033.905000001192,
+          "spread": 0,
+          "mean": 27033.905000001192,
+          "values": [
+            27033.905000001192
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 24306.67,
+          "min": 24306.67,
+          "max": 24306.67,
+          "spread": 0,
+          "mean": 24306.67,
+          "values": [
+            24306.67
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2572.52,
+          "min": 2572.52,
+          "max": 2572.52,
+          "spread": 0,
+          "mean": 2572.52,
+          "values": [
+            2572.52
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 11487.33,
+          "min": 11487.33,
+          "max": 11487.33,
+          "spread": 0,
+          "mean": 11487.33,
+          "values": [
+            11487.33
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 313305400,
+          "min": 313305400,
+          "max": 313305400,
+          "spread": 0,
+          "mean": 313305400,
+          "values": [
+            313305400
+          ]
+        }
+      },
+      "v80Metrics": {
+        "wallMS": {
+          "median": 12725.255000010133,
+          "min": 12725.255000010133,
+          "max": 12725.255000010133,
+          "spread": 0,
+          "mean": 12725.255000010133,
+          "values": [
+            12725.255000010133
+          ]
+        },
+        "synthesisMS": {
+          "median": 12624.104999989271,
+          "min": 12624.104999989271,
+          "max": 12624.104999989271,
+          "spread": 0,
+          "mean": 12624.104999989271,
+          "values": [
+            12624.104999989271
+          ]
+        },
+        "realTime": {
+          "median": 1.4305964660477197,
+          "min": 1.4305964660477197,
+          "max": 1.4305964660477197,
+          "spread": 0,
+          "mean": 1.4305964660477197,
+          "values": [
+            1.4305964660477197
+          ]
+        },
+        "firstPCMToRequestMS": {
+          "median": 4552.489999994636,
+          "min": 4552.489999994636,
+          "max": 4552.489999994636,
+          "spread": 0,
+          "mean": 4552.489999994636,
+          "values": [
+            4552.489999994636
+          ]
+        },
+        "firstAudioAfterInitMS": {
+          "median": 4552.339999988675,
+          "min": 4552.339999988675,
+          "max": 4552.339999988675,
+          "spread": 0,
+          "mean": 4552.339999988675,
+          "values": [
+            4552.339999988675
+          ]
+        },
+        "firstOutputEstimateMS": {
+          "median": 4604.113000001787,
+          "min": 4604.113000001787,
+          "max": 4604.113000001787,
+          "spread": 0,
+          "mean": 4604.113000001787,
+          "values": [
+            4604.113000001787
+          ]
+        },
+        "speechOutputEstimateMS": {
+          "median": 4664.113000001787,
+          "min": 4664.113000001787,
+          "max": 4664.113000001787,
+          "spread": 0,
+          "mean": 4664.113000001787,
+          "values": [
+            4664.113000001787
+          ]
+        },
+        "peakHeapBytes": {
+          "median": 314365432,
+          "min": 314365432,
+          "max": 314365432,
+          "spread": 0,
+          "mean": 314365432,
+          "values": [
+            314365432
+          ]
+        },
+        "peakWasmBytes": {
+          "median": 108003328,
+          "min": 108003328,
+          "max": 108003328,
+          "spread": 0,
+          "mean": 108003328,
+          "values": [
+            108003328
+          ]
+        },
+        "peakCombinedBytes": {
+          "median": 422368760,
+          "min": 422368760,
+          "max": 422368760,
+          "spread": 0,
+          "mean": 422368760,
+          "values": [
+            422368760
+          ]
+        },
+        "coldStartMS": {
+          "median": 16664,
+          "min": 16664,
+          "max": 16664,
+          "spread": 0,
+          "mean": 16664,
+          "values": [
+            16664
+          ]
+        },
+        "coldWallMS": {
+          "median": 15793.409999996424,
+          "min": 15793.409999996424,
+          "max": 15793.409999996424,
+          "spread": 0,
+          "mean": 15793.409999996424,
+          "values": [
+            15793.409999996424
+          ]
+        },
+        "coldSynthesisMS": {
+          "median": 12987.730000004172,
+          "min": 12987.730000004172,
+          "max": 12987.730000004172,
+          "spread": 0,
+          "mean": 12987.730000004172,
+          "values": [
+            12987.730000004172
+          ]
+        },
+        "coldModelInitMS": {
+          "median": 2666.640000000596,
+          "min": 2666.640000000596,
+          "max": 2666.640000000596,
+          "spread": 0,
+          "mean": 2666.640000000596,
+          "values": [
+            2666.640000000596
+          ]
+        },
+        "coldFirstAudioMS": {
+          "median": 7738.949999988079,
+          "min": 7738.949999988079,
+          "max": 7738.949999988079,
+          "spread": 0,
+          "mean": 7738.949999988079,
+          "values": [
+            7738.949999988079
+          ]
+        },
+        "coldPeakHeapBytes": {
+          "median": 338683866,
+          "min": 338683866,
+          "max": 338683866,
+          "spread": 0,
+          "mean": 338683866,
+          "values": [
+            338683866
+          ]
+        }
+      },
       "threads": 2,
       "errors": 0,
       "output": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v8.0\\V8.4-Sentences-2t.json"
     }
   ],
-  "acceptedCount": 5,
+  "acceptedCount": 8,
   "total": 8
 }

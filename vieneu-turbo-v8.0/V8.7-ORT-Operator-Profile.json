@@ -1,0 +1,284 @@
+{
+  "format": "v87-ort-operator-profile-v1",
+  "timestamp": "2026-12-23T21:14:56.882Z",
+  "model": "Turbo-B-GPU-V6.1 acoustic.bin",
+  "runtime": "ORT Web 1.31.1 WASM CPU, one thread",
+  "input": "real acoustic model, deterministic 768-d token embeddings, one prefill plus five sequential KV steps",
+  "nodeEvents": 420,
+  "sessionEvents": [
+    {
+      "name": "model_loading_array",
+      "durationUS": 30153
+    },
+    {
+      "name": "session_initialization",
+      "durationUS": 234932
+    },
+    {
+      "name": "SequentialExecutor::Execute",
+      "durationUS": 35910
+    },
+    {
+      "name": "model_run",
+      "durationUS": 38945
+    },
+    {
+      "name": "SequentialExecutor::Execute",
+      "durationUS": 4924
+    },
+    {
+      "name": "model_run",
+      "durationUS": 4974
+    },
+    {
+      "name": "SequentialExecutor::Execute",
+      "durationUS": 4028
+    },
+    {
+      "name": "model_run",
+      "durationUS": 4064
+    },
+    {
+      "name": "SequentialExecutor::Execute",
+      "durationUS": 2752
+    },
+    {
+      "name": "model_run",
+      "durationUS": 2782
+    },
+    {
+      "name": "SequentialExecutor::Execute",
+      "durationUS": 2660
+    },
+    {
+      "name": "model_run",
+      "durationUS": 2692
+    },
+    {
+      "name": "SequentialExecutor::Execute",
+      "durationUS": 3297
+    },
+    {
+      "name": "model_run",
+      "durationUS": 3334
+    }
+  ],
+  "operators": [
+    {
+      "op": "DynamicQuantizeMatMul",
+      "calls": 18,
+      "totalUS": 9672,
+      "maxUS": 4709,
+      "totalMS": 9.672,
+      "maxMS": 4.709
+    },
+    {
+      "op": "MatMulIntegerToFloat",
+      "calls": 12,
+      "totalUS": 8189,
+      "maxUS": 1991,
+      "totalMS": 8.189,
+      "maxMS": 1.991
+    },
+    {
+      "op": "Cast",
+      "calls": 6,
+      "totalUS": 3763,
+      "maxUS": 3655,
+      "totalMS": 3.763,
+      "maxMS": 3.655
+    },
+    {
+      "op": "Gather",
+      "calls": 36,
+      "totalUS": 2805,
+      "maxUS": 2157,
+      "totalMS": 2.805,
+      "maxMS": 2.157
+    },
+    {
+      "op": "SimplifiedLayerNormalization",
+      "calls": 24,
+      "totalUS": 2698,
+      "maxUS": 2130,
+      "totalMS": 2.698,
+      "maxMS": 2.13
+    },
+    {
+      "op": "Split",
+      "calls": 6,
+      "totalUS": 2184,
+      "maxUS": 1996,
+      "totalMS": 2.184,
+      "maxMS": 1.996
+    },
+    {
+      "op": "ReduceMean",
+      "calls": 6,
+      "totalUS": 2155,
+      "maxUS": 2036,
+      "totalMS": 2.155,
+      "maxMS": 2.036
+    },
+    {
+      "op": "Add",
+      "calls": 42,
+      "totalUS": 1941,
+      "maxUS": 676,
+      "totalMS": 1.941,
+      "maxMS": 0.676
+    },
+    {
+      "op": "Concat",
+      "calls": 24,
+      "totalUS": 1888,
+      "maxUS": 1221,
+      "totalMS": 1.888,
+      "maxMS": 1.221
+    },
+    {
+      "op": "Slice",
+      "calls": 6,
+      "totalUS": 1802,
+      "maxUS": 1654,
+      "totalMS": 1.802,
+      "maxMS": 1.654
+    },
+    {
+      "op": "Transpose",
+      "calls": 30,
+      "totalUS": 1496,
+      "maxUS": 817,
+      "totalMS": 1.496,
+      "maxMS": 0.817
+    },
+    {
+      "op": "MatMul",
+      "calls": 12,
+      "totalUS": 1477,
+      "maxUS": 1162,
+      "totalMS": 1.477,
+      "maxMS": 1.162
+    },
+    {
+      "op": "Pow",
+      "calls": 6,
+      "totalUS": 1223,
+      "maxUS": 1110,
+      "totalMS": 1.223,
+      "maxMS": 1.11
+    },
+    {
+      "op": "Unsqueeze",
+      "calls": 42,
+      "totalUS": 949,
+      "maxUS": 294,
+      "totalMS": 0.949,
+      "maxMS": 0.294
+    },
+    {
+      "op": "Where",
+      "calls": 6,
+      "totalUS": 793,
+      "maxUS": 675,
+      "totalMS": 0.793,
+      "maxMS": 0.675
+    },
+    {
+      "op": "Mul",
+      "calls": 24,
+      "totalUS": 761,
+      "maxUS": 168,
+      "totalMS": 0.761,
+      "maxMS": 0.168
+    },
+    {
+      "op": "Range",
+      "calls": 12,
+      "totalUS": 688,
+      "maxUS": 478,
+      "totalMS": 0.688,
+      "maxMS": 0.478
+    },
+    {
+      "op": "Squeeze",
+      "calls": 18,
+      "totalUS": 675,
+      "maxUS": 346,
+      "totalMS": 0.675,
+      "maxMS": 0.346
+    },
+    {
+      "op": "QuickGelu",
+      "calls": 6,
+      "totalUS": 604,
+      "maxUS": 481,
+      "totalMS": 0.604,
+      "maxMS": 0.481
+    },
+    {
+      "op": "Softmax",
+      "calls": 6,
+      "totalUS": 580,
+      "maxUS": 494,
+      "totalMS": 0.58,
+      "maxMS": 0.494
+    },
+    {
+      "op": "Reshape",
+      "calls": 12,
+      "totalUS": 524,
+      "maxUS": 331,
+      "totalMS": 0.524,
+      "maxMS": 0.331
+    },
+    {
+      "op": "Sqrt",
+      "calls": 18,
+      "totalUS": 456,
+      "maxUS": 164,
+      "totalMS": 0.456,
+      "maxMS": 0.164
+    },
+    {
+      "op": "Shape",
+      "calls": 18,
+      "totalUS": 414,
+      "maxUS": 155,
+      "totalMS": 0.414,
+      "maxMS": 0.155
+    },
+    {
+      "op": "Div",
+      "calls": 12,
+      "totalUS": 374,
+      "maxUS": 93,
+      "totalMS": 0.374,
+      "maxMS": 0.093
+    },
+    {
+      "op": "DynamicQuantizeLinear",
+      "calls": 6,
+      "totalUS": 316,
+      "maxUS": 216,
+      "totalMS": 0.316,
+      "maxMS": 0.216
+    },
+    {
+      "op": "ConstantOfShape",
+      "calls": 6,
+      "totalUS": 314,
+      "maxUS": 250,
+      "totalMS": 0.314,
+      "maxMS": 0.25
+    },
+    {
+      "op": "LessOrEqual",
+      "calls": 6,
+      "totalUS": 163,
+      "maxUS": 80,
+      "totalMS": 0.163,
+      "maxMS": 0.08
+    }
+  ]
+}

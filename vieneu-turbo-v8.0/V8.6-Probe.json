@@ -1,0 +1,2027 @@
+{
+  "format": "v86-layout-compiler-probe-v1",
+  "timestamp": "2026-12-23T20:59:07.532Z",
+  "note": "Real compact weights derived in memory; downloads remain compressed. Node probe only; browser end-to-end gate required before adoption.",
+  "referenceWasm": "cpu81.wasm",
+  "rows": [
+    {
+      "wasm": "cpu81.wasm",
+      "reference": true,
+      "wasmBytes": 8606,
+      "flags": 0,
+      "layout": "packed",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.9678000000000111,
+      "prepareLayoutMS": 0,
+      "extraBytes": 0,
+      "memoryBytes": 107479040,
+      "promptMedianMS": 644.4007999999994,
+      "promptSpreadMS": 31.016599999999016,
+      "genMedianMS": 619.7251999999999,
+      "genSpreadMS": 44.46009999999933,
+      "totalMedianMS": 1266.8005999999996,
+      "totalSpreadMS": 75.47669999999835,
+      "runs": [
+        {
+          "promptMS": 621.2564000000002,
+          "genMS": 600.0280000000002,
+          "totalMS": 1221.2844000000005
+        },
+        {
+          "promptMS": 647.0753999999997,
+          "genMS": 619.7251999999999,
+          "totalMS": 1266.8005999999996
+        },
+        {
+          "promptMS": 652.2729999999992,
+          "genMS": 644.4880999999996,
+          "totalMS": 1296.7610999999988
+        },
+        {
+          "promptMS": 644.4007999999994,
+          "genMS": 643.0725000000002,
+          "totalMS": 1287.4732999999997
+        },
+        {
+          "promptMS": 626.1650000000009,
+          "genMS": 609.698699999999,
+          "totalMS": 1235.8636999999999
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 0,
+      "layout": "packed",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.8906999999999243,
+      "prepareLayoutMS": 0,
+      "extraBytes": 0,
+      "memoryBytes": 107479040,
+      "promptMedianMS": 623.5276999999987,
+      "promptSpreadMS": 64.70480000000134,
+      "genMedianMS": 609.2520000000004,
+      "genSpreadMS": 27.79659999999967,
+      "totalMedianMS": 1238.1480999999985,
+      "totalSpreadMS": 68.64720000000125,
+      "runs": [
+        {
+          "promptMS": 612.3917000000001,
+          "genMS": 588.7522000000008,
+          "totalMS": 1201.143900000001
+        },
+        {
+          "promptMS": 595.8343000000004,
+          "genMS": 616.5488000000005,
+          "totalMS": 1212.383100000001
+        },
+        {
+          "promptMS": 623.5276999999987,
+          "genMS": 614.6203999999998,
+          "totalMS": 1238.1480999999985
+        },
+        {
+          "promptMS": 660.5391000000018,
+          "genMS": 609.2520000000004,
+          "totalMS": 1269.7911000000022
+        },
+        {
+          "promptMS": 642.6287000000011,
+          "genMS": 599.4459999999999,
+          "totalMS": 1242.074700000001
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 1,
+      "layout": "predecode3",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.637300000002142,
+      "prepareLayoutMS": 25.036599999999453,
+      "extraBytes": 42467328,
+      "memoryBytes": 149946368,
+      "promptMedianMS": 628.5702999999994,
+      "promptSpreadMS": 57.67830000000322,
+      "genMedianMS": 497.6642000000029,
+      "genSpreadMS": 68.92929999999978,
+      "totalMedianMS": 1133.6187000000027,
+      "totalSpreadMS": 97.91920000000027,
+      "runs": [
+        {
+          "promptMS": 628.5702999999994,
+          "genMS": 463.13400000000183,
+          "totalMS": 1091.7043000000012
+        },
+        {
+          "promptMS": 621.875,
+          "genMS": 460.7530000000006,
+          "totalMS": 1082.6280000000006
+        },
+        {
+          "promptMS": 635.9544999999998,
+          "genMS": 497.6642000000029,
+          "totalMS": 1133.6187000000027
+        },
+        {
+          "promptMS": 624.7586999999985,
+          "genMS": 529.6823000000004,
+          "totalMS": 1154.440999999999
+        },
+        {
+          "promptMS": 679.5533000000032,
+          "genMS": 500.99389999999767,
+          "totalMS": 1180.5472000000009
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 17,
+      "layout": "predecode3+fp32-g1",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6577999999972235,
+      "prepareLayoutMS": 21.741399999998976,
+      "extraBytes": 77070336,
+      "memoryBytes": 184549376,
+      "promptMedianMS": 631.1409000000058,
+      "promptSpreadMS": 18.9829000000027,
+      "genMedianMS": 482.8223999999973,
+      "genSpreadMS": 86.21489999999176,
+      "totalMedianMS": 1113.963300000003,
+      "totalSpreadMS": 105.19779999999446,
+      "runs": [
+        {
+          "promptMS": 633.4701999999961,
+          "genMS": 494.8229000000065,
+          "totalMS": 1128.2931000000026
+        },
+        {
+          "promptMS": 631.1409000000058,
+          "genMS": 482.8223999999973,
+          "totalMS": 1113.963300000003
+        },
+        {
+          "promptMS": 625.468200000003,
+          "genMS": 481.71689999999944,
+          "totalMS": 1107.1851000000024
+        },
+        {
+          "promptMS": 618.7341000000015,
+          "genMS": 475.2954000000027,
+          "totalMS": 1094.0295000000042
+        },
+        {
+          "promptMS": 637.7170000000042,
+          "genMS": 561.5102999999945,
+          "totalMS": 1199.2272999999986
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 33,
+      "layout": "predecode3+fp32-g2",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6995999999999185,
+      "prepareLayoutMS": 34.482499999998254,
+      "extraBytes": 117964800,
+      "memoryBytes": 225443840,
+      "promptMedianMS": 651.6618000000017,
+      "promptSpreadMS": 33.98769999999786,
+      "genMedianMS": 469.34240000000136,
+      "genSpreadMS": 30.155299999998533,
+      "totalMedianMS": 1125.9277000000002,
+      "totalSpreadMS": 43.943299999999,
+      "runs": [
+        {
+          "promptMS": 637.8960999999981,
+          "genMS": 468.7945000000036,
+          "totalMS": 1106.6906000000017
+        },
+        {
+          "promptMS": 671.883799999996,
+          "genMS": 478.75010000000475,
+          "totalMS": 1150.6339000000007
+        },
+        {
+          "promptMS": 656.5852999999988,
+          "genMS": 469.34240000000136,
+          "totalMS": 1125.9277000000002
+        },
+        {
+          "promptMS": 651.6618000000017,
+          "genMS": 462.31960000000254,
+          "totalMS": 1113.9814000000042
+        },
+        {
+          "promptMS": 644.8415999999997,
+          "genMS": 492.47490000000107,
+          "totalMS": 1137.3165000000008
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 49,
+      "layout": "predecode3+fp32-g3",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 1.2836999999999534,
+      "prepareLayoutMS": 31.313899999993737,
+      "extraBytes": 99090432,
+      "memoryBytes": 206569472,
+      "promptMedianMS": 663.2295999999988,
+      "promptSpreadMS": 39.553399999997055,
+      "genMedianMS": 476.99379999999655,
+      "genSpreadMS": 18.541000000004715,
+      "totalMedianMS": 1138.0377000000008,
+      "totalSpreadMS": 48.339899999999034,
+      "runs": [
+        {
+          "promptMS": 663.2295999999988,
+          "genMS": 472.0216999999975,
+          "totalMS": 1135.2512999999963
+        },
+        {
+          "promptMS": 682.4683999999979,
+          "genMS": 485.78029999999853,
+          "totalMS": 1168.2486999999965
+        },
+        {
+          "promptMS": 664.5742000000027,
+          "genMS": 473.463499999998,
+          "totalMS": 1138.0377000000008
+        },
+        {
+          "promptMS": 642.9150000000009,
+          "genMS": 476.99379999999655,
+          "totalMS": 1119.9087999999974
+        },
+        {
+          "promptMS": 653.3931999999986,
+          "genMS": 490.5627000000022,
+          "totalMS": 1143.9559000000008
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 65,
+      "layout": "predecode3+fp32-g4",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 1.0291999999972177,
+      "prepareLayoutMS": 31.961300000002666,
+      "extraBytes": 111673344,
+      "memoryBytes": 219152384,
+      "promptMedianMS": 659.6273999999976,
+      "promptSpreadMS": 40.15520000000106,
+      "genMedianMS": 527.5085000000036,
+      "genSpreadMS": 28.63820000000851,
+      "totalMedianMS": 1186.067799999997,
+      "totalSpreadMS": 57.31289999999717,
+      "runs": [
+        {
+          "promptMS": 682.5005999999994,
+          "genMS": 541.9018999999971,
+          "totalMS": 1224.4024999999965
+        },
+        {
+          "promptMS": 642.3453999999983,
+          "genMS": 524.744200000001,
+          "totalMS": 1167.0895999999993
+        },
+        {
+          "promptMS": 658.5592999999935,
+          "genMS": 527.5085000000036,
+          "totalMS": 1186.067799999997
+        },
+        {
+          "promptMS": 661.575499999999,
+          "genMS": 521.7794999999969,
+          "totalMS": 1183.354999999996
+        },
+        {
+          "promptMS": 659.6273999999976,
+          "genMS": 550.4177000000054,
+          "totalMS": 1210.045100000003
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 81,
+      "layout": "predecode3+fp32-g5",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.9841000000014901,
+      "prepareLayoutMS": 24.916700000001583,
+      "extraBytes": 70778880,
+      "memoryBytes": 178257920,
+      "promptMedianMS": 675.6928000000044,
+      "promptSpreadMS": 53.189400000002934,
+      "genMedianMS": 526.7204000000056,
+      "genSpreadMS": 98.67029999999795,
+      "totalMedianMS": 1189.5115000000078,
+      "totalSpreadMS": 144.20870000000286,
+      "runs": [
+        {
+          "promptMS": 697.6546000000089,
+          "genMS": 602.27429999999,
+          "totalMS": 1299.928899999999
+        },
+        {
+          "promptMS": 704.4459999999963,
+          "genMS": 531.6710000000021,
+          "totalMS": 1236.1169999999984
+        },
+        {
+          "promptMS": 675.6928000000044,
+          "genMS": 503.6039999999921,
+          "totalMS": 1179.2967999999964
+        },
+        {
+          "promptMS": 651.2565999999933,
+          "genMS": 504.46360000000277,
+          "totalMS": 1155.720199999996
+        },
+        {
+          "promptMS": 662.7911000000022,
+          "genMS": 526.7204000000056,
+          "totalMS": 1189.5115000000078
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 97,
+      "layout": "predecode3+fp32-g6",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6301000000094064,
+      "prepareLayoutMS": 37.142399999997,
+      "extraBytes": 117964800,
+      "memoryBytes": 225443840,
+      "promptMedianMS": 640.2281000000075,
+      "promptSpreadMS": 34.31649999998626,
+      "genMedianMS": 441.12399999999616,
+      "genSpreadMS": 48.601699999999255,
+      "totalMedianMS": 1076.5221999999922,
+      "totalSpreadMS": 59.41500000000815,
+      "runs": [
+        {
+          "promptMS": 615.2462000000087,
+          "genMS": 461.15389999999024,
+          "totalMS": 1076.400099999999
+        },
+        {
+          "promptMS": 640.2281000000075,
+          "genMS": 475.04959999999846,
+          "totalMS": 1115.277700000006
+        },
+        {
+          "promptMS": 648.0258999999933,
+          "genMS": 441.12399999999616,
+          "totalMS": 1089.1498999999894
+        },
+        {
+          "promptMS": 649.562699999995,
+          "genMS": 426.9594999999972,
+          "totalMS": 1076.5221999999922
+        },
+        {
+          "promptMS": 629.4147999999986,
+          "genMS": 426.4478999999992,
+          "totalMS": 1055.8626999999979
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 273,
+      "layout": "predecode3+fp16-g1",
+      "matched": false,
+      "maxAbsDiff": 0.09934232104569674,
+      "mismatchCount": 768,
+      "digest": "622490b5c24ebbb2",
+      "prepareExpandMS": 0.6313000000081956,
+      "prepareLayoutMS": 24.98070000000007,
+      "extraBytes": 59768832,
+      "memoryBytes": 167247872,
+      "promptMedianMS": 636.207699999999,
+      "promptSpreadMS": 40.4829000000027,
+      "genMedianMS": 711.6880999999994,
+      "genSpreadMS": 39.29799999999523,
+      "totalMedianMS": 1350.3977999999915,
+      "totalSpreadMS": 75.67230000000563,
+      "runs": [
+        {
+          "promptMS": 627.7595000000001,
+          "genMS": 692.4637000000075,
+          "totalMS": 1320.2232000000076
+        },
+        {
+          "promptMS": 636.207699999999,
+          "genMS": 714.1900999999925,
+          "totalMS": 1350.3977999999915
+        },
+        {
+          "promptMS": 657.7081999999937,
+          "genMS": 731.7617000000027,
+          "totalMS": 1389.4698999999964
+        },
+        {
+          "promptMS": 641.2390000000014,
+          "genMS": 711.6880999999994,
+          "totalMS": 1352.9271000000008
+        },
+        {
+          "promptMS": 617.225299999991,
+          "genMS": 696.5722999999998,
+          "totalMS": 1313.7975999999908
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 289,
+      "layout": "predecode3+fp16-g2",
+      "matched": false,
+      "maxAbsDiff": 0.15892375260591507,
+      "mismatchCount": 768,
+      "digest": "2a381a580c99aee7",
+      "prepareExpandMS": 0.6132999999972526,
+      "prepareLayoutMS": 35.69169999999576,
+      "extraBytes": 80216064,
+      "memoryBytes": 187695104,
+      "promptMedianMS": 649.7449999999953,
+      "promptSpreadMS": 57.07600000001548,
+      "genMedianMS": 952.4302000000025,
+      "genSpreadMS": 30.801699999996345,
+      "totalMedianMS": 1595.3626999999979,
+      "totalSpreadMS": 50.03320000000531,
+      "runs": [
+        {
+          "promptMS": 649.7449999999953,
+          "genMS": 960.7033999999985,
+          "totalMS": 1610.4483999999939
+        },
+        {
+          "promptMS": 685.4263000000064,
+          "genMS": 952.4302000000025,
+          "totalMS": 1637.856500000009
+        },
+        {
+          "promptMS": 647.6217999999935,
+          "genMS": 947.7409000000043,
+          "totalMS": 1595.3626999999979
+        },
+        {
+          "promptMS": 628.350299999991,
+          "genMS": 959.4730000000127,
+          "totalMS": 1587.8233000000037
+        },
+        {
+          "promptMS": 661.7225000000035,
+          "genMS": 929.9017000000022,
+          "totalMS": 1591.6242000000057
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 353,
+      "layout": "predecode3+fp16-g6",
+      "matched": false,
+      "maxAbsDiff": 0.15892375260591507,
+      "mismatchCount": 768,
+      "digest": "2a381a580c99aee7",
+      "prepareExpandMS": 0.6350000000093132,
+      "prepareLayoutMS": 34.00690000000759,
+      "extraBytes": 80216064,
+      "memoryBytes": 187695104,
+      "promptMedianMS": 647.6975999999995,
+      "promptSpreadMS": 43.14519999999902,
+      "genMedianMS": 919.8803000000044,
+      "genSpreadMS": 38.42389999999432,
+      "totalMedianMS": 1585.8285000000033,
+      "totalSpreadMS": 52.93889999999374,
+      "runs": [
+        {
+          "promptMS": 680.2684000000008,
+          "genMS": 919.8803000000044,
+          "totalMS": 1600.1487000000052
+        },
+        {
+          "promptMS": 637.1232000000018,
+          "genMS": 910.0866000000096,
+          "totalMS": 1547.2098000000115
+        },
+        {
+          "promptMS": 642.1416000000027,
+          "genMS": 921.2200000000012,
+          "totalMS": 1563.3616000000038
+        },
+        {
+          "promptMS": 647.6975999999995,
+          "genMS": 948.510500000004,
+          "totalMS": 1596.2081000000035
+        },
+        {
+          "promptMS": 666.8074000000051,
+          "genMS": 919.0210999999981,
+          "totalMS": 1585.8285000000033
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 529,
+      "layout": "predecode3+int8-g1",
+      "matched": false,
+      "maxAbsDiff": 0.09751125145703554,
+      "mismatchCount": 768,
+      "digest": "c4aa1ecc3e5486e8",
+      "prepareExpandMS": 0.6319000000075903,
+      "prepareLayoutMS": 48.597300000008545,
+      "extraBytes": 51153920,
+      "memoryBytes": 158662656,
+      "promptMedianMS": 616.1168000000034,
+      "promptSpreadMS": 12.37489999999525,
+      "genMedianMS": 458.7884000000049,
+      "genSpreadMS": 15.118000000002212,
+      "totalMedianMS": 1074.9052000000083,
+      "totalSpreadMS": 24.6701999999932,
+      "runs": [
+        {
+          "promptMS": 616.1168000000034,
+          "genMS": 458.7884000000049,
+          "totalMS": 1074.9052000000083
+        },
+        {
+          "promptMS": 618.5308999999979,
+          "genMS": 463.2777999999962,
+          "totalMS": 1081.8086999999941
+        },
+        {
+          "promptMS": 606.1560000000027,
+          "genMS": 450.98249999999825,
+          "totalMS": 1057.138500000001
+        },
+        {
+          "promptMS": 616.1682000000001,
+          "genMS": 463.6186000000016,
+          "totalMS": 1079.7868000000017
+        },
+        {
+          "promptMS": 611.5406000000075,
+          "genMS": 448.5005999999994,
+          "totalMS": 1060.041200000007
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 545,
+      "layout": "predecode3+int8-g2",
+      "matched": false,
+      "maxAbsDiff": 0.16038961336016655,
+      "mismatchCount": 768,
+      "digest": "c5953ca002d6541b",
+      "prepareExpandMS": 0.6511999999929685,
+      "prepareLayoutMS": 83.6472999999969,
+      "extraBytes": 61440000,
+      "memoryBytes": 168951808,
+      "promptMedianMS": 620.9586000000127,
+      "promptSpreadMS": 59.704100000002654,
+      "genMedianMS": 414.4759999999951,
+      "genSpreadMS": 30.462200000009034,
+      "totalMedianMS": 1028.4075000000012,
+      "totalSpreadMS": 89.24880000000121,
+      "runs": [
+        {
+          "promptMS": 665.6747000000032,
+          "genMS": 437.91109999999753,
+          "totalMS": 1103.5858000000007
+        },
+        {
+          "promptMS": 646.1755000000121,
+          "genMS": 416.19860000000335,
+          "totalMS": 1062.3741000000155
+        },
+        {
+          "promptMS": 620.9586000000127,
+          "genMS": 407.4488999999885,
+          "totalMS": 1028.4075000000012
+        },
+        {
+          "promptMS": 605.9706000000006,
+          "genMS": 408.366399999999,
+          "totalMS": 1014.3369999999995
+        },
+        {
+          "promptMS": 608.9671999999846,
+          "genMS": 414.4759999999951,
+          "totalMS": 1023.4431999999797
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 609,
+      "layout": "predecode3+int8-g6",
+      "matched": false,
+      "maxAbsDiff": 0.16038961336016655,
+      "mismatchCount": 768,
+      "digest": "c5953ca002d6541b",
+      "prepareExpandMS": 0.6178000000072643,
+      "prepareLayoutMS": 82.19810000000871,
+      "extraBytes": 61440000,
+      "memoryBytes": 168951808,
+      "promptMedianMS": 626.2068999999901,
+      "promptSpreadMS": 38.434900000022026,
+      "genMedianMS": 422.1720000000205,
+      "genSpreadMS": 44.928599999984726,
+      "totalMedianMS": 1059.0585999999894,
+      "totalSpreadMS": 71.7949999999837,
+      "runs": [
+        {
+          "promptMS": 608.5146999999997,
+          "genMS": 422.1720000000205,
+          "totalMS": 1030.6867000000202
+        },
+        {
+          "promptMS": 626.2068999999901,
+          "genMS": 432.85169999999925,
+          "totalMS": 1059.0585999999894
+        },
+        {
+          "promptMS": 643.2829999999958,
+          "genMS": 459.1987000000081,
+          "totalMS": 1102.481700000004
+        },
+        {
+          "promptMS": 646.9496000000217,
+          "genMS": 417.66559999997844,
+          "totalMS": 1064.6152000000002
+        },
+        {
+          "promptMS": 617.2301999999909,
+          "genMS": 414.2701000000234,
+          "totalMS": 1031.5003000000142
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 785,
+      "layout": "predecode3+hybrid-g1",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6679999999760184,
+      "prepareLayoutMS": 19.831099999981234,
+      "extraBytes": 77070336,
+      "memoryBytes": 184549376,
+      "promptMedianMS": 649.0774999999849,
+      "promptSpreadMS": 82.91039999999339,
+      "genMedianMS": 486.89180000001215,
+      "genSpreadMS": 80.3640000000014,
+      "totalMedianMS": 1135.969299999997,
+      "totalSpreadMS": 146.35500000001048,
+      "runs": [
+        {
+          "promptMS": 622.1578000000154,
+          "genMS": 471.45859999998356,
+          "totalMS": 1093.616399999999
+        },
+        {
+          "promptMS": 613.0187999999907,
+          "genMS": 467.5491000000038,
+          "totalMS": 1080.5678999999946
+        },
+        {
+          "promptMS": 649.0774999999849,
+          "genMS": 486.89180000001215,
+          "totalMS": 1135.969299999997
+        },
+        {
+          "promptMS": 695.9291999999841,
+          "genMS": 530.9937000000209,
+          "totalMS": 1226.922900000005
+        },
+        {
+          "promptMS": 666.2090000000026,
+          "genMS": 547.9131000000052,
+          "totalMS": 1214.1221000000078
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 801,
+      "layout": "predecode3+hybrid-g2",
+      "matched": false,
+      "maxAbsDiff": 0.2509395144879818,
+      "mismatchCount": 768,
+      "digest": "28c704f1ae7c732e",
+      "prepareExpandMS": 0.6621000000159256,
+      "prepareLayoutMS": 34.34169999998994,
+      "extraBytes": 83361792,
+      "memoryBytes": 190840832,
+      "promptMedianMS": 697.1526000000013,
+      "promptSpreadMS": 28.7103000000061,
+      "genMedianMS": 954.8138000000035,
+      "genSpreadMS": 94.8122999999905,
+      "totalMedianMS": 1651.0505999999878,
+      "totalSpreadMS": 111.87109999998938,
+      "runs": [
+        {
+          "promptMS": 708.5179000000062,
+          "genMS": 942.5326999999816,
+          "totalMS": 1651.0505999999878
+        },
+        {
+          "promptMS": 683.344299999997,
+          "genMS": 959.5567999999912,
+          "totalMS": 1642.9010999999882
+        },
+        {
+          "promptMS": 697.1526000000013,
+          "genMS": 999.5806999999913,
+          "totalMS": 1696.7332999999926
+        },
+        {
+          "promptMS": 708.8041000000085,
+          "genMS": 954.8138000000035,
+          "totalMS": 1663.617900000012
+        },
+        {
+          "promptMS": 680.0938000000024,
+          "genMS": 904.7684000000008,
+          "totalMS": 1584.8622000000032
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-base.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 833,
+      "layout": "predecode3+hybrid-g4",
+      "matched": false,
+      "maxAbsDiff": 0.0999163337983191,
+      "mismatchCount": 768,
+      "digest": "2ea3a50793015377",
+      "prepareExpandMS": 0.6387000000104308,
+      "prepareLayoutMS": 30.365500000014435,
+      "extraBytes": 94371840,
+      "memoryBytes": 201850880,
+      "promptMedianMS": 664.1259000000136,
+      "promptSpreadMS": 232.27040000000852,
+      "genMedianMS": 750.7545999999857,
+      "genSpreadMS": 51.20649999997113,
+      "totalMedianMS": 1415.9582999999984,
+      "totalSpreadMS": 265.31259999997565,
+      "runs": [
+        {
+          "promptMS": 644.4220999999961,
+          "genMS": 735.2712000000174,
+          "totalMS": 1379.6933000000136
+        },
+        {
+          "promptMS": 664.1259000000136,
+          "genMS": 768.0719999999856,
+          "totalMS": 1432.1978999999992
+        },
+        {
+          "promptMS": 876.6925000000047,
+          "genMS": 767.6203999999852,
+          "totalMS": 1644.31289999999
+        },
+        {
+          "promptMS": 665.2037000000128,
+          "genMS": 750.7545999999857,
+          "totalMS": 1415.9582999999984
+        },
+        {
+          "promptMS": 662.1347999999998,
+          "genMS": 716.8655000000144,
+          "totalMS": 1379.0003000000142
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-lto.wasm",
+      "reference": false,
+      "wasmBytes": 17403,
+      "flags": 0,
+      "layout": "packed",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.9242000000085682,
+      "prepareLayoutMS": 0,
+      "extraBytes": 0,
+      "memoryBytes": 107479040,
+      "promptMedianMS": 682.869399999996,
+      "promptSpreadMS": 215.54760000001988,
+      "genMedianMS": 671.7623000000021,
+      "genSpreadMS": 201.75119999996969,
+      "totalMedianMS": 1319.266100000008,
+      "totalSpreadMS": 384.8841999999713,
+      "runs": [
+        {
+          "promptMS": 682.869399999996,
+          "genMS": 636.3967000000121,
+          "totalMS": 1319.266100000008
+        },
+        {
+          "promptMS": 856.3960000000079,
+          "genMS": 824.0443999999843,
+          "totalMS": 1680.4403999999922
+        },
+        {
+          "promptMS": 640.848399999988,
+          "genMS": 671.7623000000021,
+          "totalMS": 1312.6106999999902
+        },
+        {
+          "promptMS": 673.2630000000063,
+          "genMS": 622.2932000000146,
+          "totalMS": 1295.556200000021
+        },
+        {
+          "promptMS": 690.3781000000017,
+          "genMS": 673.9023999999918,
+          "totalMS": 1364.2804999999935
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-lto.wasm",
+      "reference": false,
+      "wasmBytes": 17403,
+      "flags": 1,
+      "layout": "predecode3",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6308000000135507,
+      "prepareLayoutMS": 25.59409999998752,
+      "extraBytes": 42467328,
+      "memoryBytes": 149946368,
+      "promptMedianMS": 645.200600000011,
+      "promptSpreadMS": 32.22860000000219,
+      "genMedianMS": 497.62100000001374,
+      "genSpreadMS": 32.34890000001178,
+      "totalMedianMS": 1142.8216000000248,
+      "totalSpreadMS": 46.565299999987474,
+      "runs": [
+        {
+          "promptMS": 654.449799999973,
+          "genMS": 512.7270000000135,
+          "totalMS": 1167.1767999999865
+        },
+        {
+          "promptMS": 645.200600000011,
+          "genMS": 497.62100000001374,
+          "totalMS": 1142.8216000000248
+        },
+        {
+          "promptMS": 674.1418999999878,
+          "genMS": 497.7658999999985,
+          "totalMS": 1171.9077999999863
+        },
+        {
+          "promptMS": 645.1162000000186,
+          "genMS": 480.3781000000017,
+          "totalMS": 1125.4943000000203
+        },
+        {
+          "promptMS": 641.9132999999856,
+          "genMS": 483.4292000000132,
+          "totalMS": 1125.3424999999988
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-lto.wasm",
+      "reference": false,
+      "wasmBytes": 17403,
+      "flags": 17,
+      "layout": "predecode3+fp32-g1",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.78080000000773,
+      "prepareLayoutMS": 21.36549999998533,
+      "extraBytes": 77070336,
+      "memoryBytes": 184549376,
+      "promptMedianMS": 667.4396999999881,
+      "promptSpreadMS": 42.41820000001462,
+      "genMedianMS": 515.2067999999854,
+      "genSpreadMS": 53.05139999999665,
+      "totalMedianMS": 1196.5229999999865,
+      "totalSpreadMS": 80.92300000000978,
+      "runs": [
+        {
+          "promptMS": 667.4396999999881,
+          "genMS": 491.22909999999683,
+          "totalMS": 1158.668799999985
+        },
+        {
+          "promptMS": 681.2502000000095,
+          "genMS": 515.3738999999769,
+          "totalMS": 1196.6240999999864
+        },
+        {
+          "promptMS": 666.940900000016,
+          "genMS": 544.2804999999935,
+          "totalMS": 1211.2214000000095
+        },
+        {
+          "promptMS": 681.3162000000011,
+          "genMS": 515.2067999999854,
+          "totalMS": 1196.5229999999865
+        },
+        {
+          "promptMS": 638.8979999999865,
+          "genMS": 491.4004000000132,
+          "totalMS": 1130.2983999999997
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-lto.wasm",
+      "reference": false,
+      "wasmBytes": 17403,
+      "flags": 33,
+      "layout": "predecode3+fp32-g2",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6645000000135042,
+      "prepareLayoutMS": 27.79780000000028,
+      "extraBytes": 117964800,
+      "memoryBytes": 225443840,
+      "promptMedianMS": 685.3351999999722,
+      "promptSpreadMS": 52.33520000000135,
+      "genMedianMS": 523.3545000000158,
+      "genSpreadMS": 117.47950000001583,
+      "totalMedianMS": 1208.689699999988,
+      "totalSpreadMS": 167.57929999998305,
+      "runs": [
+        {
+          "promptMS": 677.9196999999986,
+          "genMS": 481.8125,
+          "totalMS": 1159.7321999999986
+        },
+        {
+          "promptMS": 661.1964000000153,
+          "genMS": 482.98519999999553,
+          "totalMS": 1144.1816000000108
+        },
+        {
+          "promptMS": 685.3351999999722,
+          "genMS": 523.3545000000158,
+          "totalMS": 1208.689699999988
+        },
+        {
+          "promptMS": 696.8485999999975,
+          "genMS": 599.2920000000158,
+          "totalMS": 1296.1406000000134
+        },
+        {
+          "promptMS": 713.5316000000166,
+          "genMS": 598.2292999999772,
+          "totalMS": 1311.7608999999939
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-lto.wasm",
+      "reference": false,
+      "wasmBytes": 17403,
+      "flags": 65,
+      "layout": "predecode3+fp32-g4",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 1.083600000012666,
+      "prepareLayoutMS": 34.531099999992875,
+      "extraBytes": 111673344,
+      "memoryBytes": 219152384,
+      "promptMedianMS": 894.6921000000148,
+      "promptSpreadMS": 299.8123000000196,
+      "genMedianMS": 788.2232000000076,
+      "genSpreadMS": 105.4271000000299,
+      "totalMedianMS": 1730.7413000000233,
+      "totalSpreadMS": 232.77999999999884,
+      "runs": [
+        {
+          "promptMS": 1034.0372999999963,
+          "genMS": 730.6220999999787,
+          "totalMS": 1764.659399999975
+        },
+        {
+          "promptMS": 820.5320999999822,
+          "genMS": 802.0321000000113,
+          "totalMS": 1622.5641999999934
+        },
+        {
+          "promptMS": 894.6921000000148,
+          "genMS": 836.0492000000086,
+          "totalMS": 1730.7413000000233
+        },
+        {
+          "promptMS": 1120.3444000000018,
+          "genMS": 734.9997999999905,
+          "totalMS": 1855.3441999999923
+        },
+        {
+          "promptMS": 852.0298999999941,
+          "genMS": 788.2232000000076,
+          "totalMS": 1640.2531000000017
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-lto.wasm",
+      "reference": false,
+      "wasmBytes": 17403,
+      "flags": 289,
+      "layout": "predecode3+fp16-g2",
+      "matched": false,
+      "maxAbsDiff": 0.15892375260591507,
+      "mismatchCount": 768,
+      "digest": "2a381a580c99aee7",
+      "prepareExpandMS": 1.0234000000054948,
+      "prepareLayoutMS": 62.03630000000703,
+      "extraBytes": 80216064,
+      "memoryBytes": 187695104,
+      "promptMedianMS": 771.8531000000075,
+      "promptSpreadMS": 184.9034999999858,
+      "genMedianMS": 1164.507100000017,
+      "genSpreadMS": 266.01030000002356,
+      "totalMedianMS": 2002.127199999988,
+      "totalSpreadMS": 383.30750000002445,
+      "runs": [
+        {
+          "promptMS": 865.5668000000005,
+          "genMS": 1318.5677000000142,
+          "totalMS": 2184.1345000000147
+        },
+        {
+          "promptMS": 933.1730999999854,
+          "genMS": 1164.507100000017,
+          "totalMS": 2097.6802000000025
+        },
+        {
+          "promptMS": 771.8531000000075,
+          "genMS": 1065.8525999999838,
+          "totalMS": 1837.7056999999913
+        },
+        {
+          "promptMS": 748.2695999999996,
+          "genMS": 1052.5573999999906,
+          "totalMS": 1800.8269999999902
+        },
+        {
+          "promptMS": 768.3908999999985,
+          "genMS": 1233.7362999999896,
+          "totalMS": 2002.127199999988
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-lto.wasm",
+      "reference": false,
+      "wasmBytes": 17403,
+      "flags": 545,
+      "layout": "predecode3+int8-g2",
+      "matched": false,
+      "maxAbsDiff": 0.16038961336016655,
+      "mismatchCount": 768,
+      "digest": "c5953ca002d6541b",
+      "prepareExpandMS": 1.3245000000169966,
+      "prepareLayoutMS": 101.93940000000293,
+      "extraBytes": 61440000,
+      "memoryBytes": 168951808,
+      "promptMedianMS": 707.2618999999831,
+      "promptSpreadMS": 176.1185000000405,
+      "genMedianMS": 469.13589999999385,
+      "genSpreadMS": 86.98040000000037,
+      "totalMedianMS": 1176.397799999977,
+      "totalSpreadMS": 263.0989000000409,
+      "runs": [
+        {
+          "promptMS": 842.1425000000163,
+          "genMS": 535.9790999999968,
+          "totalMS": 1378.1216000000131
+        },
+        {
+          "promptMS": 732.0928000000131,
+          "genMS": 500.65119999999297,
+          "totalMS": 1232.744000000006
+        },
+        {
+          "promptMS": 673.5181999999913,
+          "genMS": 460.7494000000006,
+          "totalMS": 1134.267599999992
+        },
+        {
+          "promptMS": 666.0239999999758,
+          "genMS": 448.99869999999646,
+          "totalMS": 1115.0226999999722
+        },
+        {
+          "promptMS": 707.2618999999831,
+          "genMS": 469.13589999999385,
+          "totalMS": 1176.397799999977
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-lto.wasm",
+      "reference": false,
+      "wasmBytes": 17403,
+      "flags": 801,
+      "layout": "predecode3+hybrid-g2",
+      "matched": false,
+      "maxAbsDiff": 0.2509395144879818,
+      "mismatchCount": 768,
+      "digest": "28c704f1ae7c732e",
+      "prepareExpandMS": 0.6251999999512918,
+      "prepareLayoutMS": 39.33090000000084,
+      "extraBytes": 83361792,
+      "memoryBytes": 190840832,
+      "promptMedianMS": 717.2814999999828,
+      "promptSpreadMS": 159.0431999999564,
+      "genMedianMS": 1043.9113999999827,
+      "genSpreadMS": 118.49109999998473,
+      "totalMedianMS": 1762.2650999999605,
+      "totalSpreadMS": 277.53429999994114,
+      "runs": [
+        {
+          "promptMS": 679.311400000006,
+          "genMS": 957.8188000000082,
+          "totalMS": 1637.1302000000142
+        },
+        {
+          "promptMS": 702.7273999999743,
+          "genMS": 1059.5376999999862,
+          "totalMS": 1762.2650999999605
+        },
+        {
+          "promptMS": 717.2814999999828,
+          "genMS": 996.9076999999816,
+          "totalMS": 1714.1891999999643
+        },
+        {
+          "promptMS": 729.9277000000002,
+          "genMS": 1043.9113999999827,
+          "totalMS": 1773.8390999999829
+        },
+        {
+          "promptMS": 838.3545999999624,
+          "genMS": 1076.309899999993,
+          "totalMS": 1914.6644999999553
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-relaxed.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 0,
+      "layout": "packed",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 1.4116999999969266,
+      "prepareLayoutMS": 0,
+      "extraBytes": 0,
+      "memoryBytes": 107479040,
+      "promptMedianMS": 859.0768999999855,
+      "promptSpreadMS": 167.11510000005364,
+      "genMedianMS": 981.8418999999994,
+      "genSpreadMS": 343.1735000000335,
+      "totalMedianMS": 1896.8377000000328,
+      "totalSpreadMS": 413.8178000000189,
+      "runs": [
+        {
+          "promptMS": 832.6376999999629,
+          "genMS": 1228.339800000016,
+          "totalMS": 2060.977499999979
+        },
+        {
+          "promptMS": 953.1660000000265,
+          "genMS": 1163.287399999972,
+          "totalMS": 2116.4533999999985
+        },
+        {
+          "promptMS": 984.5844000000507,
+          "genMS": 912.2532999999821,
+          "totalMS": 1896.8377000000328
+        },
+        {
+          "promptMS": 859.0768999999855,
+          "genMS": 981.8418999999994,
+          "totalMS": 1840.918799999985
+        },
+        {
+          "promptMS": 817.469299999997,
+          "genMS": 885.1662999999826,
+          "totalMS": 1702.6355999999796
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-relaxed.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 1,
+      "layout": "predecode3",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6984000000520609,
+      "prepareLayoutMS": 30.407900000049267,
+      "extraBytes": 42467328,
+      "memoryBytes": 149946368,
+      "promptMedianMS": 810.5402999999933,
+      "promptSpreadMS": 203.4827000000514,
+      "genMedianMS": 585.7666000000318,
+      "genSpreadMS": 228.75839999999152,
+      "totalMedianMS": 1396.306900000025,
+      "totalSpreadMS": 354.60719999996945,
+      "runs": [
+        {
+          "promptMS": 861.1142999999574,
+          "genMS": 774.1663999999873,
+          "totalMS": 1635.2806999999448
+        },
+        {
+          "promptMS": 915.2189000000362,
+          "genMS": 643.2112999999663,
+          "totalMS": 1558.4302000000025
+        },
+        {
+          "promptMS": 810.5402999999933,
+          "genMS": 585.7666000000318,
+          "totalMS": 1396.306900000025
+        },
+        {
+          "promptMS": 764.7617000000319,
+          "genMS": 545.4079999999958,
+          "totalMS": 1310.1697000000277
+        },
+        {
+          "promptMS": 711.7361999999848,
+          "genMS": 568.9372999999905,
+          "totalMS": 1280.6734999999753
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-relaxed.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 17,
+      "layout": "predecode3+fp32-g1",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6370999999926426,
+      "prepareLayoutMS": 24.59220000001369,
+      "extraBytes": 77070336,
+      "memoryBytes": 184549376,
+      "promptMedianMS": 714.6837999999989,
+      "promptSpreadMS": 110.53330000001006,
+      "genMedianMS": 570.3710999999894,
+      "genSpreadMS": 45.099700000020675,
+      "totalMedianMS": 1287.286299999978,
+      "totalSpreadMS": 114.69660000002477,
+      "runs": [
+        {
+          "promptMS": 797.6232999999775,
+          "genMS": 586.853700000036,
+          "totalMS": 1384.4770000000135
+        },
+        {
+          "promptMS": 711.8683999999776,
+          "genMS": 567.3896999999997,
+          "totalMS": 1279.2580999999773
+        },
+        {
+          "promptMS": 687.0899999999674,
+          "genMS": 600.1963000000105,
+          "totalMS": 1287.286299999978
+        },
+        {
+          "promptMS": 726.9049000000232,
+          "genMS": 570.3710999999894,
+          "totalMS": 1297.2760000000126
+        },
+        {
+          "promptMS": 714.6837999999989,
+          "genMS": 555.0965999999898,
+          "totalMS": 1269.7803999999887
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-relaxed.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 33,
+      "layout": "predecode3+fp32-g2",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.7246999999624677,
+      "prepareLayoutMS": 31.595900000014808,
+      "extraBytes": 117964800,
+      "memoryBytes": 225443840,
+      "promptMedianMS": 704.7238000000361,
+      "promptSpreadMS": 110.57530000002589,
+      "genMedianMS": 498.5280999999959,
+      "genSpreadMS": 55.34619999991264,
+      "totalMedianMS": 1222.5660999999964,
+      "totalSpreadMS": 165.92149999993853,
+      "runs": [
+        {
+          "promptMS": 704.7238000000361,
+          "genMS": 517.8422999999602,
+          "totalMS": 1222.5660999999964
+        },
+        {
+          "promptMS": 791.2779999999912,
+          "genMS": 535.4109999999637,
+          "totalMS": 1326.6889999999548
+        },
+        {
+          "promptMS": 726.7262000000337,
+          "genMS": 498.5280999999959,
+          "totalMS": 1225.2543000000296
+        },
+        {
+          "promptMS": 690.5842999999877,
+          "genMS": 497.2370000000228,
+          "totalMS": 1187.8213000000105
+        },
+        {
+          "promptMS": 680.7026999999653,
+          "genMS": 480.06480000005104,
+          "totalMS": 1160.7675000000163
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-relaxed.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 65,
+      "layout": "predecode3+fp32-g4",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6688999999896623,
+      "prepareLayoutMS": 30.774600000004284,
+      "extraBytes": 111673344,
+      "memoryBytes": 219152384,
+      "promptMedianMS": 722.257099999988,
+      "promptSpreadMS": 155.7544999999809,
+      "genMedianMS": 555.7764999999781,
+      "genSpreadMS": 94.78649999998743,
+      "totalMedianMS": 1260.9342999999644,
+      "totalSpreadMS": 234.12709999998333,
+      "runs": [
+        {
+          "promptMS": 698.8426000000327,
+          "genMS": 555.7764999999781,
+          "totalMS": 1254.6191000000108
+        },
+        {
+          "promptMS": 805.0182999999961,
+          "genMS": 633.4636999999639,
+          "totalMS": 1438.48199999996
+        },
+        {
+          "promptMS": 845.66320000001,
+          "genMS": 628.3080999999656,
+          "totalMS": 1473.9712999999756
+        },
+        {
+          "promptMS": 722.257099999988,
+          "genMS": 538.6771999999764,
+          "totalMS": 1260.9342999999644
+        },
+        {
+          "promptMS": 689.9087000000291,
+          "genMS": 549.9354999999632,
+          "totalMS": 1239.8441999999923
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-relaxed.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 289,
+      "layout": "predecode3+fp16-g2",
+      "matched": false,
+      "maxAbsDiff": 0.15892375260591507,
+      "mismatchCount": 768,
+      "digest": "2a381a580c99aee7",
+      "prepareExpandMS": 0.7670999999972992,
+      "prepareLayoutMS": 38.959600000001956,
+      "extraBytes": 80216064,
+      "memoryBytes": 187695104,
+      "promptMedianMS": 834.5643999999738,
+      "promptSpreadMS": 194.63229999999749,
+      "genMedianMS": 1205.3397000000114,
+      "genSpreadMS": 1208.898600000015,
+      "totalMedianMS": 2039.9040999999852,
+      "totalSpreadMS": 1362.459300000046,
+      "runs": [
+        {
+          "promptMS": 732.4471999999951,
+          "genMS": 1201.8334000000032,
+          "totalMS": 1934.2805999999982
+        },
+        {
+          "promptMS": 927.0794999999925,
+          "genMS": 2369.6604000000516,
+          "totalMS": 3296.739900000044
+        },
+        {
+          "promptMS": 804.6010999999708,
+          "genMS": 1160.7618000000366,
+          "totalMS": 1965.3629000000074
+        },
+        {
+          "promptMS": 834.5643999999738,
+          "genMS": 1205.3397000000114,
+          "totalMS": 2039.9040999999852
+        },
+        {
+          "promptMS": 885.9179000000004,
+          "genMS": 1632.474499999953,
+          "totalMS": 2518.3923999999533
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-relaxed.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 545,
+      "layout": "predecode3+int8-g2",
+      "matched": false,
+      "maxAbsDiff": 0.16038961336016655,
+      "mismatchCount": 768,
+      "digest": "c5953ca002d6541b",
+      "prepareExpandMS": 0.7302999999956228,
+      "prepareLayoutMS": 106.10930000001099,
+      "extraBytes": 61440000,
+      "memoryBytes": 168951808,
+      "promptMedianMS": 797.5364000000409,
+      "promptSpreadMS": 62.06469999998808,
+      "genMedianMS": 526.4098999999696,
+      "genSpreadMS": 40.271800000045914,
+      "totalMedianMS": 1324.8474999999744,
+      "totalSpreadMS": 92.90360000001965,
+      "runs": [
+        {
+          "promptMS": 789.4107000000076,
+          "genMS": 535.4367999999668,
+          "totalMS": 1324.8474999999744
+        },
+        {
+          "promptMS": 812.5958000000101,
+          "genMS": 518.931099999987,
+          "totalMS": 1331.526899999997
+        },
+        {
+          "promptMS": 797.5364000000409,
+          "genMS": 516.9769999999553,
+          "totalMS": 1314.5133999999962
+        },
+        {
+          "promptMS": 769.2734000000055,
+          "genMS": 526.4098999999696,
+          "totalMS": 1295.6832999999751
+        },
+        {
+          "promptMS": 831.3380999999936,
+          "genMS": 557.2488000000012,
+          "totalMS": 1388.5868999999948
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-relaxed.wasm",
+      "reference": false,
+      "wasmBytes": 16620,
+      "flags": 801,
+      "layout": "predecode3+hybrid-g2",
+      "matched": false,
+      "maxAbsDiff": 0.2509395144879818,
+      "mismatchCount": 768,
+      "digest": "28c704f1ae7c732e",
+      "prepareExpandMS": 0.7285999999730848,
+      "prepareLayoutMS": 39.42469999997411,
+      "extraBytes": 83361792,
+      "memoryBytes": 190840832,
+      "promptMedianMS": 734.0904999999912,
+      "promptSpreadMS": 75.29240000003483,
+      "genMedianMS": 1007.1114999999991,
+      "genSpreadMS": 115.67520000005607,
+      "totalMedianMS": 1751.5191999999806,
+      "totalSpreadMS": 98.68650000001071,
+      "runs": [
+        {
+          "promptMS": 732.8304000000353,
+          "genMS": 1007.1114999999991,
+          "totalMS": 1739.9419000000344
+        },
+        {
+          "promptMS": 734.0904999999912,
+          "genMS": 989.4475000000093,
+          "totalMS": 1723.5380000000005
+        },
+        {
+          "promptMS": 713.9745000000112,
+          "genMS": 1037.5446999999695,
+          "totalMS": 1751.5191999999806
+        },
+        {
+          "promptMS": 740.9841000000015,
+          "genMS": 1081.2404000000097,
+          "totalMS": 1822.2245000000112
+        },
+        {
+          "promptMS": 789.266900000046,
+          "genMS": 965.5651999999536,
+          "totalMS": 1754.8320999999996
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-fixed.wasm",
+      "reference": false,
+      "wasmBytes": 19166,
+      "flags": 0,
+      "layout": "packed",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 1.411400000040885,
+      "prepareLayoutMS": 0,
+      "extraBytes": 0,
+      "memoryBytes": 107479040,
+      "promptMedianMS": 681.4375,
+      "promptSpreadMS": 65.6367999999784,
+      "genMedianMS": 670.3263000000152,
+      "genSpreadMS": 37.915399999998044,
+      "totalMedianMS": 1360.4466999999713,
+      "totalSpreadMS": 103.41519999998854,
+      "runs": [
+        {
+          "promptMS": 666.7379000000074,
+          "genMS": 662.4993999999715,
+          "totalMS": 1329.2372999999789
+        },
+        {
+          "promptMS": 676.0869999999995,
+          "genMS": 662.4784000000218,
+          "totalMS": 1338.5654000000213
+        },
+        {
+          "promptMS": 681.4375,
+          "genMS": 700.3938000000198,
+          "totalMS": 1381.8313000000198
+        },
+        {
+          "promptMS": 732.3746999999858,
+          "genMS": 700.2777999999817,
+          "totalMS": 1432.6524999999674
+        },
+        {
+          "promptMS": 690.1203999999561,
+          "genMS": 670.3263000000152,
+          "totalMS": 1360.4466999999713
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-fixed.wasm",
+      "reference": false,
+      "wasmBytes": 19166,
+      "flags": 1,
+      "layout": "predecode3",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6071000000229105,
+      "prepareLayoutMS": 25.947799999965355,
+      "extraBytes": 42467328,
+      "memoryBytes": 149946368,
+      "promptMedianMS": 719.3609000000288,
+      "promptSpreadMS": 65.45619999995688,
+      "genMedianMS": 536.0041000000201,
+      "genSpreadMS": 53.02059999998892,
+      "totalMedianMS": 1259.391100000008,
+      "totalSpreadMS": 81.44329999998445,
+      "runs": [
+        {
+          "promptMS": 694.571900000039,
+          "genMS": 528.1647999999695,
+          "totalMS": 1222.7367000000086
+        },
+        {
+          "promptMS": 684.1198999999906,
+          "genMS": 536.0041000000201,
+          "totalMS": 1220.1240000000107
+        },
+        {
+          "promptMS": 719.3609000000288,
+          "genMS": 581.1853999999585,
+          "totalMS": 1300.5462999999872
+        },
+        {
+          "promptMS": 727.7119999999995,
+          "genMS": 531.6791000000085,
+          "totalMS": 1259.391100000008
+        },
+        {
+          "promptMS": 749.5760999999475,
+          "genMS": 551.9912000000477,
+          "totalMS": 1301.5672999999952
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-fixed.wasm",
+      "reference": false,
+      "wasmBytes": 19166,
+      "flags": 17,
+      "layout": "predecode3+fp32-g1",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.959000000031665,
+      "prepareLayoutMS": 22.1706000000122,
+      "extraBytes": 77070336,
+      "memoryBytes": 184549376,
+      "promptMedianMS": 663.2154999999912,
+      "promptSpreadMS": 69.49010000005364,
+      "genMedianMS": 521.9610000000102,
+      "genSpreadMS": 53.92530000000261,
+      "totalMedianMS": 1185.2103999999817,
+      "totalSpreadMS": 106.66600000002654,
+      "runs": [
+        {
+          "promptMS": 663.2154999999912,
+          "genMS": 521.9610000000102,
+          "totalMS": 1185.1765000000014
+        },
+        {
+          "promptMS": 666.5182999999961,
+          "genMS": 518.6920999999857,
+          "totalMS": 1185.2103999999817
+        },
+        {
+          "promptMS": 654.9939999999478,
+          "genMS": 510.25440000003437,
+          "totalMS": 1165.2483999999822
+        },
+        {
+          "promptMS": 655.9784999999683,
+          "genMS": 564.179700000037,
+          "totalMS": 1220.1582000000053
+        },
+        {
+          "promptMS": 724.4841000000015,
+          "genMS": 547.4303000000073,
+          "totalMS": 1271.9144000000088
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-fixed.wasm",
+      "reference": false,
+      "wasmBytes": 19166,
+      "flags": 33,
+      "layout": "predecode3+fp32-g2",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.904599999950733,
+      "prepareLayoutMS": 35.59270000003744,
+      "extraBytes": 117964800,
+      "memoryBytes": 225443840,
+      "promptMedianMS": 663.298300000024,
+      "promptSpreadMS": 50.490300000004936,
+      "genMedianMS": 500.75560000003316,
+      "genSpreadMS": 83.9257000000216,
+      "totalMedianMS": 1149.3583000000217,
+      "totalSpreadMS": 94.83739999996033,
+      "runs": [
+        {
+          "promptMS": 648.6026999999885,
+          "genMS": 500.75560000003316,
+          "totalMS": 1149.3583000000217
+        },
+        {
+          "promptMS": 658.398600000015,
+          "genMS": 474.9001999999746,
+          "totalMS": 1133.2987999999896
+        },
+        {
+          "promptMS": 663.298300000024,
+          "genMS": 466.3757999999798,
+          "totalMS": 1129.6741000000038
+        },
+        {
+          "promptMS": 668.0986999999732,
+          "genMS": 550.3015000000014,
+          "totalMS": 1218.4001999999746
+        },
+        {
+          "promptMS": 699.0929999999935,
+          "genMS": 525.4184999999707,
+          "totalMS": 1224.5114999999641
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-fixed.wasm",
+      "reference": false,
+      "wasmBytes": 19166,
+      "flags": 65,
+      "layout": "predecode3+fp32-g4",
+      "matched": true,
+      "maxAbsDiff": 0,
+      "mismatchCount": 0,
+      "digest": "a2d4936c4bd1a241",
+      "prepareExpandMS": 0.6796999999787658,
+      "prepareLayoutMS": 32.32629999995697,
+      "extraBytes": 111673344,
+      "memoryBytes": 219152384,
+      "promptMedianMS": 743.4972000000416,
+      "promptSpreadMS": 158.39970000000903,
+      "genMedianMS": 653.5911999999662,
+      "genSpreadMS": 490.76760000002105,
+      "totalMedianMS": 1377.497699999949,
+      "totalSpreadMS": 634.7562000000034,
+      "runs": [
+        {
+          "promptMS": 738.3176000000094,
+          "genMS": 578.0362999999779,
+          "totalMS": 1316.3538999999873
+        },
+        {
+          "promptMS": 743.4972000000416,
+          "genMS": 584.3213999999571,
+          "totalMS": 1327.8185999999987
+        },
+        {
+          "promptMS": 723.9064999999828,
+          "genMS": 653.5911999999662,
+          "totalMS": 1377.497699999949
+        },
+        {
+          "promptMS": 793.4847999999765,
+          "genMS": 834.8797000000486,
+          "totalMS": 1628.3645000000251
+        },
+        {
+          "promptMS": 882.3061999999918,
+          "genMS": 1068.803899999999,
+          "totalMS": 1951.1100999999908
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-fixed.wasm",
+      "reference": false,
+      "wasmBytes": 19166,
+      "flags": 289,
+      "layout": "predecode3+fp16-g2",
+      "matched": false,
+      "maxAbsDiff": 0.15892375260591507,
+      "mismatchCount": 768,
+      "digest": "2a381a580c99aee7",
+      "prepareExpandMS": 3.4391000000177883,
+      "prepareLayoutMS": 41.40929999999935,
+      "extraBytes": 80216064,
+      "memoryBytes": 187695104,
+      "promptMedianMS": 833.0109999999986,
+      "promptSpreadMS": 92.6140000000014,
+      "genMedianMS": 1224.8979999999865,
+      "genSpreadMS": 94.37400000001071,
+      "totalMedianMS": 2074.232000000018,
+      "totalSpreadMS": 152.30410000000848,
+      "runs": [
+        {
+          "promptMS": 866.5984000000171,
+          "genMS": 1259.5818999999901,
+          "totalMS": 2126.1803000000073
+        },
+        {
+          "promptMS": 820.3630000000121,
+          "genMS": 1165.2078999999794,
+          "totalMS": 1985.5708999999915
+        },
+        {
+          "promptMS": 824.3828000000212,
+          "genMS": 1249.849199999997,
+          "totalMS": 2074.232000000018
+        },
+        {
+          "promptMS": 912.9770000000135,
+          "genMS": 1224.8979999999865,
+          "totalMS": 2137.875
+        },
+        {
+          "promptMS": 833.0109999999986,
+          "genMS": 1166.5738000000129,
+          "totalMS": 1999.5848000000115
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-fixed.wasm",
+      "reference": false,
+      "wasmBytes": 19166,
+      "flags": 545,
+      "layout": "predecode3+int8-g2",
+      "matched": false,
+      "maxAbsDiff": 0.16038961336016655,
+      "mismatchCount": 768,
+      "digest": "c5953ca002d6541b",
+      "prepareExpandMS": 0.7566000000224449,
+      "prepareLayoutMS": 99.62559999997029,
+      "extraBytes": 61440000,
+      "memoryBytes": 168951808,
+      "promptMedianMS": 716.0875999999698,
+      "promptSpreadMS": 104.45209999999497,
+      "genMedianMS": 497.80810000002384,
+      "genSpreadMS": 54.18460000003688,
+      "totalMedianMS": 1213.8956999999937,
+      "totalSpreadMS": 151.34530000004452,
+      "runs": [
+        {
+          "promptMS": 694.8859999999986,
+          "genMS": 502.344700000016,
+          "totalMS": 1197.2307000000146
+        },
+        {
+          "promptMS": 716.0875999999698,
+          "genMS": 497.80810000002384,
+          "totalMS": 1213.8956999999937
+        },
+        {
+          "promptMS": 799.3380999999936,
+          "genMS": 547.3633000000264,
+          "totalMS": 1346.70140000002
+        },
+        {
+          "promptMS": 726.4120000000112,
+          "genMS": 494.69679999997607,
+          "totalMS": 1221.1087999999872
+        },
+        {
+          "promptMS": 702.1773999999859,
+          "genMS": 493.1786999999895,
+          "totalMS": 1195.3560999999754
+        }
+      ]
+    },
+    {
+      "wasm": "cpu86-fixed.wasm",
+      "reference": false,
+      "wasmBytes": 19166,
+      "flags": 801,
+      "layout": "predecode3+hybrid-g2",
+      "matched": false,
+      "maxAbsDiff": 0.2509395144879818,
+      "mismatchCount": 768,
+      "digest": "28c704f1ae7c732e",
+      "prepareExpandMS": 0.708199999993667,
+      "prepareLayoutMS": 41.09419999999227,
+      "extraBytes": 83361792,
+      "memoryBytes": 190840832,
+      "promptMedianMS": 760.193499999994,
+      "promptSpreadMS": 176.74059999996098,
+      "genMedianMS": 1054.9780000000028,
+      "genSpreadMS": 164.9023000000161,
+      "totalMedianMS": 1815.1714999999967,
+      "totalSpreadMS": 330.1670999999624,
+      "runs": [
+        {
+          "promptMS": 886.9270999999717,
+          "genMS": 1126.1736999999848,
+          "totalMS": 2013.1007999999565
+        },
+        {
+          "promptMS": 866.29720000003,
+          "genMS": 1137.6494999999995,
+          "totalMS": 2003.9467000000295
+        },
+        {
+          "promptMS": 760.193499999994,
+          "genMS": 1054.9780000000028,
+          "totalMS": 1815.1714999999967
+        },
+        {
+          "promptMS": 738.0507000000216,
+          "genMS": 1003.0749999999534,
+          "totalMS": 1741.125699999975
+        },
+        {
+          "promptMS": 710.1865000000107,
+          "genMS": 972.7471999999834,
+          "totalMS": 1682.9336999999941
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "matchedCount": 25,
+  "total": 42
+}

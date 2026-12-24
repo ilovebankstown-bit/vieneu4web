@@ -1,0 +1,537 @@
+{
+  "format": "v80-cpu-progress-v1",
+  "timestamp": "2026-12-23T17:27:37.397Z",
+  "baseDir": "F:\\Projects\\vieneu-turbo-webgpu\\vieneu-turbo-v7.5",
+  "threadsRequested": 2,
+  "backboneThreadsRequested": 4,
+  "runs": 1,
+  "cases": [
+    {
+      "name": "short",
+      "text": "Xin chào, hôm nay trời đẹp quá."
+    }
+  ],
+  "browser": {
+    "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "platform": {
+    "node": "v24.18.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "results": [
+    {
+      "mode": "baseline",
+      "caption": "Xin chào, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 5754.784999996424,
+          "report": null,
+          "summary": "Prompt embeddings  5.14\nPrompt backbone  743.48\nFrame backbone  585.09\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  668.53\nOutput projections  107.15\nToken sampling  17.88\nDecoder  484.78\nOther and scheduling  204.68\nTotal  2816.72\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  2802.16\nTotal including initialization  5618.88\nSubmit through map (included)  n/a\nDecoder path · WASM\nFirst PCM from Generate  5655.10\nFirst output estimate  5704.08\nSpeech offset in PCM  110.00\nPlayback underruns  0",
+          "samples": 92160,
+          "wavHash": "010be4ec2630a554154b6ea9b0fc62cc4e61afc6cd7bfcadfdf003d1df46e415",
+          "run": 1,
+          "pageToken": "baseline-0-1798046857539-4empqs9o3mk"
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    {
+      "mode": "v8.0",
+      "caption": "Xin chào, hôm nay trời đẹp quá.",
+      "reports": [
+        {
+          "wallMS": 4760.705000013113,
+          "report": {
+            "timing": {
+              "modelInitMS": 2901.5900000035763,
+              "includingInitMS": 4657.120000004768,
+              "acousticOpenMS": 0,
+              "cacheMisses": 0,
+              "decoderOpenMS": 0,
+              "jointWallMS": 0,
+              "jointBookkeepingMS": 0,
+              "encodeMS": 0,
+              "mapMS": 0,
+              "hostReadMS": 0,
+              "jointComputeMS": null,
+              "decoderReadyMS": 2647.1800000071526,
+              "firstPCMMS": 4667.329999998212,
+              "firstOutputEstimateMS": 4717.840333332737,
+              "speechOutputEstimateMS": 4827.840333332737,
+              "speechOffsetMS": 110,
+              "trimmedSamples": 0,
+              "speechDetection": {
+                "rms": 0.003,
+                "windowSamples": 480,
+                "sustainedWindows": 3
+              },
+              "decoderPreparation": {
+                "warmup": false,
+                "arm": "B",
+                "readyMS": 2647.1800000071526
+              },
+              "playbackRequested": true,
+              "underruns": 0,
+              "requestWallMS": 4668.9000000059605,
+              "assetSources": {
+                "seacore": "package",
+                "seadict": "package",
+                "ort": "package",
+                "mjs": "package",
+                "wasm": "package",
+                "mixed": "package",
+                "heads": "package",
+                "decoder": "package",
+                "acoustic": "package"
+              },
+              "startup": {
+                "embeddingsReadyMS": 295.4350000023842,
+                "runtimeReadyMS": 298.57500000298023,
+                "mixedReadyMS": 2876.7249999940395
+              },
+              "streaming": null,
+              "playbackBuffer": null
+            },
+            "series": [
+              {
+                "settings": {
+                  "batch": 0,
+                  "merge": true,
+                  "timestamps": true,
+                  "acousticDiagnostics": false,
+                  "acousticRegisterReduction": false,
+                  "acousticSplitNorm": false,
+                  "backboneTag": null,
+                  "hybrid": {},
+                  "experiments": {
+                    "sampling": "",
+                    "prefill": "",
+                    "mat": 0,
+                    "prefix": false
+                  },
+                  "sentenceWidth": 1
+                },
+                "batch": 0,
+                "decoderSetup": [],
+                "generationId": 1,
+                "total": 1755.530000001192,
+                "requestedGPU": false,
+                "verifiedGPU": false,
+                "fallback": null,
+                "frames": 24,
+                "mode": "cpu",
+                "decoder": "WASM",
+                "decoderMS": 286.7550000101328,
+                "timing": {
+                  "modelInitMS": 2901.5900000035763,
+                  "includingInitMS": 4657.120000004768,
+                  "acousticOpenMS": 0,
+                  "cacheMisses": 0,
+                  "decoderOpenMS": 0,
+                  "jointWallMS": 0,
+                  "jointBookkeepingMS": 0,
+                  "encodeMS": 0,
+                  "mapMS": 0,
+                  "hostReadMS": 0,
+                  "jointComputeMS": null,
+                  "decoderReadyMS": 2647.1800000071526,
+                  "firstPCMMS": 4667.329999998212,
+                  "firstOutputEstimateMS": 4717.840333332737,
+                  "speechOutputEstimateMS": 4827.840333332737,
+                  "speechOffsetMS": 110,
+                  "trimmedSamples": 0,
+                  "speechDetection": {
+                    "rms": 0.003,
+                    "windowSamples": 480,
+                    "sustainedWindows": 3
+                  },
+                  "decoderPreparation": {
+                    "warmup": false,
+                    "arm": "B",
+                    "readyMS": 2647.1800000071526
+                  },
+                  "playbackRequested": true,
+                  "underruns": 0,
+                  "requestWallMS": 4668.9000000059605,
+                  "assetSources": {
+                    "seacore": "package",
+                    "seadict": "package",
+                    "ort": "package",
+                    "mjs": "package",
+                    "wasm": "package",
+                    "mixed": "package",
+                    "heads": "package",
+                    "decoder": "package",
+                    "acoustic": "package"
+                  },
+                  "startup": {
+                    "embeddingsReadyMS": 295.4350000023842,
+                    "runtimeReadyMS": 298.57500000298023,
+                    "mixedReadyMS": 2876.7249999940395
+                  },
+                  "streaming": null,
+                  "playbackBuffer": null
+                }
+              }
+            ],
+            "generationId": 1,
+            "version": "Turbo GPU V8.0 CPU/WASM",
+            "date": "2026-12-23T17:27:49.976Z",
+            "device": "cpu",
+            "preference": "",
+            "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+            "units": "ms",
+            "total": 1755.530000001192,
+            "audioSeconds": 1.92,
+            "realTime": 1.0936868068325212,
+            "ended": true,
+            "voice": "Adam",
+            "seed": 198,
+            "temp": 0.8,
+            "segments": 1,
+            "settings": {
+              "batch": 0,
+              "merge": true,
+              "timestamps": true,
+              "acousticDiagnostics": false,
+              "acousticRegisterReduction": false,
+              "acousticSplitNorm": false,
+              "backboneTag": null,
+              "hybrid": {},
+              "experiments": {
+                "sampling": "",
+                "prefill": "",
+                "mat": 0,
+                "prefix": false
+              },
+              "sentenceWidth": 1
+            },
+            "profile": {
+              "modelInitMS": 2901.5900000035763,
+              "decoderSetup": [],
+              "acousticSetup": [],
+              "schedule": "separate",
+              "jointGPU": 0,
+              "jointFrames": 0,
+              "jointCalls": [],
+              "acousticCalls": [],
+              "acousticMode": "cpu",
+              "acousticGPU": 0,
+              "acousticGPUFrames": 0,
+              "decoderRuns": [
+                {
+                  "provider": "WASM",
+                  "frames": 24,
+                  "ms": 286.68000000715256,
+                  "adapter": null,
+                  "arm": "B",
+                  "peakSessionCreations75": 1
+                }
+              ],
+              "prompt": 344.65000000596046,
+              "generation": 331.4000000208616,
+              "embeddings": 9.224999994039536,
+              "acoustic": 484.91499991714954,
+              "projections": 113.17000018060207,
+              "sampling": 6.559999719262123,
+              "decoder": 286.7550000101328,
+              "frames": 24,
+              "calls": [
+                {
+                  "rows": 81,
+                  "position": 0,
+                  "wall": 344.65000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 81,
+                  "wall": 15.825000002980232,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 82,
+                  "wall": 19.674999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 83,
+                  "wall": 15.504999995231628,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 84,
+                  "wall": 16.299999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 85,
+                  "wall": 14.995000004768372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 86,
+                  "wall": 17.53499999642372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 87,
+                  "wall": 15.78999999165535,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 88,
+                  "wall": 16.265000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 89,
+                  "wall": 13.20499999821186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 90,
+                  "wall": 14.570000007748604,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 91,
+                  "wall": 12.969999998807907,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 92,
+                  "wall": 12.390000000596046,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 93,
+                  "wall": 12.810000002384186,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 94,
+                  "wall": 19.37000000476837,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 95,
+                  "wall": 13.870000004768372,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 96,
+                  "wall": 12.165000006556511,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 97,
+                  "wall": 11.13000001013279,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 98,
+                  "wall": 12.299999997019768,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 99,
+                  "wall": 16.25,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 100,
+                  "wall": 12.155000001192093,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 101,
+                  "wall": 13.090000003576279,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 102,
+                  "wall": 11.849999994039536,
+                  "gpu": null
+                },
+                {
+                  "rows": 1,
+                  "position": 103,
+                  "wall": 11.385000005364418,
+                  "gpu": null
+                }
+              ],
+              "cpu": {
+                "phases": {
+                  "textNormalizationAndTokenization": {
+                    "calls": 1,
+                    "totalMS": 2.439999997615814,
+                    "maxMS": 2.439999997615814,
+                    "tokens": 40
+                  },
+                  "embeddingWasmBridge": {
+                    "calls": 1488,
+                    "totalMS": 3.64000004529953,
+                    "maxMS": 0.14999999105930328
+                  },
+                  "promptConstruction": {
+                    "calls": 1,
+                    "totalMS": 6.5150000005960464,
+                    "maxMS": 6.5150000005960464,
+                    "rows": 81
+                  },
+                  "outputProjectionWasmBridge": {
+                    "calls": 408,
+                    "totalMS": 111.25500011444092,
+                    "maxMS": 1.7849999964237213,
+                    "outputs": 1024
+                  },
+                  "acousticInferenceAndScoring": {
+                    "calls": 24,
+                    "totalMS": 775.0999999642372,
+                    "maxMS": 225.04500000178814,
+                    "frames": 1
+                  },
+                  "audioDecoder": {
+                    "calls": 1,
+                    "totalMS": 286.7800000011921,
+                    "maxMS": 286.7800000011921,
+                    "samples": 92160
+                  }
+                },
+                "wasmStats": null,
+                "wasm": {
+                  "forwardCalls": 24,
+                  "forwardRows": 104,
+                  "matrixCalls": 2016,
+                  "packedDots": 2884680,
+                  "attentionDots": 747360,
+                  "embeddingRows": 1488
+                }
+              },
+              "cpuScheduler84": {
+                "hardwareConcurrency": 16,
+                "wasmThreads": 2,
+                "requested": 2,
+                "lanes": 1,
+                "parallel": false,
+                "reason": "CPU model state is not worker-isolated",
+                "sentenceCount": 1,
+                "groups": [
+                  {
+                    "start": 0,
+                    "count": 1
+                  }
+                ],
+                "oversubscribed": false
+              },
+              "acousticKernel83": "reference-v1",
+              "acIndex": 24,
+              "sessionEvents75": [
+                {
+                  "type": "queued",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 4317.629999995232,
+                  "timeoutMs": 30000
+                },
+                {
+                  "type": "started",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 4317.6650000065565,
+                  "activeCreations": 1
+                },
+                {
+                  "type": "ready",
+                  "key": "wasm:acoustic",
+                  "epoch": 0,
+                  "t": 4348.070000007749
+                }
+              ],
+              "cpuRuntime": {
+                "requestedThreads": 2,
+                "threads": 2,
+                "configuredThreads": 2,
+                "threaded": true,
+                "sharedMemory": true,
+                "validatedMaxThreads": 2,
+                "unsafeOverride": false,
+                "workerCounts": {
+                  "requested": {
+                    "onnx": 2,
+                    "backbone": 4
+                  },
+                  "configured": {
+                    "onnx": 2,
+                    "backbone": 4
+                  },
+                  "observed": {
+                    "onnx": null,
+                    "backbone": 4
+                  }
+                },
+                "backbone": {
+                  "requestedThreads": 4,
+                  "configuredThreads": 4,
+                  "observedWorkers": 4,
+                  "active": true,
+                  "mode": "threaded",
+                  "failures": 0
+                }
+              }
+            },
+            "other": 178.85500015318394,
+            "gpuCompute": null,
+            "submitThroughMap": null
+          },
+          "summary": "Prompt embeddings  9.22\nPrompt backbone  344.65\nFrame backbone  331.40\nJoint backbone + acoustic  0.00\nGPU acoustic incl. scoring  0.00\nCPU acoustic inference  484.91\nOutput projections  113.17\nToken sampling  6.56\nDecoder  286.76\nOther and scheduling  178.86\nTotal  1755.53\nBackbone GPU compute  n/a\nJoint GPU compute  n/a\nAcoustic open  0.00\nDecoder open  0.00\nModel initialization (outside total)  2901.59\nTotal including initialization  4657.12\nSubmit through map (included)  n/a\nDecoder path · WASM\nFirst PCM from Generate  4667.33\nFirst output estimate  4717.84\nSpeech offset in PCM  110.00\nPlayback underruns  0",
+          "samples": 92160,
+          "wavHash": "010be4ec2630a554154b6ea9b0fc62cc4e61afc6cd7bfcadfdf003d1df46e415",
+          "run": 1,
+          "pageToken": "v8.0-0-1798046864387-5z1g31hioju"
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "errors": [],
+  "comparison": {
+    "rows": [
+      {
+        "case": "short",
+        "baselineMS": 5754.784999996424,
+        "v80MS": 4760.705000013113,
+        "speedup": 1.2088094095266504,
+        "sameOutput": true,
+        "accepted": true
+      }
+    ],
+    "acceptedCount": 1,
+    "total": 1
+  }
+}

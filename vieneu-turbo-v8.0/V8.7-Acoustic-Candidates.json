@@ -1,0 +1,80 @@
+{
+  "format": "v87-acoustic-candidates-v1",
+  "timestamp": "2026-12-23T21:00:44.516Z",
+  "wasmBytes": 3023,
+  "note": "Standalone candidates; ONNX remains the acoustic numerical authority and fallback.",
+  "rows": [
+    {
+      "op": "fusedNormQuant",
+      "n": 768,
+      "matched": false,
+      "quantExact": true,
+      "scale": 0.0164337195456028,
+      "referenceScale": 0.01643371769026214,
+      "zero": 129,
+      "maxNormDiff": 2.384185791015625e-7,
+      "maxQDiff": 0,
+      "medianMS": 0.003680500000000002,
+      "spreadMS": 0.0023129999999999917,
+      "reusedScratchPtr": 65536,
+      "scratchCalls": 1003,
+      "persistentBufferBytes": 80000
+    },
+    {
+      "op": "fusedNormQuant",
+      "n": 3072,
+      "matched": false,
+      "quantExact": true,
+      "scale": 0.01728537678718567,
+      "referenceScale": 0.0172853759690827,
+      "zero": 127,
+      "maxNormDiff": 2.384185791015625e-7,
+      "maxQDiff": 0,
+      "medianMS": 0.007142999999999979,
+      "spreadMS": 0.0004400000000000046,
+      "reusedScratchPtr": 65536,
+      "scratchCalls": 2006,
+      "persistentBufferBytes": 80000
+    },
+    {
+      "op": "persistentBuffer",
+      "matched": true,
+      "scratchPtr": 65536,
+      "scratchCallsDelta": 10,
+      "bytes": 80000
+    },
+    {
+      "op": "stableTopK",
+      "n": 1024,
+      "k": 25,
+      "matched": true,
+      "medianMS": 0.0031769999999999923,
+      "spreadMS": 0.001491199999999992,
+      "top": [
+        744,
+        83,
+        413,
+        414,
+        82
+      ]
+    },
+    {
+      "op": "stableTopK",
+      "n": 1024,
+      "k": 32,
+      "matched": true,
+      "medianMS": 0.004766599999999997,
+      "spreadMS": 0.00036839999999999356,
+      "top": [
+        744,
+        83,
+        413,
+        414,
+        82
+      ]
+    }
+  ],
+  "errors": [],
+  "matchedCount": 3,
+  "total": 5
+}
