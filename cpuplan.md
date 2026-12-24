@@ -1071,6 +1071,14 @@ short-then-long caption: warm CPU speech starts at about 7.1-7.9 s instead of
 about 1.8 s. `playback-hold90.test.cjs` and the `stop-while-holding-playback`
 scenario in `fallback-v85.test.cjs` cover the logic and Stop.
 
+**Release build (2026-12-25).** `build-release80.cjs` assembles a standalone
+`dist/vieneu-turbo-v8.0`; `release80.test.cjs` serves only that folder. It passes
+with COOP/COEP, without them, from `file://`, and on the GPU path, with audio
+matching V7.5. It exposed a bug in the thread default: switching from GPU mode to
+CPU reused the unshared WASM instance and stayed at one backbone thread. `init()`
+now reloads it, giving 4+1 after a switch and 4+2 on a fresh page. Fallback tests
+now cover 18 scenarios.
+
 ### Acceptance criteria for each optimization
 
 - [ ] Use identical inputs, voice, seed and temperature. Run short/medium/long

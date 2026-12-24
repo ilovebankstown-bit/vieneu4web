@@ -78,6 +78,10 @@ run side by side.
 (`playback72.js`): 2 of 42 runs had a short gap, versus 17 of 42 on V7.5. V8.0
 vs V7.5 is 1.5-1.7x on CPU and unchanged on GPU. See `cpuplan.md`.
 
+**Update 2026-12-25: release build.** `node vieneu-turbo-v8.0/build-release80.cjs`
+writes the uploadable app to `dist/`; test it with `release80.test.cjs`. Rebuild
+after any app change.
+
 ## Suggested next actions
 
 1. Decided 2026-12-24: keep the opt-in bridge as an off-by-default diagnostic.
