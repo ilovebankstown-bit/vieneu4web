@@ -1,21 +1,16 @@
 /* V9.0 automatic speed mode.
- * Desktop computers with a hardware WebGPU adapter run every heavy stage on the
- * GPU; computers without one use the threaded CPU path. A GPU that fails, or is
- * measured slower than this computer's CPU, is remembered and CPU is used.
+ * Devices with a hardware WebGPU adapter run every heavy stage on the GPU, phones
+ * included; others use the CPU path. A GPU that fails, or is measured slower than
+ * the same device's CPU, is remembered and CPU is used.
  */
 (function(global){
-  const VERSION='V90AutoMode/1',DAY=86400000;
-  const cpuStages={audioMode:'cpu',acMode:'cpu',gpuSchedule:'separate',batch59:'0'};
+  // Raise this when a GPU change makes saved speeds and failures out of date.
+  // 2: faster prompt kernel on ARM.
+  const VERSION='V90AutoMode/2',DAY=86400000;
   const SETTINGS=Object.freeze({
     gpu:Object.freeze({device:'v2',audioMode:'gpu',acMode:'gpu',acKernel:'tile8-merge-int',gpuSchedule:'joint',batch59:'2'}),
-    cpu:Object.freeze({device:'cpu',...cpuStages}),
-    // The earlier default. Phones keep it: full GPU is untested there.
-    mixed:Object.freeze({device:'v2',...cpuStages}),
+    cpu:Object.freeze({device:'cpu',audioMode:'cpu',acMode:'cpu',gpuSchedule:'separate',batch59:'0'}),
   });
-  function isMobile(nav=global.navigator||{}){
-    const agent=String(nav.userAgent||'');
-    return Boolean(nav.userAgentData?.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(agent)||(/Macintosh/.test(agent)&&(nav.maxTouchPoints||0)>1);
-  }
   async function probe({gpu=global.navigator?.gpu,nav=global.navigator||{},power='',timeoutMS=3000}={}){
     if(!gpu)return {mode:'cpu',reason:'WebGPU is not available'};
     let timer,adapter;
@@ -28,7 +23,6 @@
     if(info.isFallbackAdapter||adapter.isFallbackAdapter||/swiftshader|llvmpipe|basic render/i.test([info.vendor,info.architecture,info.device,info.description].join(' ')))
       return {mode:'cpu',reason:'Only software graphics are available'};
     const key=VERSION+'/'+JSON.stringify([info.vendor||'',info.architecture||'',nav.userAgent||'',power]);
-    if(isMobile(nav))return {mode:'mixed',reason:'Phone or tablet',key};
     return {mode:'gpu',reason:'Graphics card detected',key};
   }
   function read(storage,key,now=Date.now()){
@@ -45,7 +39,6 @@
   function choose(found,record){
     if(!found.key||found.mode==='cpu')return {mode:'cpu',reason:found.reason};
     if(record.failedAt)return {mode:'cpu',reason:'The graphics card failed recently'};
-    if(found.mode!=='gpu')return {mode:found.mode,reason:found.reason};
     if(record.gpu.length>=2&&best(record.gpu)<1&&(!record.cpu.length||best(record.cpu)>best(record.gpu)))
       return {mode:'cpu',reason:'Graphics card is slower than real time'};
     return {mode:'gpu',reason:found.reason};
@@ -59,5 +52,5 @@
     record[mode]=[...record[mode],{speed:+speed.toFixed(3),at:now}].slice(-3);
     write(storage,found.key,record);
   }
-  global.V90AutoMode={SETTINGS,isMobile,probe,read,choose,recordFailure,recordSpeed};
+  global.V90AutoMode={SETTINGS,probe,read,choose,recordFailure,recordSpeed};
 })(globalThis);

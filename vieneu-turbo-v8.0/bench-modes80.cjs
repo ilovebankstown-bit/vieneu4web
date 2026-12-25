@@ -1,7 +1,7 @@
 'use strict';
 /*
- * Speed modes on the built release folder: 'default' is the mix that was the
- * default until automatic mode, 'gpu' is full GPU, 'auto' leaves the page alone.
+ * Speed modes on the built release folder: 'auto' leaves the page alone. The
+ * 'default' arm in V9.1 and V9.2 was a GPU and CPU mix that no longer exists.
  * Each session is a new browser profile: one first-ever generation, warm runs,
  * then a relaunch of the same profile (a returning visitor). Sessions alternate
  * between arms. Run alone; it opens visible Chrome windows.
@@ -14,15 +14,15 @@ const { chromium } = require('playwright-core');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIR = path.join(ROOT, 'dist', 'vieneu-turbo-v8.0');
-const SAMPLES = path.join(ROOT, 'dist', 'samples-default-vs-gpu');
-const OUT = process.env.OUT || path.join(__dirname, 'V9.1-Default-vs-Full-GPU.json');
+const SAMPLES = path.join(ROOT, 'dist', 'samples-modes');
+const OUT = process.env.OUT || path.join(__dirname, 'Speed-Modes.json');
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm' };
 const captions = [...new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'V9.0-vs-V7.5-GPU.json'), 'utf8')).results.map(r => r.caption))].sort((a, b) => a.length - b.length);
 const TEXTS = { short: captions[0], medium: captions[1], long: captions[2] };
-const FULL = { '#device': 'v2', '#audioMode': 'gpu', '#acMode': 'gpu', '#acKernel': 'tile8-merge-int', '#gpuSchedule': 'joint', '#batch59': '2' };
-const MIXED = { '#device': 'v2', '#audioMode': 'cpu', '#acMode': 'cpu', '#gpuSchedule': 'separate', '#batch59': '0' };
-const ORDER = (process.env.ORDER || 'default,gpu,gpu,default,default,gpu').split(',');
+const FULL = { '#device': 'v2', '#acKernel': 'tile8-merge-int', '#gpuSchedule': 'joint', '#batch59': '2' };
+const CPU = { '#device': 'cpu' };
+const ORDER = (process.env.ORDER || 'cpu,gpu,gpu,cpu,cpu,gpu').split(',');
 const WARM = Number(process.env.WARM || 2);
 const median = values => { const s = [...values].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
@@ -40,11 +40,12 @@ async function open(profile, errors) {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'load' });
   await page.waitForFunction(() => !document.querySelector('#go').disabled, null, { timeout: 30000 });
+  await page.evaluate(() => { const advanced = document.querySelector('#advanced90'); if (advanced) advanced.open = true; });
   return { context, page };
 }
 
 async function generate(page, arm, size, phase, sample) {
-  if (arm !== 'auto') for (const [selector, value] of Object.entries(arm === 'gpu' ? FULL : MIXED)) await page.selectOption(selector, value);
+  if (arm !== 'auto') for (const [selector, value] of Object.entries(arm === 'gpu' ? FULL : CPU)) await page.selectOption(selector, value);
   await page.fill('#line', TEXTS[size]);
   await page.evaluate(() => { globalThis.__v80LastReport = null; globalThis.__v88LastStopState70 = null; });
   await page.click('#go');

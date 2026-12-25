@@ -815,15 +815,13 @@ async function acoustic(h,hist,rng,temp){
   try{
    if(!useGPU&&early){const r=await early;if(r?.error)throw r.error;}
   if(useGPU){const reused=!!audioGPU;try{if(early){const r=await early;if(r?.error)throw r.error}else await openGPUDecoder(log)}finally{profile.decoderSetup.push({reused:!early&&reused,overlapped:!!early,setupMS:early?decoderSetupDuration:0,ms:performance.now()-decStart})}}
+  if(useGPU&&!audioGPU)throw Error('The GPU decoder could not start');
   decoded=await decodeAudio(feed,useGPU);
  }catch(e){
   if(!useGPU)throw e;
-  // Lazy CPU fallback: release failed GPU decoder through coordinator before creating CPU decoder.
+  // No mixing: Generate repeats the text with every stage on CPU.
   await releaseGPUDecoder75?.();
-  useGPU=false;audioMode().value='cpu';profile.decoderFallback=e.message;
-  document.getElementById('audioStats').textContent='CPU fallback · '+e.message;
-  decoder??=await wasmSession70('decoder');
-  decoded=await decodeAudio(feed,false)
+  throw e;
  }
  if(profile){
    lastCodes=feed;

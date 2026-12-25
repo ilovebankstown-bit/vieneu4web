@@ -45,7 +45,7 @@ This writes the complete app (about 115 MB) to `dist/vieneu-turbo-v8.0/`, which 
 | **V7.3** | [`vieneu-turbo-v7.3/`](vieneu-turbo-v7.3/) | V7.2 | GPU-resident streaming KV option, shared RoPE/mask decoder graphs, optional decoder warmup, leading-silence trimming, and binary asset experiments (`mixed-*.bin`, `voices-*.bin`). |
 | **V7.4** | [`vieneu-turbo-v7.4/`](vieneu-turbo-v7.4/) | Diagnostics / scripts | Fixed-capacity persistent KV ring buffer contract & append kernel probes, binary loading/CRC/warmup tests, and detailed startup timeline measurements. |
 | **V7.5** | [`vieneu-turbo-v7.5/`](vieneu-turbo-v7.5/) | V7.3 | **Shipped default (Arm B).** GPU-first initialization + shared `SessionCoordinator` + lazy serialized CPU fallback (**−38.9%** init on GTX 1050 Ti, **−35.8%** on RX 580, 0 timeouts). |
-| **V8.0** | [`vieneu-turbo-v8.0/`](vieneu-turbo-v8.0/) | V7.5 | Automatic speed mode: full GPU on desktops with a graphics card, otherwise CPU on 4+2 threads where supported (**1.5–1.7×** V7.5 on CPU). Gap-resistant multi-part playback. Build with `build-release80.cjs`. |
+| **V8.0** | [`vieneu-turbo-v8.0/`](vieneu-turbo-v8.0/) | V7.5 | Automatic speed mode: full GPU on devices with a working graphics processor, otherwise CPU on 4+2 threads where supported (**1.5–1.7×** V7.5 on CPU). Gap-resistant multi-part playback. Build with `build-release80.cjs`. |
 
 ---
 

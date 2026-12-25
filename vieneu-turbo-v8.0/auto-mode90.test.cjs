@@ -17,8 +17,8 @@ const DAY = 86400000, now = 1e12;
   assert.equal(await mode(gpuWith({ vendor: 'google', architecture: 'swiftshader' })), 'cpu');
   assert.equal(await mode(gpuWith({ ...card, isFallbackAdapter: true })), 'cpu');
   assert.equal(await mode(gpuWith(card, { isFallbackAdapter: true })), 'cpu');
-  assert.equal(await mode(gpuWith({ vendor: 'qualcomm' }), { userAgent: 'Android Mobile' }), 'mixed');
-  assert.equal(await mode(gpuWith({ vendor: 'apple' }), { userAgent: 'Macintosh Safari', maxTouchPoints: 5 }), 'mixed');
+  assert.equal(await mode(gpuWith({ vendor: 'qualcomm' }), { userAgent: 'Android Mobile' }), 'gpu');
+  assert.equal(await mode(gpuWith({ vendor: 'apple' }), { userAgent: 'Macintosh Safari', maxTouchPoints: 5 }), 'gpu');
 
   const found = await A.probe({ gpu: gpuWith(card), nav: desktop }), storage = store();
   const pick = (at = now) => A.choose(found, A.read(storage, found.key, at)).mode;

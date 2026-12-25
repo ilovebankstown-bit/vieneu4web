@@ -1081,11 +1081,13 @@ now cover 18 scenarios.
 
 **Automatic speed mode (2026-12-25).** The page used to default to a GPU backbone
 with a CPU acoustic model and decoder. `auto-mode90.js` now picks full GPU on
-desktops with a hardware adapter and CPU otherwise. Phones keep the old mix, as
-full GPU is untested there. Rules:
+devices with a hardware adapter and CPU otherwise. Rules:
 
 - A GPU run that fails is repeated on CPU at once. If CPU succeeds, CPU is used
-  for a day. A partial GPU fallback finishes, then CPU is used for a day.
+  for a day.
+- There is no GPU and CPU mix. The device setting covers every stage, and a
+  failure in any one stage restarts the text on CPU. The comparison tools still
+  measure both but no longer change the device.
 - CPU is tried after two warm GPU runs slower than real time; the faster wins.
   Speeds are kept for seven days.
 - Changing any engine setting by hand switches the mode to Custom.
@@ -1097,8 +1099,85 @@ Old default against full GPU, warm medians (`V9.1-Default-vs-Full-GPU.json`):
 automatic mode afterwards took 0.47 / 0.94 / 2.01 s
 (`V9.2-Automatic-vs-Old-Default.json`), with audio identical to full GPU. GPU and
 CPU audio differ slightly from each other, so the default reading changed; the
-owner approved this. `auto-mode90-browser.test.cjs` covers 12 cases, including no
-WebGPU and a graphics card lost partway through. Measured on one NVIDIA PC only.
+owner approved this. `auto-mode90-browser.test.cjs` covers 21 cases, including no
+WebGPU and a graphics card lost partway through.
+
+Phones first kept the old mix. The owner then tested three Android phones in a
+separate session (one short sentence; no raw reports in this repository), and they
+moved to full GPU. Synthesis time, excluding loading:
+
+| Phone | Full GPU | CPU | Old mix |
+|---|---:|---:|---:|
+| Motorola Signature, Adreno 8xx, 8 GB | 1.38 s | 6.09 s | 7.03 s |
+| Focus 5G, ARM Valhall, 4 GB | 6.88 s | 15.46 s | 26.60 s |
+| Pixel 2 XL, Adreno 5xx, 4 GB | fell back to CPU, 31.15 s | 30.05 s | fell back to CPU, 29.23 s |
+
+iPhone, iPad, Safari, and AMD and Intel graphics are untested.
+
+**ARM prompt kernel (2026-12-25).** This build was slower on the Focus 5G than
+the table says: 15.4 s on GPU, of which 11.5 s was reading the 81-row prompt.
+CPU took 11.4 s, so automatic mode moved to CPU. Reading eight rows per dispatch
+(`8/64/64`) cut the prompt to 2.1 s and the total to 6.5 s, with identical codes.
+It is now the default on ARM graphics. On the NVIDIA PC all kernels took the same
+time (0.44-0.45 s). Measure phones with `bench-phone90.cjs`.
+
+The finished build then took 5.99 and 5.93 s warm in Automatic mode on the phone
+(`V9.3-Focus-5G.json`), 0.28x real time, with the same codes. The next text went
+to CPU once for comparison, as designed, at 0.17x. The remaining cost is about
+150 ms per 80 ms frame, so live playback is out of reach on this phone.
+
+### 32-bit browsers: not working (Pixel 2 XL, 25 December 2026)
+
+LineageOS's Jelly browser runs pages in a 32-bit WebView 137 process. Two problems:
+
+- **Dictionary unpacking, fixed in the release build.** The Brotli unpacker needs
+  about 157 MB of WebAssembly memory for the 50 MB dictionary. In a stress test it
+  worked 3 times in 8; the browser's own gzip unpacker worked 8 in 8 with the same
+  bytes. `build-release80.cjs` now ships `seadict.js` as gzip (+2 MB).
+- **Loading the voice files, open.** With a clean browser process the page still
+  crashed in an asset worker (SIGTRAP) after Generate, before any speech. The last
+  memory sample was 2.3 GB virtual and 752 MB real. No speed result exists for
+  this phone and browser. The exact file is not known.
+
+### 64-bit Chrome 159 on the same phone: works on CPU (`V9.4-Pixel-2-XL.json`)
+
+The Adreno driver crashes (SIGSEGV in `vulkan.adreno.so`) when the GPU path
+starts, twice in two tries on fresh pages. The app recovered to CPU both times.
+Times are the second run of a short sentence, 24 frames, 1.92 s of audio:
+
+| CPU threads (backbone+ONNX) | Total | Backbone | Acoustic | Decoder |
+|---|---:|---:|---:|---:|
+| 1+1 (phone default) | 18.4 s | 9.2 s | 5.1 s | 3.1 s |
+| 4+2 | 13.5 s | 6.8 s | 3.8 s | 1.7 s |
+| 2+2 | 14.1 s | 6.8 s | 4.1 s | 1.9 s |
+| 4+1 | 16.3 s | 6.0 s | 5.9 s | 3.2 s |
+
+The codes were the same in every run. Threaded rows are one warm run each. The
+phone default was one thread then.
+
+CPU threads on the Focus 5G (`V9.4-Focus-5G-threads.json`), same sentence, runs 2
+and 3 after warm-up, same codes in every run and the same as the Pixel:
+
+| CPU threads | Total | Backbone | Acoustic | Decoder |
+|---|---:|---:|---:|---:|
+| 1+1 (phone default) | 12.1 s | 5.1 s | 4.4 s | 1.5 s |
+| 2+2 | 7.4 s | 3.0 s | 2.5 s | 0.8 s |
+| 4+2 | 7.7 s | 3.6 s | 2.5 s | 0.8 s |
+
+GPU is still faster there (5.9-6.0 s). 2+2 is the better phone candidate: best on
+the Focus 5G, and within 5% of 4+2 on the Pixel, with fewer threads.
+
+**2+2 is the Android default (2026-12-25)** under the desktop conditions: isolated,
+shared memory, at least 8 logical cores, no less than 4 GB reported. In GPU mode
+the backbone stays at 1. Apple phones and tablets keep one thread. The settings
+key is v4, so saved one-thread choices cannot hide it. This replaces the earlier
+"not a phone or tablet" rule for Android. The tables above predate the change.
+
+Finished build, nothing forced: both phones picked 2+2 with no thread failures.
+Focus 5G CPU took 7.0 s (three warm runs). **The Pixel gain did not repeat:** warm
+runs later that day took 20.0-20.3 s with 2+2, 19.2 s with 4+2 and 20.9 s with 1+1.
+Its threads could use all cores. The cause is unknown, so do not count on a gain
+there; the first Pixel thread table was one warm run per row.
 
 ### Acceptance criteria for each optimization
 

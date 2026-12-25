@@ -200,6 +200,7 @@ function serve(base) {
 
 async function waitReady(page) {
   await page.waitForFunction(() => document.querySelector('#go') && !document.querySelector('#go').disabled, null, { timeout: 120000 });
+  await page.evaluate(() => { const advanced = document.querySelector('#advanced90'); if (advanced) advanced.open = true; });
 }
 
 async function runGeneration(page, baseURL, mode, caption, token, prevGen) {
@@ -233,8 +234,8 @@ async function runGeneration(page, baseURL, mode, caption, token, prevGen) {
   }, prevGen);
   const started = await page.evaluate(() => performance.now());
   await page.selectOption('#device', process.env.V80_BENCH_DEVICE || 'cpu');
-  await page.selectOption('#audioMode', process.env.V80_BENCH_AUDIO_MODE || 'cpu');
-  if (process.env.V80_BENCH_AC_MODE) await page.selectOption('#acMode', process.env.V80_BENCH_AC_MODE);
+  if (await page.isVisible('#audioMode')) await page.selectOption('#audioMode', process.env.V80_BENCH_AUDIO_MODE || 'cpu'); // V8.0 follows #device
+  if (process.env.V80_BENCH_AC_MODE && await page.isVisible('#acMode')) await page.selectOption('#acMode', process.env.V80_BENCH_AC_MODE);
   if (process.env.V80_BENCH_AC_KERNEL) await page.selectOption('#acKernel', process.env.V80_BENCH_AC_KERNEL);
   if (process.env.V80_BENCH_GPU_SCHEDULE) await page.selectOption('#gpuSchedule', process.env.V80_BENCH_GPU_SCHEDULE);
    if (process.env.V80_BENCH_GPU_BATCH && process.env.V80_BENCH_DEVICE !== 'cpu') await page.selectOption('#batch59', process.env.V80_BENCH_GPU_BATCH);
@@ -507,7 +508,7 @@ async function benchmarkPage(page, baseURL, mode, caption, runCount = RUNS, diag
   await waitReady(page);
   if (mode === 'v8.0' && process.env.V88_UI_CONCURRENCY_PROBE === '1') {
     await page.selectOption('#device', 'cpu');
-    await page.selectOption('#audioMode', 'cpu');
+    if (await page.isVisible('#audioMode')) await page.selectOption('#audioMode', 'cpu'); // V8.0 follows #device
     const requestedWidth = Math.max(1, Math.min(8, Number(process.env.V88_UI_SENTENCE_WIDTH) || 4));
     await page.selectOption('#sentences69', String(requestedWidth));
   }
@@ -647,7 +648,7 @@ async function benchmarkPage(page, baseURL, mode, caption, runCount = RUNS, diag
   let uiCancelRecoveryProbe = null;
   if (mode === 'v8.0' && process.env.V88_UI_CANCEL_PROBE === '1') {
     await page.selectOption('#device', 'cpu');
-    await page.selectOption('#audioMode', 'cpu');
+    if (await page.isVisible('#audioMode')) await page.selectOption('#audioMode', 'cpu'); // V8.0 follows #device
     await page.fill('#line', caption);
     const cancelStart = await page.evaluate(() => {
       globalThis.__v88CancelProbe = { startedAt: performance.now(), stopSeenAt: null, peakHeap: 0, peakWasm: 0, samples: 0 };

@@ -10,6 +10,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const zlib = require('node:zlib');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'dist', 'vieneu-turbo-v8.0');
@@ -23,6 +24,10 @@ const FOLDERS = [
 const PAYLOADS = ['heads', 'mixed', 'acoustic', 'decoder', 'ort', 'mjs', 'wasm', 'seacore', 'seadict'].map(name => name + '.js');
 // Requested only when an off-by-default diagnostic flag is set.
 const ON_DEMAND = ['sentence-worker88.js', 'sentence-state-worker88.mjs', 'acoustic87.wasm'];
+// The bundled Brotli unpacker needs about 157 MB of WebAssembly memory for the
+// 50 MB dictionary and crashed on a 4 GB phone. The browser unpacks gzip itself,
+// in small pieces, so the release ships the same data as gzip.
+const AS_GZIP = new Set(['seadict.js']);
 const NOTICES = ['LICENSE', 'NOTICE', 'Brotli-license.txt', 'ORT-LICENSE.txt', 'ORT-Notices.txt', 'SEA-LICENSE.txt', 'SEA-Dependencies.txt'];
 const HEADERS = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' };
 
@@ -30,6 +35,18 @@ function locate(name) {
   const folder = FOLDERS.find(candidate => fs.existsSync(path.join(ROOT, candidate, name)));
   if (!folder) throw Error(`Release file not found in any version folder: ${name}`);
   return folder;
+}
+
+function asGzip(source) {
+  const parts = source.toString('latin1').split("'");
+  if (parts.length !== 3) throw Error('Unexpected payload format');
+  const packed = Buffer.from(parts[1], 'base64');
+  if (packed[0] === 31 && packed[1] === 139) return source;
+  const raw = zlib.brotliDecompressSync(packed);
+  const gzip = zlib.gzipSync(raw, { level: 9 });
+  if (!zlib.gunzipSync(gzip).equals(raw)) throw Error('Repacked data does not match');
+  parts[1] = gzip.toString('base64');
+  return Buffer.from(parts.join("'"), 'latin1');
 }
 
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
@@ -44,7 +61,8 @@ fs.rmSync(partial, { recursive: true, force: true });
 fs.mkdirSync(partial, { recursive: true });
 const manifest = [];
 for (const [name, folder] of files) {
-  const data = fs.readFileSync(path.join(ROOT, folder, name));
+  const source = fs.readFileSync(path.join(ROOT, folder, name));
+  const data = AS_GZIP.has(name) ? asGzip(source) : source;
   fs.writeFileSync(path.join(partial, name), data);
   manifest.push({ name, from: folder, bytes: data.length, sha256: crypto.createHash('sha256').update(data).digest('hex') });
 }
