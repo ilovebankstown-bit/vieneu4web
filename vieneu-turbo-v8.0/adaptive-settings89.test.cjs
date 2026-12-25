@@ -58,9 +58,16 @@ const pick=over=>{const d=S.defaultSettings({...base,device:'cpu',...over});retu
 assert.equal(pick({}),'4+2');
 assert.equal(pick({device:'v2'}),'1+2');
 for(const over of [{hardwareConcurrency:4},{crossOriginIsolated:false},{sharedMemory:false},{wasmSimd:false},{deviceMemory:2},{mobile:true},
-  {userAgent:'Mozilla/5.0 (Linux; Android 15) Chrome/140 Mobile'},{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)'},
+  {userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)'},
   {userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari',maxTouchPoints:5},{device:'v2',hardwareConcurrency:4},{device:'gpu'},{device:'classic'}])
   assert.equal(pick(over),'1+1',JSON.stringify(over));
-const report={format:'v89-adaptive-settings-test-v1',tests:10,passed:10};
+// Android phones: 2+2 under the same conditions. Apple phones stay at one thread.
+const android={userAgent:'Mozilla/5.0 (Linux; Android 15) Chrome/140 Mobile',mobile:true};
+assert.equal(pick(android),'2+2');
+assert.equal(pick({...android,deviceMemory:4}),'2+2');
+assert.equal(pick({...android,device:'v2'}),'1+2');
+for(const over of [{hardwareConcurrency:4},{crossOriginIsolated:false},{sharedMemory:false},{wasmSimd:false},{deviceMemory:2},{device:'gpu'}])
+  assert.equal(pick({...android,...over}),'1+1',JSON.stringify(over));
+const report={format:'v89-adaptive-settings-test-v1',tests:11,passed:11};
 fs.writeFileSync(require('node:path').join(__dirname,'V8.9-Settings-Test.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify(report));

@@ -74,6 +74,10 @@ output). See V9.0 in `cpuplan.md`. Hosting must send COOP/COEP headers.
 `V85_SCENARIOS=<names>` runs a subset of `fallback-v85.test.cjs`, so groups can
 run side by side.
 
+**Update 2026-12-25:** capable Android phones now default to 2+2 threads, and the
+release build ships `seadict.js` as gzip. The build ran on
+a Focus 5G (faster) and a Pixel 2 XL (no lasting gain); see `cpuplan.md`.
+
 **Update 2026-12-25: multi-part playback gap fixed** by `PlaybackHold90`
 (`playback72.js`): 2 of 42 runs had a short gap, versus 17 of 42 on V7.5. V8.0
 vs V7.5 is 1.5-1.7x on CPU and unchanged on GPU. See `cpuplan.md`.
@@ -82,9 +86,9 @@ vs V7.5 is 1.5-1.7x on CPU and unchanged on GPU. See `cpuplan.md`.
 writes the uploadable app to `dist/`; test it with `release80.test.cjs`. Rebuild
 after any app change.
 
-**Update 2026-12-25: automatic speed mode.** Full GPU is the default on desktops
+**Update 2026-12-25: automatic speed mode.** Full GPU is the default on devices
 with a graphics card; see `cpuplan.md`. Test the built folder with
-`auto-mode90-browser.test.cjs`. Integrated and AMD graphics are unmeasured.
+`auto-mode90-browser.test.cjs`. AMD and Intel graphics and iPhones are unmeasured.
 
 ## Suggested next actions
 

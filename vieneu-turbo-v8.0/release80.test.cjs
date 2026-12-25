@@ -43,6 +43,7 @@ async function run(mode) {
     page.on('requestfailed', request => { if (!request.url().startsWith('blob:')) problems.push(`failed ${request.url()}`); });
     await page.goto(server ? `http://127.0.0.1:${server.address().port}/` : pathToFileURL(path.join(DIR, 'index.html')).href, { waitUntil: 'load' });
     await page.waitForFunction(() => !document.querySelector('#go').disabled, null, { timeout: 30000 });
+    await page.evaluate(() => { const advanced = document.querySelector('#advanced90'); if (advanced) advanced.open = true; });
     if (!/V8\.0/.test(await page.title())) problems.push('title is ' + await page.title());
     const generate = async setup => {
       await page.evaluate(() => { globalThis.__v80LastReport = null; globalThis.__v88LastStopState70 = null; });
@@ -69,19 +70,20 @@ async function run(mode) {
     if (picked === 'gpu' ? !result.untouched.verifiedGPU || result.untouched.wavHash !== expected('GPU') : picked !== 'cpu' || result.untouched.wavHash !== expected('CPU'))
       problems.push('automatic mode: ' + JSON.stringify(result.untouched));
     if (mode === 'gpu') {
-      result.full = await generate({ '#device': 'v2', '#audioMode': 'gpu', '#acMode': 'gpu', '#acKernel': 'tile8-merge-int', '#gpuSchedule': 'joint', '#batch59': '2' });
+      result.full = await generate({ '#device': 'v2', '#acKernel': 'tile8-merge-int', '#gpuSchedule': 'joint', '#batch59': '2' });
       if (result.full.wavHash !== expected('GPU')) problems.push('GPU audio differs from V7.5');
       if (!result.full.verifiedGPU) problems.push('GPU path was not used');
     } else {
       const capable = mode === 'isolated' && await page.evaluate(() => navigator.hardwareConcurrency) >= 8;
       const cpu = async (name, threads) => {
-        const run = result[name] = await generate({ '#device': 'cpu', '#audioMode': 'cpu' });
+        const run = result[name] = await generate({ '#device': 'cpu' });
         if (run.wavHash !== expected('CPU')) problems.push(`${name}: audio differs from V7.5`);
         if (run.threads !== threads) problems.push(`${name}: threads ${run.threads}, expected ${threads}`);
       };
       await cpu('switchedToCPU', capable ? '4+2' : '1+1');
       await page.reload({ waitUntil: 'load' });
       await page.waitForFunction(() => !document.querySelector('#go').disabled, null, { timeout: 30000 });
+      await page.evaluate(() => { const advanced = document.querySelector('#advanced90'); if (advanced) advanced.open = true; });
       await cpu('cpuFirst', capable ? '4+2' : '1+1');
     }
     return { ...result, problems, passed: !problems.length };

@@ -84,12 +84,15 @@ async function runScenario(browser, url, scenario) {
   const page = await context.newPage();
   const consoleErrors = [], pageErrors = [], failedRequests = [];
   page.on('pageerror', error => pageErrors.push(error.message));
-  page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+  // ONNX logs its warnings as errors. This one is normal: the GPU decoder runs
+  // shape operations on CPU.
+  page.on('console', message => { if (message.type() === 'error' && !/\[W:onnxruntime:.*(VerifyEachNodeIsAssignedToAnEp|Rerunning with verbose output)/.test(message.text())) consoleErrors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) failedRequests.push({ status: response.status(), url: response.url() }); });
   page.on('requestfailed', request => failedRequests.push({ error: request.failure()?.errorText, url: request.url() }));
   try {
     await page.goto(`${url}/index.html?scenario=${encodeURIComponent(scenario.name)}`, { waitUntil: 'load' });
     await page.waitForFunction(() => document.querySelector('#go') && !document.querySelector('#go').disabled, null, { timeout: 120000 });
+    await page.evaluate(() => { const advanced = document.querySelector('#advanced90'); if (advanced) advanced.open = true; });
     await page.evaluate(() => {
       globalThis.__v85LastReport = null;
       globalThis.__v85Cancelled = false;
@@ -126,7 +129,6 @@ async function runScenario(browser, url, scenario) {
         }).observe(status, { childList: true, characterData: true, subtree: true });
       });
       await page.selectOption('#device', 'cpu');
-      await page.selectOption('#audioMode', 'cpu');
       await page.fill('#line', LONG_CAPTION);
       await page.click('#go');
       await page.waitForFunction(() => globalThis.__v90StopStarts != null && !document.querySelector('#go').disabled, null, { timeout: 60000 });
@@ -136,14 +138,12 @@ async function runScenario(browser, url, scenario) {
     }
     for (const device of scenario.firstDevices ?? []) {
       await page.selectOption('#device', device);
-      await page.selectOption('#audioMode', 'cpu');
       await page.fill('#line', CAPTION);
       await page.click('#go');
       await page.waitForFunction(() => globalThis.__v80LastReport && !document.querySelector('#go').disabled, null, { timeout: 60000 });
       await page.evaluate(() => { globalThis.__v80LastReport = null; });
     }
     await page.selectOption('#device', 'cpu');
-    await page.selectOption('#audioMode', 'cpu');
     await page.fill('#line', CAPTION);
     const startedAt = Date.now();
     await page.click('#go');
@@ -218,7 +218,8 @@ async function runScenario(browser, url, scenario) {
     { name: 'default-startup-failure', flags: { cores: 16, testFail: true }, expected: { mode: 'serial-fallback', active: false, minFailures: 1 } },
     { name: 'default-few-cores', flags: { cores: 4 }, expected: { mode: 'serial', active: false, configured: 1, observed: 0, failures: 0, onnx: 1 } },
     { name: 'default-non-isolated', isolated: false, flags: { cores: 16 }, expected: { mode: 'serial', active: false, configured: 1, observed: 0, failures: 0, onnx: 1 } },
-    { name: 'default-android', userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36', flags: { cores: 8 }, expected: { mode: 'serial', active: false, configured: 1, observed: 0, failures: 0, onnx: 1 } },
+    { name: 'default-android', userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36', flags: { cores: 8 }, expected: { mode: 'threaded', active: true, configured: 2, observed: 2, failures: 0, onnx: 2 } },
+    { name: 'default-iphone', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', flags: { cores: 8 }, expected: { mode: 'serial', active: false, configured: 1, observed: 0, failures: 0, onnx: 1 } },
     { name: 'stop-while-holding-playback', stopWhileHeld: true, flags: { cores: 16 }, expected: { mode: 'threaded', active: true, configured: 4, observed: 4, failures: 0, onnx: 2 } },
     { name: 'override-one-thread', flags: { cores: 16, threads: 1, backbone: 1 }, expected: { mode: 'serial', active: false, configured: 1, observed: 0, failures: 0, onnx: 1 } },
   ];

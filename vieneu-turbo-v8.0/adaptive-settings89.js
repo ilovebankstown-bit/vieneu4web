@@ -5,8 +5,10 @@
  */
 (function(global){
   // v2: v1 entries could hold the old one-thread default. v3: so could GPU mode's.
-  const VERSION='v89-adaptive-settings-v3';
+  // v4: and so could Android phones.
+  const VERSION='v89-adaptive-settings-v4';
   const desktopDefault=Object.freeze({backboneThreads:4,onnxThreads:2,layoutFlags:0,source:'desktop-default'});
+  const androidDefault=Object.freeze({backboneThreads:2,onnxThreads:2,layoutFlags:0,source:'android-default'});
   const conservative=Object.freeze({backboneThreads:1,onnxThreads:1,layoutFlags:0,source:'conservative'});
   function capabilityFingerprint(input={}){
     const hardware=Math.max(1,Math.floor(Number(input.hardwareConcurrency)||global.navigator?.hardwareConcurrency||1));
@@ -24,18 +26,20 @@
       key:JSON.stringify([VERSION,hardware,deviceMemory,isolated,shared,userAgent,modelVersion,runtimeVersion,wasmSimd,wasmRelaxedSimd])
     };
   }
-  // Measured best on a 16-thread desktop (V8.5-Sweep.json). Phones, tablets and
-  // smaller machines are unmeasured, so they keep one thread.
+  // Desktop: measured best on a 16-thread PC (V8.5-Sweep.json). Android: best on
+  // a Focus 5G and close to best on a Pixel 2 XL (V9.4-*.json). Apple phones and
+  // tablets and smaller machines are unmeasured, so they keep one thread.
   function defaultSettings(input={}){
     const caps=capabilityFingerprint(input),nav=global.navigator||{};
     const touchMac=/Macintosh/.test(caps.userAgent)&&(input.maxTouchPoints??nav.maxTouchPoints??0)>1;
     const mobile=Boolean(input.mobile??nav.userAgentData?.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(caps.userAgent)||touchMac;
+    const android=/Android/i.test(caps.userAgent);
     const gpuMode=input.device==='v2';
-    const capable=(input.device==='cpu'||gpuMode)&&caps.isolated&&caps.shared&&caps.wasmSimd&&!mobile&&
+    const capable=(input.device==='cpu'||gpuMode)&&caps.isolated&&caps.shared&&caps.wasmSimd&&(!mobile||android)&&
       caps.hardwareConcurrency>=8&&(!caps.deviceMemory||caps.deviceMemory>=4);
     // ONNX fixes its thread count when it first opens, so GPU mode opens it with
     // the CPU count too. Falling back to CPU then keeps the full speed.
-    return capable?{...desktopDefault,...(gpuMode?{backboneThreads:1}:{})}:{...conservative};
+    return capable?{...(android?androidDefault:desktopDefault),...(gpuMode?{backboneThreads:1}:{})}:{...conservative};
   }
   function clampThreads(value,min,max){return Math.max(min,Math.min(max,Math.floor(Number(value)||min)));}
   function validateSettings(candidate,caps){
@@ -109,5 +113,5 @@
     return {...conservative,key:caps.key,fingerprint:caps,reason:'no validated settings'};
   }
   function recordFailure(storage,key){removeEntry(storage,key);}
-  global.V89AdaptiveSettings={version:VERSION,conservative,desktopDefault,defaultSettings,capabilityFingerprint,validateSettings,memoryPressure,chooseSettings,recordFailure};
+  global.V89AdaptiveSettings={version:VERSION,conservative,desktopDefault,androidDefault,defaultSettings,capabilityFingerprint,validateSettings,memoryPressure,chooseSettings,recordFailure};
 })(globalThis);

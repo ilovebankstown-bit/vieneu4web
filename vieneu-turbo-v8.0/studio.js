@@ -24,7 +24,11 @@ function wave(y){
   let compare59=null,hybridTest=null,acousticReductionTest=null,acousticFusionTest=null,trace59=[],warmTest=null,backboneTest=null,series=[],repeating=false,gpuTest=false;
   const experiments64={sampling64:'Sampling',prefill64:'Prefill',mat64:'INT8 matrices',prefix64:'Prompt cache',joint64:'Combined'};
   const results64={};
-  const settings64=()=>({sampling:$('sampling64').value,prefill:$('prefill64').value,mat:+$('mat64').value,prefix:$('prefix64').checked});
+  // The V6.3 kernel reads four prompt rows at a time. On ARM Valhall that took
+  // 11.5 s for a short sentence; eight rows took 2.1 s with identical codes.
+  // It made no difference on NVIDIA, so other hardware keeps V6.3.
+  const prefill90=()=>$('prefill64').value!=='auto'?$('prefill64').value:backbone?.info?.vendor==='arm'?'8/64/64':'';
+  const settings64=()=>({sampling:$('sampling64').value,prefill:prefill90(),mat:+$('mat64').value,prefix:$('prefix64').checked});
  const hybridConfig=()=>Object.fromEntries(Object.entries(backbone?.hybrid||{}).map(([kind,choice])=>[kind,choice.config]));
  const median=values=>{
   const sorted=values.slice().sort((a,b)=>a-b);
@@ -324,14 +328,16 @@ $('repeat3').onclick=async()=>{
   // Automatic speed mode. Settings changed since it last applied, by hand or by a
   // tuning button, belong to the user: the mode becomes Custom and leaves them be.
   const Auto90=V90AutoMode;
+  // Generate sits between the two groups of settings, which lock together.
+  new MutationObserver(()=>{$('controls90').disabled=$('controls').disabled}).observe($('controls'),{attributes:true,attributeFilter:['disabled']});
   let found90={mode:'cpu',reason:'Not checked yet'},applied90=null,sessionFailure90=null;
-  const completed90={gpu:0,cpu:0,mixed:0};
+  const completed90={gpu:0,cpu:0};
   const storage90=()=>{try{return localStorage}catch{return null}};
   const snapshot90=()=>JSON.stringify(Object.keys(Auto90.SETTINGS.gpu).map(id=>$(id).value));
   function apply90(mode,reason){
    for(const [id,value] of Object.entries(Auto90.SETTINGS[mode]))$(id).value=value;
    applied90=snapshot90();
-   $('modeInfo90').textContent='Using '+{gpu:'GPU',cpu:'CPU',mixed:'GPU + CPU'}[mode]+(reason?' · '+reason:'');
+   $('modeInfo90').textContent='Using '+{gpu:'GPU',cpu:'CPU'}[mode]+(reason?' · '+reason:'');
    return mode;
   }
   function custom90(){$('mode90').value='custom';$('modeInfo90').textContent='';applied90=null;}
@@ -346,16 +352,22 @@ $('repeat3').onclick=async()=>{
   $('mode90').onchange=()=>{
    const mode=$('mode90').value;
    if(mode==='auto'){sessionFailure90=null;chooseAuto90();}
-   else if(mode==='custom')custom90();
+   else if(mode==='custom'){custom90();$('advanced90').open=true;}
    else apply90(mode);
   };
   $('power').addEventListener('change',()=>{sessionFailure90=null;detect90();});
   for(const id of Object.keys(Auto90.SETTINGS.gpu))$(id).addEventListener('change',()=>{
-   // A CPU backbone chosen by hand means CPU, not CPU mixed with GPU stages.
-   if(id==='device'&&applied90&&!['v2','gpu','original'].includes($('device').value))
-    for(const [key,value] of Object.entries(Auto90.SETTINGS.cpu))if(key!=='device')$(key).value=value;
+   if(id==='device')for(const [key,value] of Object.entries(Auto90.SETTINGS[onGPU90()?'gpu':'cpu']))if(key!=='device')$(key).value=value;
+   unify90();
    custom90();
   });
+  // Every stage runs on the device chosen for the backbone. A GPU and CPU mix was
+  // slower than plain CPU on phones and far slower than full GPU everywhere.
+  const onGPU90=()=>['v2','gpu','original'].includes($('device').value);
+  function unify90(){
+   $('acMode').value=$('audioMode').value=onGPU90()?'gpu':'cpu';
+   if(!onGPU90()){$('gpuSchedule').value='separate';$('batch59').value='0';}
+  }
   // A lost device can leave its cleanup unresolved, so CPU does not wait for it.
   async function leaveGPU90(){
    for(const engine of engines.splice(0))try{engine.dispose()}catch{}
@@ -366,6 +378,8 @@ $('repeat3').onclick=async()=>{
  $('go').onclick=async(event)=>{
  if(applied90&&snapshot90()!==applied90)custom90();
  const auto90=$('mode90').value==='auto'&&(event?.isTrusted||event?.retry90)?chooseAuto90():null;
+ unify90();
+ const recover90=onGPU90()&&(event?.isTrusted||event?.retry90);
  let retry90=null,canRetry90=false;
  if(!repeating){warmTest=null;series=[];$('runStats').textContent=''}
  const bits=4,name=$('voice').value,device=$('device').value,seed=+$('seed').value,temp=+$('temp').value;
@@ -526,7 +540,7 @@ $('repeat3').onclick=async()=>{
      playbackRequested:!!live,underruns:playback.underruns,playbackHold90:hold90?{released:hold90.released,heldMS:hold90.heldMS,silenceMS:hold90.silenceMS}:null,
      requestWallMS:performance.now()-requestedAt,assetSources:{...assetSources70},startup,streaming:profile.streaming??null,
        playbackBuffer:incremental?{buffered:playback.buffered,highWater:playback.highWater,minBuffer:playback.minBuffer,underrunEvents:playback.underrunEvents??[],error:playback.error??null}:null});
-  const fallback=profile.sentenceFallback||profile.sentenceWorkerFallback||profile.batchFallback||profile.jointFallback||profile.decoderFallback||profile.acFallback||null;
+  const fallback=profile.sentenceFallback||profile.sentenceWorkerFallback||profile.batchFallback||null;
    series.push({settings,batch:profile.batch||0,batches:profile.batches,batchSegments:profile.batchSegments,decoderSetup:profile.decoderSetup,selectionSource:backbone.selectionSource,backboneKernel:backbone.choice?.label,generationId,total,requestedGPU:gpuTest,verifiedGPU:!fallback&&ended&&profile.frames>0&&profile.jointFrames===profile.frames&&profile.acKernel==='tile8-merge-int'&&profile.decoderRuns.every(r=>r.provider==='WebGPU + WASM'&&r.adapter&&!r.adapter.fallback)&&!backbone.info?.software,fallback,frames:profile.frames,mode:profile.jointFrames?'joint':profile.acousticGPUFrames?'gpu':'cpu',kernel:profile.acKernel,decoder:profile.decoderRuns.map(x=>x.provider).join(', '),decoderMS:profile.decoder,timing});
           if(auto90){
            const failure=event.retry90??(auto90==='cpu'?null:fallback);
@@ -534,10 +548,11 @@ $('repeat3').onclick=async()=>{
            // First runs include compilation; hidden pages are throttled.
            else if(completed90[auto90]++&&ended&&length>1.5&&!document.hidden&&changes90===visibilityChanges)Auto90.recordSpeed(storage90(),found90,auto90,length/seconds);
           }
-          const report={autoMode90:auto90?{mode:auto90,reason:$('modeInfo90').textContent,recoveredFrom:event.retry90??null}:null,timing,series,generationId,version:'Turbo GPU V8.0 CPU/WASM',date:new Date().toISOString(),device,preference:$('power').value,adapter:backbone.info,browser:navigator.userAgent,tuning:backbone.stats,units:'ms',total,audioSeconds:length,realTime:length/seconds,ended,voice:name,seed,temp,segments:parts.length,settings,profile,acousticCodes:profile.acousticCodes??null,stopFlags:profile.stopFlags??null,other:total-partsMS,gpuCompute:gpu,submitThroughMap:span};
+          const report={autoMode90:auto90?{mode:auto90,reason:$('modeInfo90').textContent,recoveredFrom:event.retry90??null}:event?.retry90?{mode:null,reason:$('modeInfo90').textContent,recoveredFrom:event.retry90}:null,timing,series,generationId,version:'Turbo GPU V8.0 CPU/WASM',date:new Date().toISOString(),device,preference:$('power').value,adapter:backbone.info,browser:navigator.userAgent,tuning:backbone.stats,units:'ms',total,audioSeconds:length,realTime:length/seconds,ended,voice:name,seed,temp,segments:parts.length,settings,profile,acousticCodes:profile.acousticCodes??null,stopFlags:profile.stopFlags??null,other:total-partsMS,gpuCompute:gpu,submitThroughMap:span};
           globalThis.__v80LastReport=report;
  $('summary').textContent=Object.entries({'Prompt embeddings':profile.embeddings,'Prompt backbone':profile.prompt,'Frame backbone':profile.generation,'Joint backbone + acoustic':profile.jointGPU,'GPU acoustic incl. scoring':profile.acousticGPU,'CPU acoustic inference':profile.acoustic,'Output projections':profile.projections,'Token sampling':profile.sampling,'Decoder':profile.decoder,'Other and scheduling':total-partsMS,'Total':total,'Backbone GPU compute':gpu,'Joint GPU compute':timing.jointComputeMS,'Acoustic open':timing.acousticOpenMS,'Decoder open':timing.decoderOpenMS,'Model initialization (outside total)':modelInitMS,'Total including initialization':timing.includingInitMS,'Submit through map (included)':profile.jointFrames?timing.mapMS:span}).map(([k,v])=>k+'  '+ms(v)).join('\n');
- $('tune57').disabled=$('compareJointKernels').disabled=$('compareSchedule').disabled=!(backbone instanceof TurboGPU)||!jointBench.length;$('prof60').disabled=$('compareAc').disabled=$('compareAudio').disabled=false;$('saveProfile').disabled=false;
+ $('tune57').disabled=$('compareJointKernels').disabled=$('compareSchedule').disabled=!(backbone instanceof TurboGPU)||!jointBench.length;$('compareAc').disabled=!acBench.length;$('prof60').disabled=$('compareAudio').disabled=false;
+ if(onGPU90()&&!jointBench.length)$('acStats').textContent=$('scheduleStats').textContent='To use these comparisons, set Joint GPU frame readback to V5.8 baseline and generate again.';$('saveProfile').disabled=false;
  $('summary').textContent+='\nDecoder path · '+profile.decoderRuns.map(r=>r.provider).join(', ');
    $('summary').textContent+='\nFirst PCM from Generate  '+ms(timing.firstPCMMS)+'\nFirst output estimate  '+ms(timing.firstOutputEstimateMS)+'\nSpeech offset in PCM  '+ms(timing.speechOffsetMS)+'\nPlayback underruns  '+timing.underruns;
          $('saveProfile').onclick=()=>{const a=document.createElement('a');a.download='Turbo-V8.0-'+(report.adapter?.vendor||device)+'-'+(report.preference||'default')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({...report,timing:{...timing,...speechTiming(),underruns:playback.underruns},results64,decoderProfile60,compare59,hybridTest,acousticReductionTest,acousticFusionTest,warmTest,backboneTest,decoderTest,acousticTest,scheduleTest,jointKernelTest},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
@@ -547,7 +562,7 @@ $('repeat3').onclick=async()=>{
   a.onplay=()=>{$('stopPlayback70').onclick();document.querySelectorAll('audio').forEach(x=>{if(x!==a)x.pause()});};
   playback.finish(()=>$('stopPlayback70').onclick());
   log((ended?'Ready · timing excludes model loading.':'Frame limit reached. Try a shorter sentence.')+(profile.sentenceFallback?' Serial fallback: '+profile.sentenceFallback:''))
-      }catch(e){$('stopPlayback70').onclick();if(auto90&&auto90!=='cpu'&&canRetry90&&!stopped&&!runState.cancelled)retry90=e.message||'GPU error';log(stopped?'Generation stopped.':(device==='v2'||device==='gpu'||device==='original'?'Try CPU mode. ':'')+e.message)}
+      }catch(e){$('stopPlayback70').onclick();if(recover90&&canRetry90&&!stopped&&!runState.cancelled)retry90=e.message||'GPU error';log(stopped?'Generation stopped.':(device==='v2'||device==='gpu'||device==='original'?'Try CPU mode. ':'')+e.message)}
   finally{if(auto90)applied90=snapshot90();/* engine fallbacks are not user choices */hold90?.close();if(typeof __v88CloseProductionWorker==='function')__v88CloseProductionWorker();await firstStream?.cancel();await Promise.allSettled([streamPreparation,decoderPreparation]);acousticPayload71=null;profile=null;window.forceTest=false;if(!repeating){$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}if(activeGeneration70===runState)activeGeneration70=window.__v88ActiveGeneration70=null;if(runState.cancelled)log('Generation stopped.');if(!retry90)window.__v88LastStopState70={cancelled:runState.cancelled,status:$('status').textContent}}
  // Nothing is awaited between unlocking the controls above and locking them in
  // the retry, except cleanup, during which they stay locked. The failure is only
@@ -557,7 +572,8 @@ $('repeat3').onclick=async()=>{
   await leaveGPU90();
   $('stop').hidden=true;$('controls').disabled=$('go').disabled=false;
   if(stopped){log('Generation stopped.');window.__v88LastStopState70={cancelled:true,status:$('status').textContent};return;}
-  sessionFailure90=retry90.slice(0,120);
+  if($('mode90').value==='auto')sessionFailure90=retry90.slice(0,120);
+  else{$('mode90').value='cpu';apply90('cpu','The graphics card failed · '+retry90.slice(0,120));}
   await $('go').onclick({retry90,live70:live});
   if(!series.length)sessionFailure90=null;
  }
@@ -697,11 +713,12 @@ $('compareAudio').onclick=async()=>{
  const status=$('audioStats');
  status.textContent='Comparing the last segment…';
  try{
+  decoder??=await wasmSession70('decoder'); // full GPU mode never opened it
   const r=await measureAudio(lastCodes,log,()=>stopped);
-  decoderTest={...r,sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString()};audioMode().value=r.selected;
-  status.textContent='CPU '+r.cpuMedian.toFixed(1)+' ms · WebGPU '+r.gpuMedian.toFixed(1)+' ms · '+r.ratio.toFixed(2)+'× · '+(r.identical?'Identical samples':r.snrDB.toFixed(1)+' dB signal-to-error ratio')+' · '+r.dispatchesPerPass+' dispatches per pass. Next generation uses '+r.selected.toUpperCase()+'.';
+  decoderTest={...r,sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString()};
+  status.textContent='CPU '+r.cpuMedian.toFixed(1)+' ms · WebGPU '+r.gpuMedian.toFixed(1)+' ms · '+r.ratio.toFixed(2)+'× · '+(r.identical?'Identical samples':r.snrDB.toFixed(1)+' dB signal-to-error ratio')+' · '+r.dispatchesPerPass+' dispatches per pass.';
   log('Comparison complete. Save the JSON report below.')
- }catch(e){audioMode().value='cpu';decoderTest={error:e.message,sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString()};status.textContent=e.message+' · CPU selected.';log('Comparison ended.')}
+ }catch(e){decoderTest={error:e.message,sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString()};status.textContent=e.message;log('Comparison ended.')}
  finally{$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}
 };
 
@@ -745,7 +762,7 @@ window.frameStep=async function(input,pos,hist,rng,temp,log){
    profile.jointCalls.push({openMS:ready-t,bookkeepingMS:done-ready-r.wall,encodeMS:r.wall-r.submitThroughMap-r.hostRead,rows:input.length/H,position:pos,wall:r.wall,backboneGPU:r.backboneGPU,acousticGPU:r.acousticGPU,submitThroughMap:r.submitThroughMap,hostRead:r.hostRead});
    profile.calls.push({rows:input.length/H,position:pos,wall:null,gpu:r.backboneGPU,submitThroughMap:null,joint:true});
    trace59.push(...r.codes,Number(r.end));return [r.codes,r.end]
-  }catch(e){profile.jointFallback=e.message;profile.jointGPU+=performance.now()-t;$('gpuSchedule').value='separate';$('acMode').value='cpu';$('scheduleStats').textContent='Joint fallback · '+e.message;log('Using separate backbone and CPU acoustic')}
+  }catch(e){$('scheduleStats').textContent='GPU failed · '+e.message;throw e}
  }
  const bt=performance.now(),h=await backbone.run(input,pos);
  const wall=performance.now()-bt;profile[pos?'generation':'prompt']+=wall;
@@ -763,7 +780,7 @@ window.acousticStep=async function acousticStep(h,hist,rng,temp,log){
    profile.acKernel=g.variant;profile.acAdapter=g.info;profile.acousticGPUFrames++;profile.acShared=!!g.shared;profile.acousticCalls.push({frame:profile.acIndex,wall:performance.now()-t,gpu:g.gpuMS??null});
    pushCodes(out[0],hist);
    return out
-  }catch(e){profile.acFallback=e.message;$('acMode').value='cpu';$('acStats').textContent='CPU fallback · '+e.message;log('Using CPU acoustic engine')}
+  }catch(e){$('acStats').textContent='GPU failed · '+e.message;throw e}
   finally{profile.acousticGPU+=performance.now()-t}
  }
  let i=0;return acoustic(h,hist,()=>rand[i++],temp)
@@ -807,12 +824,11 @@ $('compareAc').onclick=async()=>{
    catch(e){selected='cpu';setupError=e.message}
   }
   acousticTest={sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString(),preference:$('power').value,cpu,cpuMedian,variants,selected,selectedVariant:selected==='gpu'?best.variant:null,fastestVariant:fastest?.variant||null,preferredGPUVariant:preferred?.variant||null,setupError};
-  $('acMode').value=selected;
   if(preferred)$('acKernel').value=preferred.variant;
-  status.textContent='CPU '+cpuMedian.toFixed(2)+' ms/frame\n'+variants.map(v=>v.error?v.variant+' · '+v.error:v.variant+' · '+v.gpuMedian.toFixed(2)+' ms · '+v.dispatches+' dispatches · '+v.matched+'/'+v.total+' codes · '+v.stopMatches+'/'+v.checks.length+' stop flags').join('\n')+'\nNext run uses '+selected.toUpperCase()+(selected==='gpu'?' · '+best.variant:'.')+(setupError?' · '+setupError:'');
+  status.textContent='CPU '+cpuMedian.toFixed(2)+' ms/frame\n'+variants.map(v=>v.error?v.variant+' · '+v.error:v.variant+' · '+v.gpuMedian.toFixed(2)+' ms · '+v.dispatches+' dispatches · '+v.matched+'/'+v.total+' codes · '+v.stopMatches+'/'+v.checks.length+' stop flags').join('\n')+(preferred?'\nSelected kernel · '+preferred.variant:'')+(setupError?' · '+setupError:'');
   status.style.whiteSpace='pre-line';
 
- }catch(e){acousticTest={error:e.message,sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString()};$('acMode').value='cpu';status.textContent=e.message+' · CPU selected.'}
+ }catch(e){acousticTest={error:e.message,sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString()};status.textContent=e.message}
  finally{$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}
 };
 
@@ -881,11 +897,10 @@ $('compareSchedule').onclick=async()=>{
    catch(e){setupError=e.message;selected='separate'}
   }
   $('gpuSchedule').value=selected;
-  $('acMode').value=useGPU&&!setupError?'gpu':'cpu';
   scheduleTest={sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString(),kernel,preference:$('power').value,adapter:backbone.info,cpuAcousticTimes:cpuTimes,cpuBackboneTimes,cpuHybridTimes,cpuHybridTotal,variants,selectedSchedule:selected,selectedAcoustic:$('acMode').value,setupError};
   status.style.whiteSpace='pre-line';
-  status.textContent='CPU acoustic + GPU backbone · '+cpuHybridTotal.toFixed(1)+' ms\n'+variants.map(v=>v.error?v.mode+' · '+v.error:v.mode+' · '+v.total.toFixed(1)+' ms total · '+v.frameMedian.toFixed(2)+' ms/frame · '+v.matched+'/'+v.codeTotal+' codes').join('\n')+'\nNext run: '+selected+' / '+$('acMode').value+(setupError?' · '+setupError:'');
- }catch(e){scheduleTest={error:e.message,sourceGeneration:lastCompletedGeneration};$('gpuSchedule').value='separate';$('acMode').value='cpu';status.textContent=e.message+' · CPU acoustic selected.'}
+  status.textContent='CPU acoustic + GPU backbone · '+cpuHybridTotal.toFixed(1)+' ms\n'+variants.map(v=>v.error?v.mode+' · '+v.error:v.mode+' · '+v.total.toFixed(1)+' ms total · '+v.frameMedian.toFixed(2)+' ms/frame · '+v.matched+'/'+v.codeTotal+' codes').join('\n')+'\nNext GPU run: '+selected+(setupError?' · '+setupError:'');
+ }catch(e){scheduleTest={error:e.message,sourceGeneration:lastCompletedGeneration};status.textContent=e.message}
  finally{$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}
 };
 
@@ -949,10 +964,10 @@ $('compareJointKernels').onclick=async()=>{
    catch(e){selected='cpu';setupError=e.message}
   }
   if(preferred)$('acKernel').value=preferred.kernel;
-  $('gpuSchedule').value='joint';$('acMode').value=selected;
+  $('gpuSchedule').value='joint';
   jointKernelTest={sourceGeneration:lastCompletedGeneration,testedAt:new Date().toISOString(),adapter:backbone.info,preference:$('power').value,cpuTotal,cpuTimes,variants,selected,selectedKernel:selected==='gpu'?preferred.kernel:null,preferredGPUKernel:preferred?.kernel||null,setupError};
-  status.textContent='GPU backbone + CPU acoustic · '+cpuTotal.toFixed(1)+' ms\n'+variants.map(v=>v.error?v.kernel+' · '+v.error:v.kernel+' · '+v.total.toFixed(1)+' ms · '+v.frameMedian.toFixed(2)+' ms/frame · '+v.matched+'/'+v.codeTotal+' codes · '+v.dispatches+' acoustic dispatches').join('\n')+'\nNext run: '+selected+(selected==='gpu'?' · '+preferred.kernel:'')+(setupError?' · '+setupError:'');
- }catch(e){jointKernelTest={error:e.message,sourceGeneration:lastCompletedGeneration};$('acMode').value='cpu';status.textContent=e.message+' · CPU acoustic selected.'}
+  status.textContent='GPU backbone + CPU acoustic · '+cpuTotal.toFixed(1)+' ms\n'+variants.map(v=>v.error?v.kernel+' · '+v.error:v.kernel+' · '+v.total.toFixed(1)+' ms · '+v.frameMedian.toFixed(2)+' ms/frame · '+v.matched+'/'+v.codeTotal+' codes · '+v.dispatches+' acoustic dispatches').join('\n')+(preferred?'\nSelected kernel · '+preferred.kernel:'')+(setupError?' · '+setupError:'');
+ }catch(e){jointKernelTest={error:e.message,sourceGeneration:lastCompletedGeneration};status.textContent=e.message}
  finally{$('controls').disabled=$('go').disabled=false;$('stop').hidden=true}
 };
 
@@ -1006,9 +1021,9 @@ $('tune57').onclick=async()=>{
   const chosen=winner&&(!tests[0].ok||winner.ms<tests[0].ms*.97)?winner:tests[0];
   b.choice=options.find(o=>o.tag===chosen.tag);
   if(chosen.ok&&!document.hidden)try{localStorage.setItem(b.savedKey,JSON.stringify({at:Date.now(),tag:chosen.tag,baseline:base.tag}));b.selectionSource='tuned'}catch{}
-  $('gpuSchedule').value='joint';$('acKernel').value=kernel;$('acMode').value=chosen.ok?'gpu':'cpu';
+  $('gpuSchedule').value='joint';$('acKernel').value=kernel;
   backboneTest={sourceGeneration:lastCompletedGeneration,tests,notes,selected:chosen.tag,passed:chosen.ok,extraBytes:b.extraBytes,kernel,framesPerTrial:n/2};
-  status.textContent=tests.map(t=>t.label+' · '+t.frameMedian.toFixed(2)+' ms/frame · '+t.matched+'/'+t.codes+' codes'+(t.ok?'':' · excluded')).join('\n')+'\n'+(chosen.ok?'Selected '+chosen.label:'CPU acoustic fallback. No matching candidate.');
+  status.textContent=tests.map(t=>t.label+' · '+t.frameMedian.toFixed(2)+' ms/frame · '+t.matched+'/'+t.codes+' codes'+(t.ok?'':' · excluded')).join('\n')+'\n'+(chosen.ok?'Selected '+chosen.label:'No matching candidate. Settings unchanged.');
   log('Backbone test complete. Use Time 3 runs for the selected configuration.');
   }catch(e){b.choice=original;status.textContent=e.message;backboneTest={error:e.message}}
   finally{
@@ -1055,7 +1070,10 @@ $('tune57').onclick=async()=>{
  window.batch59=async(x,anchor,rng,temp,cap,abort,log,onPrefix)=>{
   const t=performance.now(),g=await openAc($('acKernel').value,true,$('splitNorm63').checked),batch=+$('batch59').value;
   const experiment=settings64();
-   const [prefill]=await Promise.all([experiment.prefill?backbone.preparePrefill64(...experiment.prefill.split('/').map(Number)):null,
+   const [prefill]=await Promise.all([experiment.prefill?backbone.preparePrefill64(...experiment.prefill.split('/').map(Number)).catch(error=>{
+     if($('prefill64').value!=='auto')throw error;
+     return null; // an automatic choice must not cost the GPU path
+    }):null,
     g.prepareResident71(experiment,$('acMat63').checked)]);
    backbone.prefill64=prefill;
   let r;
